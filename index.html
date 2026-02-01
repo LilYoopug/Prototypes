@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Prototipe</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts - Technical Style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F7F7F5',
+                        forest: '#1A3C2B',
+                        grid: '#3A3A38',
+                        coral: '#FF8C69',
+                        mint: '#9EFFBF',
+                        gold: '#F4D35E',
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F7F5;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Mosaic Background Pattern */
+        .mosaic-bg {
+            background-color: #F7F7F5;
+            background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%233A3A38' stroke-width='0.5' opacity='0.15'%3E%3Crect x='0' y='0' width='80' height='60'/%3E%3Crect x='80' y='0' width='60' height='40'/%3E%3Crect x='140' y='0' width='60' height='60'/%3E%3Crect x='80' y='40' width='60' height='80'/%3E%3Crect x='0' y='60' width='40' height='80'/%3E%3Crect x='40' y='60' width='40' height='40'/%3E%3Crect x='40' y='100' width='40' height='40'/%3E%3Crect x='140' y='60' width='30' height='50'/%3E%3Crect x='170' y='60' width='30' height='70'/%3E%3Crect x='0' y='140' width='80' height='60'/%3E%3Crect x='80' y='120' width='60' height='40'/%3E%3Crect x='80' y='160' width='30' height='40'/%3E%3Crect x='110' y='160' width='30' height='40'/%3E%3Crect x='140' y='110' width='60' height='50'/%3E%3Crect x='140' y='160' width='60' height='40'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Hairline borders */
+        .hairline {
+            border-color: rgba(58, 58, 56, 0.2);
+        }
+        .hairline-b {
+            border-bottom: 1px solid rgba(58, 58, 56, 0.2);
+        }
+        .hairline-t {
+            border-top: 1px solid rgba(58, 58, 56, 0.2);
+        }
+        .hairline-l {
+            border-left: 1px solid rgba(58, 58, 56, 0.2);
+        }
+        .hairline-r {
+            border-right: 1px solid rgba(58, 58, 56, 0.2);
+        }
+        .hairline-all {
+            border: 1px solid rgba(58, 58, 56, 0.2);
+        }
+
+        /* Corner markers */
+        .corner-markers {
+            position: relative;
+        }
+        .corner-markers::before,
+        .corner-markers::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #1A3C2B;
+        }
+        .corner-markers::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid;
+            border-left: 2px solid;
+        }
+        .corner-markers::after {
+            top: -1px;
+            right: -1px;
+            border-top: 2px solid;
+            border-right: 2px solid;
+        }
+        .corner-markers-bottom::before,
+        .corner-markers-bottom::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #1A3C2B;
+        }
+        .corner-markers-bottom::before {
+            bottom: -1px;
+            left: -1px;
+            border-bottom: 2px solid;
+            border-left: 2px solid;
+        }
+        .corner-markers-bottom::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid;
+            border-right: 2px solid;
+        }
+
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease-out;
+        }
+        .accordion-content.open {
+            max-height: 1000px;
+        }
+
+        /* Chevron rotation */
+        .chevron {
+            transition: transform 0.2s ease;
+        }
+        .chevron.open {
+            transform: rotate(180deg);
+        }
+
+        /* Loading animation */
+        @keyframes pulse-line {
+            0%, 100% { transform: scaleX(0.3); opacity: 0.5; }
+            50% { transform: scaleX(1); opacity: 1; }
+        }
+        .pulse-line {
+            animation: pulse-line 1.5s ease-in-out infinite;
+            transform-origin: left;
+        }
+
+        /* Status dot pulse */
+        @keyframes status-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .status-pulse {
+            animation: status-pulse 2s ease-in-out infinite;
+        }
+
+        /* Orbit animation for decoration */
+        @keyframes orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .orbit {
+            animation: orbit 20s linear infinite;
+        }
+
+        /* Vertical line accent */
+        .vertical-accent {
+            position: relative;
+            padding-left: 16px;
+        }
+        .vertical-accent::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: #1A3C2B;
+        }
+
+        /* Left border accents */
+        .accent-coral { border-left: 3px solid #FF8C69; }
+        .accent-mint { border-left: 3px solid #9EFFBF; }
+        .accent-gold { border-left: 3px solid #F4D35E; }
+        .accent-forest { border-left: 3px solid #1A3C2B; }
+    </style>
+</head>
+<body class="min-h-screen mosaic-bg">
+
+    <!-- Fixed Header -->
+    <header class="fixed top-0 left-0 right-0 bg-paper/95 backdrop-blur-sm hairline-b z-50">
+        <div class="max-w-5xl mx-auto px-4 md:px-8 h-14 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-4">
+                <div class="w-8 h-8 bg-forest flex items-center justify-center">
+                    <span class="text-white text-sm font-mono">P</span>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.15em] text-grid/60 hidden sm:block">
+                    Prototype Gallery
+                </span>
+            </div>
+
+            <!-- Nav -->
+            <nav class="flex items-center gap-6">
+                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-grid/60 hidden md:block">
+                    01. Beranda
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-forest hidden md:block">
+                    02. Prototipe
+                </span>
+            </nav>
+
+            <!-- Status Badge -->
+            <div class="flex items-center gap-2 px-3 py-1 hairline-all">
+                <div class="w-2 h-2 bg-forest status-pulse"></div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.15em] text-grid">Online</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-16 px-4 md:px-8">
+        <div class="max-w-3xl mx-auto">
+
+            <!-- Hero Section -->
+            <section class="mb-16">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <!-- Text -->
+                    <div>
+                        <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-forest tracking-tight leading-[0.9] mb-6">
+                            Galeri<br/>Prototipe
+                        </h1>
+                        <div class="vertical-accent">
+                            <p class="font-mono text-xs uppercase tracking-[0.1em] text-grid/70 leading-relaxed">
+                                Kumpulan eksperimen &<br/>demo projek interaktif
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Wireframe Graphic -->
+                    <div class="relative hidden md:flex items-center justify-center">
+                        <div class="w-48 h-48 hairline-all relative">
+                            <!-- Dashed orbit -->
+                            <svg class="absolute inset-0 w-full h-full orbit" viewBox="0 0 192 192">
+                                <circle cx="96" cy="96" r="70" fill="none" stroke="#3A3A38" stroke-width="1" stroke-dasharray="4 4" opacity="0.3"/>
+                            </svg>
+                            <!-- Center node -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-forest"></div>
+                            <!-- Orbiting nodes -->
+                            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-2 h-2 bg-coral"></div>
+                            <div class="absolute bottom-8 left-8 w-2 h-2 bg-mint"></div>
+                            <div class="absolute bottom-8 right-8 w-2 h-2 bg-gold"></div>
+                            <!-- Grid lines -->
+                            <div class="absolute top-0 left-1/2 w-px h-full bg-grid/10"></div>
+                            <div class="absolute left-0 top-1/2 w-full h-px bg-grid/10"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Divider -->
+            <div class="hairline-b mb-12"></div>
+
+            <!-- Section Header -->
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-forest"></div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.15em] text-grid">
+                        Daftar Projek
+                    </span>
+                </div>
+                <span class="font-mono text-[10px] text-grid/50" id="project-count"></span>
+            </div>
+
+            <!-- Main Card with Corner Markers -->
+            <div class="relative corner-markers corner-markers-bottom">
+                <div class="bg-paper hairline-all p-6 md:p-8">
+
+                    <!-- Loading state -->
+                    <div id="loading" class="py-12">
+                        <div class="flex flex-col items-center gap-4">
+                            <div class="w-32 h-1 bg-grid/10 overflow-hidden">
+                                <div class="w-full h-full bg-forest pulse-line"></div>
+                            </div>
+                            <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-grid/50">
+                                Memuat data...
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Error state -->
+                    <div id="error" class="hidden py-12">
+                        <div class="max-w-sm mx-auto text-center">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 hairline-all border-l-3 accent-coral mb-4">
+                                <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-grid">
+                                    Error
+                                </span>
+                            </div>
+                            <p id="error-message" class="font-mono text-xs text-grid/60 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div id="empty" class="hidden py-12">
+                        <div class="text-center">
+                            <div class="w-16 h-16 hairline-all mx-auto mb-4 flex items-center justify-center">
+                                <span class="font-mono text-2xl text-grid/30">∅</span>
+                            </div>
+                            <p class="font-mono text-xs uppercase tracking-[0.1em] text-grid/50">
+                                Belum ada prototipe
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Projects Bento Grid -->
+                    <div id="projects-list" class="hidden">
+                        <div class="grid gap-px bg-grid/10">
+                            <!-- Projects will be injected here -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="mt-8 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <span class="font-mono text-[10px] text-grid/40 uppercase tracking-[0.1em]">
+                        v1.0.0
+                    </span>
+                    <div class="w-px h-3 bg-grid/20"></div>
+                    <span class="font-mono text-[10px] text-grid/40">
+                        GitHub Pages
+                    </span>
+                </div>
+                <span class="font-mono text-[10px] text-grid/40">
+                    2024
+                </span>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Decorative Elements -->
+    <div class="fixed bottom-8 left-8 hidden lg:block">
+        <div class="flex flex-col gap-1">
+            <div class="w-px h-8 bg-grid/20"></div>
+            <div class="w-2 h-2 bg-forest"></div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-8 right-8 hidden lg:block">
+        <div class="font-mono text-[9px] text-grid/30 uppercase tracking-[0.2em] rotate-90 origin-bottom-right">
+            Technical Prototype System
+        </div>
+    </div>
+
+    <script>
+        // Konfigurasi
+        const CONFIG = {
+            owner: 'AntoniusMaxwormo',
+            repo: 'prototypes',
+            folder: 'prototypes',
+            apiBase: 'https://api.github.com',
+            pagesBase: null
+        };
+
+        function detectPagesUrl() {
+            const hostname = window.location.hostname;
+            if (hostname.endsWith('.github.io')) {
+                CONFIG.pagesBase = window.location.origin;
+                const pathParts = window.location.pathname.split('/').filter(Boolean);
+                if (pathParts.length > 0 && pathParts[0] !== 'index.html') {
+                    CONFIG.repo = pathParts[0];
+                }
+            } else {
+                CONFIG.pagesBase = `https://${CONFIG.owner}.github.io/${CONFIG.repo}`;
+            }
+        }
+
+        const loadingEl = document.getElementById('loading');
+        const errorEl = document.getElementById('error');
+        const errorMessageEl = document.getElementById('error-message');
+        const projectsListEl = document.getElementById('projects-list');
+        const emptyEl = document.getElementById('empty');
+        const projectCountEl = document.getElementById('project-count');
+
+        function showLoading() {
+            loadingEl.classList.remove('hidden');
+            errorEl.classList.add('hidden');
+            projectsListEl.classList.add('hidden');
+            emptyEl.classList.add('hidden');
+        }
+
+        function showError(message) {
+            loadingEl.classList.add('hidden');
+            errorEl.classList.remove('hidden');
+            errorMessageEl.textContent = message;
+            projectsListEl.classList.add('hidden');
+            emptyEl.classList.add('hidden');
+        }
+
+        function showProjects(count) {
+            loadingEl.classList.add('hidden');
+            errorEl.classList.add('hidden');
+            projectsListEl.classList.remove('hidden');
+            emptyEl.classList.add('hidden');
+            projectCountEl.textContent = `${count} item${count > 1 ? 's' : ''}`;
+        }
+
+        function showEmpty() {
+            loadingEl.classList.add('hidden');
+            errorEl.classList.add('hidden');
+            projectsListEl.classList.add('hidden');
+            emptyEl.classList.remove('hidden');
+            projectCountEl.textContent = '0 items';
+        }
+
+        async function fetchContents(path) {
+            const url = `${CONFIG.apiBase}/repos/${CONFIG.owner}/${CONFIG.repo}/contents/${path}`;
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`Gagal mengambil data: ${response.status}`);
+            }
+            return response.json();
+        }
+
+        function getAccentClass(index) {
+            const accents = ['accent-coral', 'accent-mint', 'accent-gold', 'accent-forest'];
+            return accents[index % accents.length];
+        }
+
+        function getAccentColor(index) {
+            const colors = ['#FF8C69', '#9EFFBF', '#F4D35E', '#1A3C2B'];
+            return colors[index % colors.length];
+        }
+
+        function createProjectItem(project, index) {
+            const accent = getAccentClass(index);
+            const indexNum = String(index + 1).padStart(2, '0');
+
+            return `
+                <div class="project-item bg-paper">
+                    <button
+                        class="w-full text-left p-5 flex items-center justify-between group hover:bg-forest/[0.02] transition-colors duration-150"
+                        data-folder="${project.name}"
+                        onclick="toggleProject(this)"
+                    >
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono text-[10px] text-grid/40">${indexNum}</span>
+                            <div class="w-px h-6 bg-grid/20"></div>
+                            <div class="${accent} pl-3">
+                                <span class="font-display text-lg md:text-xl font-semibold text-forest tracking-tight group-hover:text-forest/80 transition-colors">
+                                    ${project.name}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-grid/40 hidden sm:block">
+                                Folder
+                            </span>
+                            <div class="chevron w-5 h-5 flex items-center justify-center border border-grid/20 group-hover:border-forest/30 transition-colors">
+                                <svg class="w-3 h-3 text-grid/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-5 pt-0">
+                            <div class="ml-[52px] pl-3 border-l border-dashed border-grid/20">
+                                <div class="files-loading py-3">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-12 h-0.5 bg-grid/10">
+                                            <div class="w-full h-full bg-forest/50 pulse-line"></div>
+                                        </div>
+                                        <span class="font-mono text-[10px] text-grid/40">Loading...</span>
+                                    </div>
+                                </div>
+                                <div class="files-list hidden space-y-1"></div>
+                                <div class="files-empty hidden py-3">
+                                    <span class="font-mono text-[10px] text-grid/40">— Tidak ada file .html</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hairline-b"></div>
+                </div>
+            `;
+        }
+
+        function createFileItem(file, projectName, index) {
+            const fileUrl = `${CONFIG.pagesBase}/${CONFIG.folder}/${projectName}/${file.name}`;
+            const indexNum = String(index + 1).padStart(2, '0');
+
+            return `
+                <a href="${fileUrl}"
+                   target="_blank"
+                   class="group flex items-center gap-3 py-2 px-3 hover:bg-forest/[0.03] transition-colors duration-150 -mx-3">
+                    <span class="font-mono text-[9px] text-grid/30">${indexNum}</span>
+                    <div class="w-1.5 h-1.5 bg-coral/60 group-hover:bg-coral transition-colors"></div>
+                    <span class="font-mono text-xs text-grid/70 group-hover:text-forest transition-colors">
+                        ${file.name}
+                    </span>
+                    <svg class="w-3 h-3 text-grid/30 group-hover:text-forest ml-auto opacity-0 group-hover:opacity-100 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+            `;
+        }
+
+        async function toggleProject(button) {
+            const projectItem = button.closest('.project-item');
+            const accordionContent = projectItem.querySelector('.accordion-content');
+            const chevron = button.querySelector('.chevron');
+            const filesLoading = accordionContent.querySelector('.files-loading');
+            const filesList = accordionContent.querySelector('.files-list');
+            const filesEmpty = accordionContent.querySelector('.files-empty');
+            const folderName = button.dataset.folder;
+
+            const isOpen = accordionContent.classList.contains('open');
+
+            if (isOpen) {
+                accordionContent.classList.remove('open');
+                chevron.classList.remove('open');
+            } else {
+                accordionContent.classList.add('open');
+                chevron.classList.add('open');
+
+                if (!filesList.dataset.loaded) {
+                    try {
+                        const files = await fetchContents(`${CONFIG.folder}/${folderName}`);
+                        const htmlFiles = files.filter(f => f.type === 'file' && f.name.endsWith('.html'));
+
+                        filesLoading.classList.add('hidden');
+
+                        if (htmlFiles.length > 0) {
+                            filesList.innerHTML = htmlFiles.map((f, i) => createFileItem(f, folderName, i)).join('');
+                            filesList.classList.remove('hidden');
+                        } else {
+                            filesEmpty.classList.remove('hidden');
+                        }
+
+                        filesList.dataset.loaded = 'true';
+                    } catch (error) {
+                        console.error('Error:', error);
+                        filesLoading.innerHTML = `<span class="font-mono text-[10px] text-coral">Error: Gagal memuat</span>`;
+                    }
+                }
+            }
+        }
+
+        async function init() {
+            detectPagesUrl();
+            showLoading();
+
+            try {
+                const contents = await fetchContents(CONFIG.folder);
+                const folders = contents.filter(item => item.type === 'dir');
+
+                if (folders.length === 0) {
+                    showEmpty();
+                    return;
+                }
+
+                const grid = projectsListEl.querySelector('.grid');
+                grid.innerHTML = folders.map((folder, index) => createProjectItem(folder, index)).join('');
+                showProjects(folders.length);
+
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Tidak dapat memuat prototipe. Periksa konfigurasi atau coba lagi.');
+            }
+        }
+
+        init();
+    </script>
+
+</body>
+</html>
