@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Halal Tracker - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Supply Chain Halal Tracker</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-green-600 to-teal-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="truck" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Supply Chain Halal Tracker</h1>
+                            <p class="text-green-100">Lacak kehalalan produk dari hulu ke hilir untuk jaminan konsumen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow"><p class="text-xs text-gray-500">Total Produk</p><p class="text-2xl font-bold">48</p></div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow"><p class="text-xs text-gray-500">Sertifikat Aktif</p><p class="text-2xl font-bold text-green-600">45</p></div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow"><p class="text-xs text-gray-500">Perlu Perpanjang</p><p class="text-2xl font-bold text-amber-600">3</p></div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow"><p class="text-xs text-gray-500">Supplier Terverifikasi</p><p class="text-2xl font-bold text-blue-600">12</p></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Product Tracking -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Search & Track -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="search" class="w-5 h-5 mr-2 text-primary-500"></i>Lacak Produk</h3>
+                            <div class="flex gap-2 mb-4">
+                                <input type="text" id="productSearch" placeholder="Masukkan kode produk atau nama..." class="flex-1 px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                <button onclick="trackProduct()" class="px-4 py-2 bg-green-600 text-white rounded-lg">Lacak</button>
+                            </div>
+                            <div id="trackingResult" class="hidden"></div>
+                        </div>
+
+                        <!-- Products List -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md">
+                            <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                                <h3 class="font-semibold flex items-center"><i data-lucide="package" class="w-5 h-5 mr-2 text-primary-500"></i>Daftar Produk</h3>
+                                <button onclick="addProduct()" class="px-3 py-1 bg-primary-600 text-white text-sm rounded-lg">+ Tambah</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead><tr class="text-left text-gray-500 border-b dark:border-gray-700">
+                                        <th class="p-4">Produk</th><th class="p-4">Kode</th><th class="p-4">Status Halal</th><th class="p-4">Berlaku s/d</th><th class="p-4">Aksi</th>
+                                    </tr></thead>
+                                    <tbody id="productsTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Certificate Status -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="award" class="w-5 h-5 mr-2 text-green-500"></i>Sertifikat Halal</h3>
+                            <div class="space-y-3" id="certificateList"></div>
+                        </div>
+
+                        <!-- Supplier Verification -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="factory" class="w-5 h-5 mr-2 text-primary-500"></i>Supplier</h3>
+                            <div class="space-y-2" id="supplierList"></div>
+                        </div>
+
+                        <!-- AI Audit -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2 text-primary-500"></i>AI Halal Audit</h3>
+                            <p class="text-sm text-gray-500 mb-3">Analisis otomatis kepatuhan halal</p>
+                            <button onclick="runAudit()" class="w-full py-2 bg-primary-600 text-white rounded-lg text-sm">Jalankan Audit</button>
+                            <div id="auditResult" class="mt-4 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const products = [
+            { id: 1, name: 'Minyak Goreng Premium', code: 'MG-001', status: 'verified', expiry: '2026-06-15', supplier: 'PT Sawit Berkah' },
+            { id: 2, name: 'Tepung Terigu', code: 'TT-002', status: 'verified', expiry: '2025-12-20', supplier: 'CV Gandum Halal' },
+            { id: 3, name: 'Saus Sambal', code: 'SS-003', status: 'pending', expiry: '2025-03-10', supplier: 'PT Pedas Nusantara' },
+            { id: 4, name: 'Kecap Manis', code: 'KM-004', status: 'verified', expiry: '2026-01-25', supplier: 'PT Kedelai Makmur' },
+        ];
+
+        const suppliers = [
+            { name: 'PT Sawit Berkah', verified: true, cert: 'MUI-12345' },
+            { name: 'CV Gandum Halal', verified: true, cert: 'MUI-12346' },
+            { name: 'PT Pedas Nusantara', verified: false, cert: 'Pending' },
+        ];
+
+        function renderProducts() {
+            document.getElementById('productsTable').innerHTML = products.map(p => `
+                <tr class="border-b dark:border-gray-700">
+                    <td class="p-4 font-medium">${p.name}</td>
+                    <td class="p-4"><code class="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded">${p.code}</code></td>
+                    <td class="p-4"><span class="px-2 py-1 text-xs rounded-full ${p.status === 'verified' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${p.status === 'verified' ? 'Halal' : 'Pending'}</span></td>
+                    <td class="p-4 text-sm">${p.expiry}</td>
+                    <td class="p-4"><button onclick="viewDetail('${p.code}')" class="text-primary-600 hover:underline text-sm">Detail</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderSuppliers() {
+            document.getElementById('supplierList').innerHTML = suppliers.map(s => `
+                <div class="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <div>
+                        <p class="text-sm font-medium">${s.name}</p>
+                        <p class="text-xs text-gray-500">${s.cert}</p>
+                    </div>
+                    <span class="w-3 h-3 rounded-full ${s.verified ? 'bg-green-500' : 'bg-amber-500'}"></span>
+                </div>
+            `).join('');
+        }
+
+        function renderCertificates() {
+            document.getElementById('certificateList').innerHTML = `
+                <div class="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium">Sertifikat MUI</span>
+                        <span class="text-xs text-green-600">Aktif</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">No: LPPOM-00123456</p>
+                    <p class="text-xs text-gray-500">Berlaku: 15 Juni 2026</p>
+                </div>
+                <div class="p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium">Sertifikat BPJPH</span>
+                        <span class="text-xs text-amber-600">Segera Diperpanjang</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">No: BPJPH-00789</p>
+                    <p class="text-xs text-gray-500">Berlaku: 10 Maret 2025</p>
+                </div>
+            `;
+        }
+
+        function trackProduct() {
+            const code = document.getElementById('productSearch').value;
+            const product = products.find(p => p.code.toLowerCase() === code.toLowerCase() || p.name.toLowerCase().includes(code.toLowerCase()));
+            const container = document.getElementById('trackingResult');
+
+            if (product) {
+                container.innerHTML = `
+                    <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border-l-4 border-green-500">
+                        <h4 class="font-bold text-green-800 dark:text-green-200 mb-2">${product.name}</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>Bahan baku dari supplier terverifikasi</div>
+                            <div class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>Proses produksi sesuai standar halal</div>
+                            <div class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>Kemasan & penyimpanan terjamin</div>
+                            <div class="flex items-center"><i data-lucide="award" class="w-4 h-4 mr-2 text-green-500"></i>Sertifikat berlaku hingga ${product.expiry}</div>
+                        </div>
+                        <p class="mt-3 text-xs text-gray-500">Supplier: ${product.supplier}</p>
+                    </div>
+                `;
+                lucide.createIcons();
+            } else {
+                container.innerHTML = `<div class="p-4 bg-red-50 dark:bg-red-900/20 rounded-lg text-red-700">Produk tidak ditemukan</div>`;
+            }
+            container.classList.remove('hidden');
+        }
+
+        function runAudit() {
+            const container = document.getElementById('auditResult');
+            container.innerHTML = `<div class="text-center py-4"><div class="animate-spin w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full mx-auto"></div></div>`;
+            container.classList.remove('hidden');
+
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center text-green-600"><i data-lucide="check" class="w-4 h-4 mr-2"></i>45 produk terverifikasi halal</div>
+                        <div class="flex items-center text-amber-600"><i data-lucide="alert-circle" class="w-4 h-4 mr-2"></i>3 sertifikat perlu diperpanjang</div>
+                        <div class="flex items-center text-green-600"><i data-lucide="check" class="w-4 h-4 mr-2"></i>12 supplier terverifikasi</div>
+                        <p class="text-xs text-gray-500 pt-2">Skor Kepatuhan: 94%</p>
+                    </div>
+                `;
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        function addProduct() { alert('Form tambah produk akan muncul di sini'); }
+        function viewDetail(code) { document.getElementById('productSearch').value = code; trackProduct(); }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            renderProducts(); renderSuppliers(); renderCertificates();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

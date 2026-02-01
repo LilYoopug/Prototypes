@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shariah Stock Screener - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Shariah Stock Screener</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="trending-up" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Shariah Stock Screener</h1>
+                            <p class="text-indigo-100">Filter saham yang sesuai dengan kriteria syariah DSN-MUI & OJK.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Total Saham Syariah</p>
+                        <p class="text-2xl font-bold text-green-600">498</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">ISSI Index</p>
+                        <p class="text-2xl font-bold text-primary-600">215.45</p>
+                        <p class="text-xs text-green-500">+1.2%</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">JII70 Index</p>
+                        <p class="text-2xl font-bold text-primary-600">245.32</p>
+                        <p class="text-xs text-green-500">+0.8%</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Update Terakhir</p>
+                        <p class="text-lg font-bold">Jan 2025</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Search & Filter Bar -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-4">
+                        <div class="flex gap-3">
+                            <div class="flex-1 relative">
+                                <input type="text" id="searchStock" placeholder="Cari kode atau nama saham..." class="w-full px-4 py-2 pl-10 pr-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                            </div>
+                            <button onclick="toggleFilterModal()" class="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center gap-2">
+                                <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                                <span class="hidden sm:inline">Filter</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Modal -->
+                    <div id="filterModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+                        <div class="fixed inset-0 bg-black bg-opacity-50" onclick="toggleFilterModal()"></div>
+                        <div class="flex items-center justify-center min-h-screen p-4">
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md p-6 relative">
+                                <button onclick="toggleFilterModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                                    <i data-lucide="x" class="w-6 h-6"></i>
+                                </button>
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                    <i data-lucide="filter" class="w-5 h-5 mr-2 text-primary-500"></i>Filter Saham
+                                </h3>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Indeks</label>
+                                        <select id="filterIndex" class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">
+                                            <option value="all">Semua Saham Syariah</option>
+                                            <option value="jii70">JII70</option>
+                                            <option value="jii30">JII30</option>
+                                            <option value="issi">ISSI</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Sektor</label>
+                                        <select id="filterSector" class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">
+                                            <option value="all">Semua Sektor</option>
+                                            <option>Consumer Goods</option>
+                                            <option>Infrastructure</option>
+                                            <option>Finance</option>
+                                            <option>Mining</option>
+                                            <option>Property</option>
+                                            <option>Technology</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Market Cap</label>
+                                        <select id="filterCap" class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">
+                                            <option value="all">Semua</option>
+                                            <option>Large Cap (>10T)</option>
+                                            <option>Mid Cap (1T-10T)</option>
+                                            <option>Small Cap (<1T)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Dividend Yield</label>
+                                        <select id="filterDividend" class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">
+                                            <option value="all">Semua</option>
+                                            <option>> 5%</option>
+                                            <option>3% - 5%</option>
+                                            <option>1% - 3%</option>
+                                        </select>
+                                    </div>
+                                    <hr class="dark:border-gray-700">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Kriteria Syariah</label>
+                                        <div class="space-y-2 text-sm">
+                                            <label class="flex items-center text-gray-700 dark:text-gray-300"><input type="checkbox" checked class="mr-2 rounded">Rasio Hutang < 45%</label>
+                                            <label class="flex items-center text-gray-700 dark:text-gray-300"><input type="checkbox" checked class="mr-2 rounded">Pendapatan Non-Halal < 10%</label>
+                                            <label class="flex items-center text-gray-700 dark:text-gray-300"><input type="checkbox" checked class="mr-2 rounded">Tidak ada riba</label>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2 pt-2">
+                                        <button onclick="resetFilters()" class="flex-1 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-sm">Reset</button>
+                                        <button onclick="applyFilters()" class="flex-1 py-2 bg-primary-600 text-white rounded-lg text-sm">Terapkan</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stock Table -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md">
+                        <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                            <h3 class="font-semibold">Daftar Saham Syariah</h3>
+                            <span class="text-sm text-gray-500" id="stockCount">498 saham</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead><tr class="text-left text-gray-500 border-b dark:border-gray-700">
+                                    <th class="p-4">Kode</th><th class="p-4">Nama</th><th class="p-4">Sektor</th><th class="p-4 text-right">Harga</th><th class="p-4 text-right">Change</th><th class="p-4">Status</th><th class="p-4">Aksi</th>
+                                </tr></thead>
+                                <tbody id="stockTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- AI Analysis -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                        <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2 text-primary-500"></i>AI Stock Analysis</h3>
+                        <div class="flex gap-2 mb-4">
+                            <input type="text" id="aiStockCode" placeholder="Masukkan kode saham (contoh: TLKM)" class="flex-1 px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                            <button onclick="analyzeStock()" class="px-4 py-2 bg-primary-600 text-white rounded-lg">Analisis</button>
+                        </div>
+                        <div id="aiAnalysis" class="hidden"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const stocks = [
+            { code: 'TLKM', name: 'Telkom Indonesia', sector: 'Infrastructure', price: 3850, change: 1.5, index: 'jii30', cap: 'large', dividend: 4.2 },
+            { code: 'ASII', name: 'Astra International', sector: 'Consumer Goods', price: 5125, change: -0.5, index: 'jii30', cap: 'large', dividend: 5.1 },
+            { code: 'UNVR', name: 'Unilever Indonesia', sector: 'Consumer Goods', price: 4280, change: 0.8, index: 'jii30', cap: 'large', dividend: 3.8 },
+            { code: 'BBCA', name: 'Bank Central Asia', sector: 'Finance', price: 9850, change: 2.1, index: 'jii30', cap: 'large', dividend: 1.5 },
+            { code: 'ICBP', name: 'Indofood CBP', sector: 'Consumer Goods', price: 11500, change: 0.3, index: 'jii70', cap: 'large', dividend: 2.8 },
+            { code: 'INDF', name: 'Indofood Sukses', sector: 'Consumer Goods', price: 6850, change: -0.2, index: 'jii70', cap: 'large', dividend: 3.2 },
+            { code: 'SMGR', name: 'Semen Indonesia', sector: 'Infrastructure', price: 5975, change: 1.8, index: 'jii70', cap: 'mid', dividend: 4.5 },
+            { code: 'PTBA', name: 'Bukit Asam', sector: 'Mining', price: 2680, change: 3.2, index: 'jii30', cap: 'mid', dividend: 8.5 },
+            { code: 'ANTM', name: 'Aneka Tambang', sector: 'Mining', price: 1855, change: 2.5, index: 'jii70', cap: 'mid', dividend: 2.1 },
+            { code: 'CPIN', name: 'Charoen Pokphand', sector: 'Consumer Goods', price: 5050, change: -1.2, index: 'issi', cap: 'large', dividend: 1.8 },
+        ];
+
+        function renderStocks(data = stocks) {
+            document.getElementById('stockTable').innerHTML = data.map(s => `
+                <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                    <td class="p-4 font-bold text-primary-600">${s.code}</td>
+                    <td class="p-4">${s.name}</td>
+                    <td class="p-4 text-sm">${s.sector}</td>
+                    <td class="p-4 text-right font-medium">${s.price.toLocaleString()}</td>
+                    <td class="p-4 text-right ${s.change >= 0 ? 'text-green-600' : 'text-red-600'}">${s.change >= 0 ? '+' : ''}${s.change}%</td>
+                    <td class="p-4"><span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700">Syariah</span></td>
+                    <td class="p-4"><button onclick="viewStock('${s.code}')" class="text-primary-600 hover:underline text-sm">Detail</button></td>
+                </tr>
+            `).join('');
+            document.getElementById('stockCount').textContent = data.length + ' saham';
+        }
+
+        function filterStocks() {
+            const index = document.getElementById('filterIndex').value;
+            let filtered = stocks;
+            if (index !== 'all') {
+                filtered = stocks.filter(s => s.index === index);
+            }
+            renderStocks(filtered);
+        }
+
+        function searchStock() {
+            const query = document.getElementById('searchStock').value.toLowerCase();
+            const filtered = stocks.filter(s =>
+                s.code.toLowerCase().includes(query) ||
+                s.name.toLowerCase().includes(query)
+            );
+            renderStocks(filtered);
+        }
+
+        function toggleFilterModal() {
+            const modal = document.getElementById('filterModal');
+            modal.classList.toggle('hidden');
+            lucide.createIcons();
+        }
+
+        function applyFilters() {
+            const index = document.getElementById('filterIndex').value;
+            const sector = document.getElementById('filterSector').value;
+            const cap = document.getElementById('filterCap').value;
+            const dividend = document.getElementById('filterDividend').value;
+            
+            let filtered = stocks;
+            
+            if (index !== 'all') {
+                filtered = filtered.filter(s => s.index === index);
+            }
+            if (sector !== 'all') {
+                filtered = filtered.filter(s => s.sector === sector);
+            }
+            if (cap === 'large') {
+                filtered = filtered.filter(s => s.cap === 'large');
+            } else if (cap === 'mid') {
+                filtered = filtered.filter(s => s.cap === 'mid');
+            } else if (cap === 'small') {
+                filtered = filtered.filter(s => s.cap === 'small');
+            }
+            if (dividend !== 'all') {
+                if (dividend.includes('> 5')) {
+                    filtered = filtered.filter(s => s.dividend > 5);
+                } else if (dividend.includes('3% - 5%')) {
+                    filtered = filtered.filter(s => s.dividend >= 3 && s.dividend <= 5);
+                } else if (dividend.includes('1% - 3%')) {
+                    filtered = filtered.filter(s => s.dividend >= 1 && s.dividend < 3);
+                }
+            }
+            
+            renderStocks(filtered);
+            toggleFilterModal();
+        }
+
+        function resetFilters() {
+            document.getElementById('filterIndex').value = 'all';
+            document.getElementById('filterSector').value = 'all';
+            document.getElementById('filterCap').value = 'all';
+            document.getElementById('filterDividend').value = 'all';
+            renderStocks(stocks);
+        }
+
+        function analyzeStock() {
+            const code = document.getElementById('aiStockCode').value.toUpperCase();
+            const container = document.getElementById('aiAnalysis');
+            container.innerHTML = `<div class="text-center py-4"><div class="animate-spin w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full mx-auto"></div><p class="text-sm text-gray-500 mt-2">Menganalisis ${code}...</p></div>`;
+            container.classList.remove('hidden');
+
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border-l-4 border-green-500">
+                            <h4 class="font-bold text-green-800 dark:text-green-200">${code} - Status Syariah: HALAL</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Saham ini terdaftar dalam Daftar Efek Syariah (DES) OJK periode Jan 2025.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                <p class="text-xs text-gray-500">Rasio Hutang</p>
+                                <p class="text-lg font-bold text-green-600">32.5%</p>
+                                <p class="text-xs text-green-600">< 45% (Sesuai)</p>
+                            </div>
+                            <div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                <p class="text-xs text-gray-500">Pendapatan Non-Halal</p>
+                                <p class="text-lg font-bold text-green-600">2.1%</p>
+                                <p class="text-xs text-green-600">< 10% (Sesuai)</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Rekomendasi AI</h4>
+                            <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-400">
+                                <li>• Fundamental kuat dengan pertumbuhan stabil</li>
+                                <li>• Dividend yield menarik untuk investor jangka panjang</li>
+                                <li>• Risiko rendah dengan volatilitas terkendali</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }, 2500);
+        }
+
+        function viewStock(code) { alert('Detail saham ' + code); }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            lucide.createIcons();
+            renderStocks();
+            
+            document.getElementById('searchStock').addEventListener('input', searchStock);
+        });
+    </script>
+</body>
+</html>

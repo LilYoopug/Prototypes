@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shariah Contract Generator - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Shariah Contract Generator</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-slate-700 to-zinc-600 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="file-signature" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Shariah Contract Generator</h1>
+                            <p class="text-slate-200">Buat draf akad-akad muamalah sesuai standar syariah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Contract Form -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Pilih Jenis Akad -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="list" class="w-5 h-5 mr-2 text-primary-500"></i>Pilih Jenis Akad</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="akadTypes"></div>
+                        </div>
+
+                        <!-- Form Input -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6" id="contractForm">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="edit-3" class="w-5 h-5 mr-2 text-primary-500"></i>Detail Akad</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">Pihak Pertama (Penjual/Bank)</label>
+                                        <input type="text" id="party1" value="PT Bank Syariah Indonesia" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">Pihak Kedua (Pembeli/Nasabah)</label>
+                                        <input type="text" id="party2" value="Ahmad Fauzi" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Objek Akad</label>
+                                    <input type="text" id="object" value="1 unit Toyota Avanza 2024" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">Harga Pokok</label>
+                                        <input type="number" id="basePrice" value="250000000" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">Margin (%)</label>
+                                        <input type="number" id="margin" value="15" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">Tenor (Bulan)</label>
+                                        <input type="number" id="tenor" value="60" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">Uang Muka</label>
+                                        <input type="number" id="downPayment" value="50000000" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-1">Tanggal Akad</label>
+                                        <input type="date" id="contractDate" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Ketentuan Tambahan</label>
+                                    <textarea id="additionalTerms" rows="3" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg" placeholder="Ketentuan khusus jika ada..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Calculation Preview -->
+                            <div class="mt-4 p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                                    <div>
+                                        <p class="text-xs text-gray-500">Harga Pokok</p>
+                                        <p id="calcBase" class="font-bold">Rp 250.000.000</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500">Total Margin</p>
+                                        <p id="calcMargin" class="font-bold text-amber-600">Rp 37.500.000</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500">Harga Jual</p>
+                                        <p id="calcTotal" class="font-bold text-primary-600">Rp 287.500.000</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500">Angsuran/Bulan</p>
+                                        <p id="calcInstallment" class="font-bold text-green-600">Rp 3.958.333</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="generateContract()" class="mt-4 w-full py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700">
+                                <i data-lucide="sparkles" class="w-4 h-4 inline mr-2"></i>Generate Draft Akad
+                            </button>
+                        </div>
+
+                        <!-- Generated Contract -->
+                        <div id="generatedContract" class="hidden bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="font-semibold flex items-center"><i data-lucide="file-text" class="w-5 h-5 mr-2 text-primary-500"></i>Draft Akad</h3>
+                                <div class="flex gap-2">
+                                    <button onclick="downloadContract()" class="px-3 py-1 bg-primary-600 text-white text-sm rounded-lg"><i data-lucide="download" class="w-4 h-4 inline mr-1"></i>Download</button>
+                                    <button onclick="printContract()" class="px-3 py-1 border border-primary-600 text-primary-600 text-sm rounded-lg"><i data-lucide="printer" class="w-4 h-4 inline mr-1"></i>Print</button>
+                                </div>
+                            </div>
+                            <div id="contractPreview" class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-sm leading-relaxed"></div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Template History -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="history" class="w-5 h-5 mr-2 text-primary-500"></i>Riwayat</h3>
+                            <div class="space-y-2" id="historyList"></div>
+                        </div>
+
+                        <!-- Fatwa Reference -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="book-open" class="w-5 h-5 mr-2 text-primary-500"></i>Referensi Fatwa</h3>
+                            <div class="space-y-2 text-sm" id="fatwaList"></div>
+                        </div>
+
+                        <!-- AI Assistant -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2 text-primary-500"></i>AI Contract Advisor</h3>
+                            <button onclick="getAIAdvice()" class="w-full py-2 bg-primary-600 text-white rounded-lg text-sm">Review Akad</button>
+                            <div id="aiAdvice" class="mt-4 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const akadTypes = [
+            { id: 'murabahah', name: 'Murabahah', desc: 'Jual beli dengan margin', icon: 'shopping-cart' },
+            { id: 'mudharabah', name: 'Mudharabah', desc: 'Bagi hasil usaha', icon: 'handshake' },
+            { id: 'musyarakah', name: 'Musyarakah', desc: 'Kemitraan modal', icon: 'users' },
+            { id: 'ijarah', name: 'Ijarah', desc: 'Sewa menyewa', icon: 'home' },
+            { id: 'wakalah', name: 'Wakalah', desc: 'Perwakilan', icon: 'user-check' },
+            { id: 'kafalah', name: 'Kafalah', desc: 'Penjaminan', icon: 'shield' },
+        ];
+
+        const history = [
+            { name: 'Akad Murabahah - Ahmad', date: '2025-01-28', type: 'murabahah' },
+            { name: 'Akad Ijarah - PT ABC', date: '2025-01-25', type: 'ijarah' },
+            { name: 'Akad Mudharabah - Koperasi', date: '2025-01-20', type: 'mudharabah' },
+        ];
+
+        const fatwas = [
+            { number: 'DSN-MUI No. 04/2000', title: 'Murabahah', akad: 'murabahah' },
+            { number: 'DSN-MUI No. 07/2000', title: 'Mudharabah', akad: 'mudharabah' },
+            { number: 'DSN-MUI No. 08/2000', title: 'Musyarakah', akad: 'musyarakah' },
+            { number: 'DSN-MUI No. 09/2000', title: 'Ijarah', akad: 'ijarah' },
+        ];
+
+        let selectedAkad = 'murabahah';
+
+        function renderAkadTypes() {
+            document.getElementById('akadTypes').innerHTML = akadTypes.map(a => `
+                <button onclick="selectAkad('${a.id}')" class="akad-btn p-4 ${a.id === selectedAkad ? 'bg-primary-100 dark:bg-primary-900/50 border-primary-500' : 'bg-gray-50 dark:bg-gray-700/50 border-transparent'} border-2 rounded-xl text-left hover:border-primary-500 transition">
+                    <i data-lucide="${a.icon}" class="w-6 h-6 mb-2 ${a.id === selectedAkad ? 'text-primary-600' : 'text-gray-500'}"></i>
+                    <p class="font-medium text-sm">${a.name}</p>
+                    <p class="text-xs text-gray-500">${a.desc}</p>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function selectAkad(type) {
+            selectedAkad = type;
+            renderAkadTypes();
+        }
+
+        function renderHistory() {
+            document.getElementById('historyList').innerHTML = history.map(h => `
+                <div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600/50">
+                    <p class="font-medium text-sm">${h.name}</p>
+                    <p class="text-xs text-gray-500">${h.date}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderFatwas() {
+            document.getElementById('fatwaList').innerHTML = fatwas.map(f => `
+                <div class="p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-lg cursor-pointer">
+                    <p class="font-medium text-primary-600">${f.number}</p>
+                    <p class="text-xs text-gray-500">${f.title}</p>
+                </div>
+            `).join('');
+        }
+
+        function generateContract() {
+            const party1 = document.getElementById('party1').value;
+            const party2 = document.getElementById('party2').value;
+            const object = document.getElementById('object').value;
+            const basePrice = parseFloat(document.getElementById('basePrice').value);
+            const margin = parseFloat(document.getElementById('margin').value);
+            const tenor = parseInt(document.getElementById('tenor').value);
+            const downPayment = parseFloat(document.getElementById('downPayment').value);
+
+            const totalMargin = basePrice * (margin / 100);
+            const totalPrice = basePrice + totalMargin;
+            const remaining = totalPrice - downPayment;
+            const installment = remaining / tenor;
+
+            const container = document.getElementById('generatedContract');
+            container.classList.remove('hidden');
+
+            document.getElementById('contractPreview').innerHTML = `
+                <div class="text-center mb-6">
+                    <h2 class="text-xl font-bold">AKAD MURABAHAH</h2>
+                    <p class="text-gray-500">Nomor: MRB/${Date.now()}</p>
+                </div>
+
+                <p class="mb-4">Pada hari ini, <strong>${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</strong>, telah terjadi kesepakatan akad Murabahah antara:</p>
+
+                <div class="mb-4 p-4 bg-white dark:bg-gray-600 rounded-lg">
+                    <p><strong>PIHAK PERTAMA (Penjual):</strong></p>
+                    <p class="ml-4">${party1}</p>
+                    <p class="mt-2"><strong>PIHAK KEDUA (Pembeli):</strong></p>
+                    <p class="ml-4">${party2}</p>
+                </div>
+
+                <p class="font-bold mb-2">PASAL 1 - OBJEK AKAD</p>
+                <p class="mb-4">Pihak Pertama menjual kepada Pihak Kedua berupa: <strong>${object}</strong></p>
+
+                <p class="font-bold mb-2">PASAL 2 - HARGA DAN PEMBAYARAN</p>
+                <ul class="list-disc list-inside mb-4 space-y-1">
+                    <li>Harga Pokok: ${formatCurrency(basePrice)}</li>
+                    <li>Margin Keuntungan (${margin}%): ${formatCurrency(totalMargin)}</li>
+                    <li>Harga Jual: ${formatCurrency(totalPrice)}</li>
+                    <li>Uang Muka: ${formatCurrency(downPayment)}</li>
+                    <li>Sisa Pembayaran: ${formatCurrency(remaining)}</li>
+                    <li>Angsuran per bulan: ${formatCurrency(installment)} x ${tenor} bulan</li>
+                </ul>
+
+                <p class="font-bold mb-2">PASAL 3 - KETENTUAN SYARIAH</p>
+                <ul class="list-disc list-inside mb-4 space-y-1">
+                    <li>Akad ini dilaksanakan berdasarkan prinsip syariah Islam</li>
+                    <li>Harga jual sudah termasuk margin yang disepakati dan bersifat tetap (fixed)</li>
+                    <li>Tidak ada unsur riba, gharar, dan maysir dalam akad ini</li>
+                    <li>Barang sudah menjadi milik pembeli sejak akad ditandatangani</li>
+                </ul>
+
+                <p class="font-bold mb-2">PASAL 4 - PENYELESAIAN SENGKETA</p>
+                <p class="mb-4">Segala sengketa yang timbul akan diselesaikan secara musyawarah mufakat, dan jika tidak tercapai kesepakatan akan diselesaikan melalui Badan Arbitrase Syariah Nasional (BASYARNAS).</p>
+
+                <div class="mt-8 grid grid-cols-2 gap-8 text-center">
+                    <div>
+                        <p class="font-bold">PIHAK PERTAMA</p>
+                        <div class="h-20 border-b dark:border-gray-500 mt-16"></div>
+                        <p class="mt-2">${party1}</p>
+                    </div>
+                    <div>
+                        <p class="font-bold">PIHAK KEDUA</p>
+                        <div class="h-20 border-b dark:border-gray-500 mt-16"></div>
+                        <p class="mt-2">${party2}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getAIAdvice() {
+            const container = document.getElementById('aiAdvice');
+            container.innerHTML = `<div class="text-center py-4"><div class="animate-spin w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full mx-auto"></div></div>`;
+            container.classList.remove('hidden');
+
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                            <p class="font-medium text-green-800 dark:text-green-200">Sesuai Syariah</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Struktur akad sudah memenuhi rukun dan syarat Murabahah.</p>
+                        </div>
+                        <div class="p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                            <p class="font-medium text-amber-800 dark:text-amber-200">Saran</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Tambahkan klausul tentang ta'widh (denda) yang tidak boleh menjadi pendapatan bank.</p>
+                        </div>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        function downloadContract() { alert('Download PDF'); }
+        function printContract() { window.print(); }
+
+        function formatCurrency(v) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            document.getElementById('contractDate').value = new Date().toISOString().split('T')[0];
+            renderAkadTypes();
+            renderHistory();
+            renderFatwas();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

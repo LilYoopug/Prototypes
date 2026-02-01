@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Islami - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">CRM Islami</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+                    <img class="h-8 w-8 rounded-full" src="https://picsum.photos/100" alt="User">
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="users" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">CRM Islami</h1>
+                            <p class="text-primary-100">Manajemen hubungan pelanggan dengan adab dan akhlak mulia.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow"><p class="text-xs text-gray-500">Total Pelanggan</p><p class="text-2xl font-bold">156</p></div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow"><p class="text-xs text-gray-500">Pelanggan Aktif</p><p class="text-2xl font-bold text-green-600">89</p></div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow"><p class="text-xs text-gray-500">Interaksi Bulan Ini</p><p class="text-2xl font-bold text-blue-600">245</p></div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow"><p class="text-xs text-gray-500">Tingkat Kepuasan</p><p class="text-2xl font-bold text-amber-600">4.8/5</p></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Customer List -->
+                    <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-2xl shadow-md">
+                        <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center flex-wrap gap-2">
+                            <h3 class="font-semibold flex items-center"><i data-lucide="contact" class="w-5 h-5 mr-2 text-primary-500"></i>Daftar Pelanggan</h3>
+                            <div class="flex gap-2">
+                                <input type="text" id="searchCustomer" placeholder="Cari..." class="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 rounded-lg w-40">
+                                <button onclick="addCustomer()" class="px-3 py-1 bg-primary-600 text-white text-sm rounded-lg">+ Tambah</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto max-h-96">
+                            <table class="w-full text-sm">
+                                <thead><tr class="text-left text-gray-500 border-b dark:border-gray-700 sticky top-0 bg-white dark:bg-gray-800">
+                                    <th class="p-4">Pelanggan</th><th class="p-4">Segmen</th><th class="p-4">Terakhir Kontak</th><th class="p-4">Status</th><th class="p-4">Aksi</th>
+                                </tr></thead>
+                                <tbody id="customerTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions & Communication -->
+                    <div class="space-y-6">
+                        <!-- AI Message Generator -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2 text-primary-500"></i>AI Pesan Islami</h3>
+                            <div class="space-y-3">
+                                <select id="messageType" class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">
+                                    <option value="greeting">Salam Pembuka</option>
+                                    <option value="followup">Follow Up</option>
+                                    <option value="promo">Promo Berkah</option>
+                                    <option value="thanks">Ucapan Terima Kasih</option>
+                                    <option value="ramadhan">Ucapan Ramadhan</option>
+                                </select>
+                                <button onclick="generateMessage()" class="w-full py-2 bg-primary-600 text-white rounded-lg text-sm font-medium">Generate Pesan</button>
+                                <div id="generatedMessage" class="hidden p-3 bg-gray-50 dark:bg-gray-700 rounded-lg text-sm"></div>
+                            </div>
+                        </div>
+
+                        <!-- Communication Templates -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="message-square" class="w-5 h-5 mr-2 text-primary-500"></i>Template Cepat</h3>
+                            <div class="space-y-2">
+                                <button onclick="useTemplate('salam')" class="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-600">
+                                    <span class="font-medium">Salam Islami</span>
+                                    <p class="text-xs text-gray-500 truncate">Assalamu'alaikum Wr. Wb...</p>
+                                </button>
+                                <button onclick="useTemplate('thanks')" class="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-600">
+                                    <span class="font-medium">Terima Kasih</span>
+                                    <p class="text-xs text-gray-500 truncate">Jazakallahu khairan atas...</p>
+                                </button>
+                                <button onclick="useTemplate('promo')" class="w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-600">
+                                    <span class="font-medium">Promo Berkah</span>
+                                    <p class="text-xs text-gray-500 truncate">Bismillah, kami persembahkan...</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recent Interactions -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="history" class="w-5 h-5 mr-2 text-primary-500"></i>Interaksi Terbaru</h3>
+                            <div class="space-y-3" id="recentInteractions"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const customers = [
+            { id: 1, name: 'Hj. Aminah', phone: '081234567890', segment: 'Premium', lastContact: '2025-01-28', status: 'active' },
+            { id: 2, name: 'Ust. Ahmad', phone: '081234567891', segment: 'Regular', lastContact: '2025-01-25', status: 'active' },
+            { id: 3, name: 'Ibu Fatimah', phone: '081234567892', segment: 'Premium', lastContact: '2025-01-20', status: 'followup' },
+            { id: 4, name: 'Bp. Umar', phone: '081234567893', segment: 'New', lastContact: '2025-01-15', status: 'inactive' },
+            { id: 5, name: 'Nn. Khadijah', phone: '081234567894', segment: 'Regular', lastContact: '2025-01-30', status: 'active' },
+        ];
+
+        const interactions = [
+            { customer: 'Hj. Aminah', type: 'WhatsApp', message: 'Follow up pesanan', time: '2 jam lalu' },
+            { customer: 'Ust. Ahmad', type: 'Telepon', message: 'Konfirmasi pembayaran', time: '5 jam lalu' },
+            { customer: 'Ibu Fatimah', type: 'Email', message: 'Kirim katalog', time: 'Kemarin' },
+        ];
+
+        const messageTemplates = {
+            greeting: "Assalamu'alaikum Warahmatullahi Wabarakatuh,\n\nSemoga Allah senantiasa melimpahkan keberkahan kepada Bapak/Ibu. Perkenalkan, kami dari [Nama Bisnis] ingin menyapa dan menawarkan produk/layanan halal kami.\n\nSemoga bermanfaat dan berkah.\nWassalamu'alaikum Wr. Wb.",
+            followup: "Assalamu'alaikum Wr. Wb,\n\nInsya Allah Bapak/Ibu dalam keadaan sehat. Kami ingin menindaklanjuti pembicaraan kita sebelumnya.\n\nApakah ada yang bisa kami bantu?\n\nJazakallahu khairan.",
+            promo: "Bismillahirrahmanirrahim,\n\nKabar gembira! Kami menghadirkan promo berkah dengan diskon hingga 20% untuk produk pilihan.\n\nPromo berlaku hingga akhir bulan ini. Semoga menjadi berkah bagi kita semua.\n\nWassalam.",
+            thanks: "Jazakallahu Khairan Katsiran,\n\nTerima kasih atas kepercayaan Bapak/Ibu kepada kami. Semoga produk/layanan kami bermanfaat dan membawa keberkahan.\n\nKami selalu siap melayani dengan sepenuh hati.\n\nBarakallahu fiikum.",
+            ramadhan: "Assalamu'alaikum Wr. Wb,\n\nMarhaban Ya Ramadhan! Semoga bulan suci ini membawa keberkahan, ampunan, dan kebaikan bagi kita semua.\n\nMohon maaf lahir dan batin atas segala khilaf.\n\nRamadhan Mubarak!"
+        };
+
+        function renderCustomers() {
+            const search = document.getElementById('searchCustomer').value.toLowerCase();
+            const filtered = customers.filter(c => c.name.toLowerCase().includes(search));
+            document.getElementById('customerTable').innerHTML = filtered.map(c => `
+                <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                    <td class="p-4"><div class="font-medium">${c.name}</div><div class="text-xs text-gray-500">${c.phone}</div></td>
+                    <td class="p-4"><span class="px-2 py-1 text-xs rounded-full ${c.segment === 'Premium' ? 'bg-amber-100 text-amber-700' : c.segment === 'New' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}">${c.segment}</span></td>
+                    <td class="p-4 text-sm">${c.lastContact}</td>
+                    <td class="p-4"><span class="px-2 py-1 text-xs rounded-full ${c.status === 'active' ? 'bg-green-100 text-green-700' : c.status === 'followup' ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-700'}">${c.status}</span></td>
+                    <td class="p-4"><button onclick="contactCustomer(${c.id})" class="text-primary-600 hover:underline text-sm">Hubungi</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderInteractions() {
+            document.getElementById('recentInteractions').innerHTML = interactions.map(i => `
+                <div class="flex items-start space-x-3 p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <div class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+                        <i data-lucide="${i.type === 'WhatsApp' ? 'message-circle' : i.type === 'Telepon' ? 'phone' : 'mail'}" class="w-4 h-4 text-primary-600"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium">${i.customer}</p>
+                        <p class="text-xs text-gray-500">${i.message}</p>
+                        <p class="text-xs text-gray-400 mt-1">${i.time}</p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function generateMessage() {
+            const type = document.getElementById('messageType').value;
+            const msg = messageTemplates[type];
+            const container = document.getElementById('generatedMessage');
+            container.innerHTML = `<pre class="whitespace-pre-wrap font-sans">${msg}</pre><button onclick="copyMessage()" class="mt-2 text-xs text-primary-600 hover:underline">Salin Pesan</button>`;
+            container.classList.remove('hidden');
+        }
+
+        function copyMessage() {
+            const text = document.getElementById('generatedMessage').querySelector('pre').textContent;
+            navigator.clipboard.writeText(text);
+            alert('Pesan disalin!');
+        }
+
+        function useTemplate(type) {
+            document.getElementById('messageType').value = type === 'salam' ? 'greeting' : type;
+            generateMessage();
+        }
+
+        function addCustomer() {
+            const name = prompt('Nama Pelanggan:');
+            if (name) {
+                customers.push({ id: Date.now(), name, phone: '08xxxxxxxxxx', segment: 'New', lastContact: new Date().toISOString().slice(0, 10), status: 'active' });
+                renderCustomers();
+            }
+        }
+
+        function contactCustomer(id) {
+            const c = customers.find(x => x.id === id);
+            alert(`Menghubungi ${c.name}...\nAssalamu'alaikum!`);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            renderCustomers();
+            renderInteractions();
+            document.getElementById('searchCustomer').addEventListener('input', renderCustomers);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

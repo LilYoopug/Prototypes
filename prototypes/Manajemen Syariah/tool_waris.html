@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Waris Islami - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554' },
+                        secondary: { '50': '#f0f9ff', '100': '#e0f2fe', '200': '#bae6fd', '300': '#7dd3fc', '400': '#38bdf8', '500': '#0ea5e9', '600': '#0284c7', '700': '#0369a1', '800': '#075985', '900': '#0c4a6e', '950': '#082f49' },
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        * { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .card-hover { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Overlay -->
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400 mr-4">
+                            <i data-lucide="menu" class="h-6 w-6"></i>
+                        </button>
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Kalkulator Waris Islami</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="toggleTheme()" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i data-lucide="moon" id="themeIcon" class="h-6 w-6"></i>
+                        </button>
+                        <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 lg:p-8">
+                <!-- Tool Header -->
+                <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-lg animate-fade-in">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full">
+                            <i data-lucide="scale" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold">Kalkulator Waris Islami</h1>
+                            <p class="mt-1 text-primary-100">Hitung pembagian waris sesuai ilmu faraid untuk keadilan dan menghindari sengketa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Input Form -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <!-- Estate Info -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md animate-slide-up">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="landmark" class="w-5 h-5 mr-2 text-primary-500"></i>
+                                Data Harta Warisan
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Total Harta Warisan (Rp)</label>
+                                    <input type="number" id="totalEstate" value="1000000000" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Hutang Pewaris (Rp)</label>
+                                    <input type="number" id="debts" value="50000000" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Biaya Pengurusan Jenazah (Rp)</label>
+                                    <input type="number" id="funeralCost" value="10000000" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Wasiat (Max 1/3) (Rp)</label>
+                                    <input type="number" id="wasiat" value="0" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Heirs Info -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md animate-slide-up">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="users" class="w-5 h-5 mr-2 text-primary-500"></i>
+                                Daftar Ahli Waris
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jenis Kelamin Pewaris</label>
+                                    <select id="deceasedGender" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                        <option value="male">Laki-laki</option>
+                                        <option value="female">Perempuan</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Istri</label>
+                                        <input type="number" id="wives" value="1" min="0" max="4" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Suami</label>
+                                        <input type="number" id="husband" value="0" min="0" max="1" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Anak Laki-laki</label>
+                                        <input type="number" id="sons" value="2" min="0" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Anak Perempuan</label>
+                                        <input type="number" id="daughters" value="1" min="0" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Ayah</label>
+                                        <select id="father" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                            <option value="0">Tidak Ada</option>
+                                            <option value="1">Ada</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Ibu</label>
+                                        <select id="mother" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                            <option value="0">Tidak Ada</option>
+                                            <option value="1" selected>Ada</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Saudara Laki-laki</label>
+                                        <input type="number" id="brothers" value="0" min="0" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Saudara Perempuan</label>
+                                        <input type="number" id="sisters" value="0" min="0" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="calculateInheritance()" class="mt-6 w-full py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition shadow-lg">
+                                <i data-lucide="calculator" class="w-5 h-5 inline mr-2"></i>
+                                Hitung Pembagian Waris
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Summary Cards -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="summaryCards">
+                            <div class="card-hover bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md">
+                                <span class="text-xs font-medium text-gray-500">Total Harta</span>
+                                <p id="totalEstateDisplay" class="text-lg font-bold text-gray-900 dark:text-gray-100 mt-1">Rp 1 M</p>
+                            </div>
+                            <div class="card-hover bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md">
+                                <span class="text-xs font-medium text-gray-500">Dikurangi</span>
+                                <p id="deductionsDisplay" class="text-lg font-bold text-red-600 mt-1">-Rp 60 Jt</p>
+                            </div>
+                            <div class="card-hover bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md">
+                                <span class="text-xs font-medium text-gray-500">Wasiat</span>
+                                <p id="wasiatDisplay" class="text-lg font-bold text-amber-600 mt-1">Rp 0</p>
+                            </div>
+                            <div class="card-hover bg-green-50 dark:bg-green-900/20 p-4 rounded-xl shadow-md border-2 border-green-500">
+                                <span class="text-xs font-medium text-green-600">Harta Waris Bersih</span>
+                                <p id="netEstateDisplay" class="text-lg font-bold text-green-700 dark:text-green-400 mt-1">Rp 940 Jt</p>
+                            </div>
+                        </div>
+
+                        <!-- Distribution Table -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="pie-chart" class="w-5 h-5 mr-2 text-primary-500"></i>
+                                Pembagian Waris (Faraid)
+                            </h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead>
+                                        <tr class="text-left text-gray-500 dark:text-gray-400 border-b dark:border-gray-700">
+                                            <th class="pb-3 font-medium">Ahli Waris</th>
+                                            <th class="pb-3 font-medium">Jumlah</th>
+                                            <th class="pb-3 font-medium">Bagian</th>
+                                            <th class="pb-3 font-medium">Persentase</th>
+                                            <th class="pb-3 font-medium text-right">Nominal</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="distributionTable" class="text-gray-700 dark:text-gray-300">
+                                        <!-- Results will be rendered here -->
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="border-t dark:border-gray-700 font-bold text-gray-900 dark:text-gray-100">
+                                            <td colspan="3" class="pt-3">Total</td>
+                                            <td id="totalPercentage" class="pt-3">100%</td>
+                                            <td id="totalAmount" class="pt-3 text-right">Rp 940.000.000</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- AI Explanation -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center">
+                                    <i data-lucide="sparkles" class="w-5 h-5 mr-2 text-primary-500"></i>
+                                    Penjelasan AI
+                                </h3>
+                                <button onclick="generateExplanation()" id="explainBtn" class="px-4 py-2 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-lg hover:bg-primary-200 text-sm font-medium">
+                                    Jelaskan
+                                </button>
+                            </div>
+                            <div id="explanationLoading" class="hidden py-8 text-center">
+                                <div class="inline-flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce"></div>
+                                    <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                    <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                                </div>
+                            </div>
+                            <div id="explanationResult" class="hidden text-sm text-gray-700 dark:text-gray-300 leading-relaxed"></div>
+                            <div id="explanationPlaceholder" class="text-sm text-gray-500 text-center py-4">
+                                Klik "Jelaskan" untuk mendapatkan penjelasan detail tentang dasar hukum pembagian waris ini.
+                            </div>
+                        </div>
+
+                        <!-- Dalil Card -->
+                        <div class="bg-primary-50 dark:bg-primary-900/20 p-5 rounded-2xl border-l-4 border-primary-500">
+                            <h4 class="font-bold text-primary-900 dark:text-primary-100 mb-2">Dalil Utama Ilmu Faraid</h4>
+                            <blockquote class="text-sm italic text-gray-700 dark:text-gray-300">
+                                "Allah mensyariatkan bagimu tentang (pembagian pusaka untuk) anak-anakmu. Yaitu: bagian seorang anak lelaki sama dengan bagian dua orang anak perempuan..."
+                            </blockquote>
+                            <p class="text-right text-sm text-gray-500 dark:text-gray-400 mt-2">— QS. An-Nisa: 11</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let calculationResult = null;
+
+        function calculateInheritance() {
+            const totalEstate = parseFloat(document.getElementById('totalEstate').value) || 0;
+            const debts = parseFloat(document.getElementById('debts').value) || 0;
+            const funeralCost = parseFloat(document.getElementById('funeralCost').value) || 0;
+            const wasiat = parseFloat(document.getElementById('wasiat').value) || 0;
+
+            // Calculate net estate
+            const deductions = debts + funeralCost;
+            const afterDeductions = totalEstate - deductions;
+            const maxWasiat = afterDeductions / 3;
+            const actualWasiat = Math.min(wasiat, maxWasiat);
+            const netEstate = afterDeductions - actualWasiat;
+
+            // Get heirs
+            const wives = parseInt(document.getElementById('wives').value) || 0;
+            const husband = parseInt(document.getElementById('husband').value) || 0;
+            const sons = parseInt(document.getElementById('sons').value) || 0;
+            const daughters = parseInt(document.getElementById('daughters').value) || 0;
+            const father = parseInt(document.getElementById('father').value) || 0;
+            const mother = parseInt(document.getElementById('mother').value) || 0;
+            const brothers = parseInt(document.getElementById('brothers').value) || 0;
+            const sisters = parseInt(document.getElementById('sisters').value) || 0;
+
+            // Simplified faraid calculation (this is a mock - real faraid is more complex)
+            const distribution = [];
+            let remaining = netEstate;
+            const hasChildren = sons > 0 || daughters > 0;
+
+            // Spouse share
+            if (wives > 0) {
+                const wifeShare = hasChildren ? 1/8 : 1/4;
+                const wifeAmount = netEstate * wifeShare;
+                distribution.push({ heir: 'Istri', count: wives, share: hasChildren ? '1/8' : '1/4', percentage: (wifeShare * 100), amount: wifeAmount / wives, total: wifeAmount });
+                remaining -= wifeAmount;
+            }
+
+            if (husband > 0) {
+                const husbandShare = hasChildren ? 1/4 : 1/2;
+                const husbandAmount = netEstate * husbandShare;
+                distribution.push({ heir: 'Suami', count: 1, share: hasChildren ? '1/4' : '1/2', percentage: (husbandShare * 100), amount: husbandAmount, total: husbandAmount });
+                remaining -= husbandAmount;
+            }
+
+            // Parents share
+            if (mother > 0) {
+                const motherShare = hasChildren ? 1/6 : (brothers + sisters > 1 ? 1/6 : 1/3);
+                const motherAmount = netEstate * motherShare;
+                distribution.push({ heir: 'Ibu', count: 1, share: hasChildren ? '1/6' : '1/3', percentage: (motherShare * 100), amount: motherAmount, total: motherAmount });
+                remaining -= motherAmount;
+            }
+
+            if (father > 0) {
+                const fatherShare = hasChildren ? 1/6 : 0;
+                const fatherAmount = netEstate * fatherShare;
+                if (fatherShare > 0) {
+                    distribution.push({ heir: 'Ayah', count: 1, share: '1/6', percentage: (fatherShare * 100), amount: fatherAmount, total: fatherAmount });
+                    remaining -= fatherAmount;
+                }
+            }
+
+            // Children share (ashabah)
+            if (sons > 0 || daughters > 0) {
+                const totalParts = (sons * 2) + daughters;
+                const partValue = remaining / totalParts;
+
+                if (sons > 0) {
+                    const sonTotal = partValue * 2 * sons;
+                    distribution.push({ heir: 'Anak Laki-laki', count: sons, share: 'Ashabah (2:1)', percentage: (sonTotal / netEstate * 100), amount: partValue * 2, total: sonTotal });
+                }
+                if (daughters > 0) {
+                    const daughterTotal = partValue * daughters;
+                    distribution.push({ heir: 'Anak Perempuan', count: daughters, share: 'Ashabah (2:1)', percentage: (daughterTotal / netEstate * 100), amount: partValue, total: daughterTotal });
+                }
+            }
+
+            calculationResult = {
+                totalEstate,
+                deductions,
+                wasiat: actualWasiat,
+                netEstate,
+                distribution
+            };
+
+            renderResults();
+        }
+
+        function renderResults() {
+            if (!calculationResult) return;
+
+            const { totalEstate, deductions, wasiat, netEstate, distribution } = calculationResult;
+
+            // Update summary cards
+            document.getElementById('totalEstateDisplay').textContent = formatCurrency(totalEstate);
+            document.getElementById('deductionsDisplay').textContent = '-' + formatCurrency(deductions);
+            document.getElementById('wasiatDisplay').textContent = formatCurrency(wasiat);
+            document.getElementById('netEstateDisplay').textContent = formatCurrency(netEstate);
+
+            // Update distribution table
+            const table = document.getElementById('distributionTable');
+            table.innerHTML = distribution.map(row => `
+                <tr class="border-b dark:border-gray-700">
+                    <td class="py-3 font-medium">${row.heir}</td>
+                    <td class="py-3">${row.count} orang</td>
+                    <td class="py-3">${row.share}</td>
+                    <td class="py-3">${row.percentage.toFixed(2)}%</td>
+                    <td class="py-3 text-right">
+                        <div>${formatCurrency(row.amount)}/orang</div>
+                        ${row.count > 1 ? `<div class="text-xs text-gray-500">Total: ${formatCurrency(row.total)}</div>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+
+            const totalPercentage = distribution.reduce((sum, row) => sum + row.percentage, 0);
+            const totalAmount = distribution.reduce((sum, row) => sum + row.total, 0);
+            document.getElementById('totalPercentage').textContent = totalPercentage.toFixed(2) + '%';
+            document.getElementById('totalAmount').textContent = formatCurrency(totalAmount);
+        }
+
+        function generateExplanation() {
+            const loading = document.getElementById('explanationLoading');
+            const result = document.getElementById('explanationResult');
+            const placeholder = document.getElementById('explanationPlaceholder');
+
+            placeholder.classList.add('hidden');
+            loading.classList.remove('hidden');
+            result.classList.add('hidden');
+
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                result.classList.remove('hidden');
+
+                result.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Urutan Pengeluaran Harta</h4>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li><strong>Biaya pengurusan jenazah</strong> - dikeluarkan terlebih dahulu</li>
+                                <li><strong>Pembayaran hutang</strong> - hak orang lain yang wajib dilunasi</li>
+                                <li><strong>Wasiat</strong> - maksimal 1/3 dari sisa setelah hutang</li>
+                                <li><strong>Pembagian waris</strong> - sisanya dibagi sesuai ketentuan faraid</li>
+                            </ol>
+                        </div>
+
+                        <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                            <h4 class="font-semibold text-green-800 dark:text-green-200 mb-2">Dasar Pembagian</h4>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li><strong>Istri:</strong> Mendapat 1/8 jika ada anak, 1/4 jika tidak ada anak (QS. An-Nisa: 12)</li>
+                                <li><strong>Ibu:</strong> Mendapat 1/6 jika ada anak, 1/3 jika tidak ada anak (QS. An-Nisa: 11)</li>
+                                <li><strong>Anak:</strong> Sebagai ashabah, anak laki-laki mendapat 2x bagian anak perempuan (QS. An-Nisa: 11)</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                            <h4 class="font-semibold text-amber-800 dark:text-amber-200 mb-2">Catatan Penting</h4>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Perhitungan ini bersifat ilustratif dan memerlukan validasi ulama/ahli faraid</li>
+                                <li>Kasus waris yang kompleks memerlukan konsultasi dengan ahli hukum Islam</li>
+                                <li>Terdapat kasus-kasus khusus seperti 'aul (penambahan) dan radd (pengembalian)</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        function formatCurrency(value) {
+            if (value >= 1000000000) {
+                return 'Rp ' + (value / 1000000000).toFixed(2) + ' M';
+            } else if (value >= 1000000) {
+                return 'Rp ' + (value / 1000000).toFixed(0) + ' Jt';
+            }
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(value);
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            sidebar.classList.toggle('translate-x-0');
+            if (sidebar.classList.contains('translate-x-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            html.classList.toggle('dark');
+            icon.setAttribute('data-lucide', html.classList.contains('dark') ? 'sun' : 'moon');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+                lucide.createIcons();
+            }
+            calculateInheritance();
+        });
+    </script>
+</body>
+</html>

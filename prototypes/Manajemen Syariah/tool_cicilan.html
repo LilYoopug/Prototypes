@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Cicilan Syariah - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Kalkulator Cicilan Syariah</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-teal-600 to-cyan-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="calculator" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Kalkulator Cicilan Syariah</h1>
+                            <p class="text-teal-100">Simulasikan pembiayaan Murabahah atau IMBT tanpa riba.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Box -->
+                <div class="mb-6 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border-l-4 border-amber-500">
+                    <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Perbedaan dengan Kredit Konvensional:</strong> Pada pembiayaan syariah, margin keuntungan ditetapkan di awal dan bersifat tetap (flat), bukan bunga yang dapat berubah.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <!-- Wizard Steps Progress -->
+                    <div class="mb-8">
+                        <div class="relative">
+                            <!-- Progress Line Background -->
+                            <div class="absolute top-5 left-0 right-0 h-1 bg-gray-200 dark:bg-gray-700 rounded"></div>
+                            <!-- Progress Line Fill -->
+                            <div id="progressBar" class="absolute top-5 left-0 h-1 bg-gradient-to-r from-teal-500 to-cyan-500 rounded transition-all duration-300" style="width: 25%"></div>
+                            <!-- Step Indicators -->
+                            <div class="flex justify-between relative">
+                                <div class="flex flex-col items-center w-16">
+                                    <div id="step1Indicator" class="w-10 h-10 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 text-white flex items-center justify-center font-semibold shadow-lg z-10">1</div>
+                                    <span class="text-xs mt-2 font-medium text-gray-600 dark:text-gray-400">Akad</span>
+                                </div>
+                                <div class="flex flex-col items-center w-16">
+                                    <div id="step2Indicator" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 flex items-center justify-center font-semibold z-10">2</div>
+                                    <span class="text-xs mt-2 font-medium text-gray-400">Barang</span>
+                                </div>
+                                <div class="flex flex-col items-center w-16">
+                                    <div id="step3Indicator" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 flex items-center justify-center font-semibold z-10">3</div>
+                                    <span class="text-xs mt-2 font-medium text-gray-400">Keuangan</span>
+                                </div>
+                                <div class="flex flex-col items-center w-16">
+                                    <div id="step4Indicator" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 flex items-center justify-center font-semibold z-10">4</div>
+                                    <span class="text-xs mt-2 font-medium text-gray-400">Hasil</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wizard Content -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                        <!-- Step 1: Pilih Akad -->
+                        <div id="step1" class="wizard-step p-8">
+                            <h3 class="text-xl font-bold mb-2 flex items-center"><i data-lucide="scroll-text" class="w-6 h-6 mr-2 text-primary-500"></i>Pilih Jenis Akad</h3>
+                            <p class="text-gray-500 dark:text-gray-400 mb-6">Pilih jenis akad pembiayaan yang sesuai dengan kebutuhan Anda</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div onclick="setAkad('murabahah')" id="cardMurabahah" class="cursor-pointer p-6 rounded-xl border-2 border-primary-500 bg-primary-50 dark:bg-primary-900/20 transition-all hover:shadow-lg">
+                                    <div class="flex items-center mb-3">
+                                        <div class="bg-primary-500 p-2 rounded-lg mr-3"><i data-lucide="shopping-bag" class="w-6 h-6 text-white"></i></div>
+                                        <h4 class="font-bold text-lg">Murabahah</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Jual beli barang dengan keuntungan yang disepakati. Bank membeli barang lalu menjualnya kepada Anda.</p>
+                                    <ul class="mt-3 text-xs space-y-1 text-gray-500">
+                                        <li>✓ Cocok untuk kendaraan & elektronik</li>
+                                        <li>✓ Harga jual tetap dari awal</li>
+                                        <li>✓ Proses cepat & mudah</li>
+                                    </ul>
+                                </div>
+
+                                <div onclick="setAkad('imbt')" id="cardImbt" class="cursor-pointer p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 transition-all hover:shadow-lg">
+                                    <div class="flex items-center mb-3">
+                                        <div class="bg-secondary-500 p-2 rounded-lg mr-3"><i data-lucide="home" class="w-6 h-6 text-white"></i></div>
+                                        <h4 class="font-bold text-lg">IMBT</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Ijarah Muntahiyah bit Tamlik. Sewa beli dengan opsi kepemilikan di akhir periode.</p>
+                                    <ul class="mt-3 text-xs space-y-1 text-gray-500">
+                                        <li>✓ Cocok untuk properti</li>
+                                        <li>✓ Fleksibilitas pembayaran sewa</li>
+                                        <li>✓ Opsi beli di akhir kontrak</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button onclick="nextStep()" class="px-6 py-3 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition flex items-center">
+                                    Lanjut <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Detail Barang -->
+                        <div id="step2" class="wizard-step p-8 hidden">
+                            <h3 class="text-xl font-bold mb-2 flex items-center"><i data-lucide="package" class="w-6 h-6 mr-2 text-primary-500"></i>Detail Barang</h3>
+                            <p class="text-gray-500 dark:text-gray-400 mb-6">Masukkan informasi barang yang akan dibiayai</p>
+
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Jenis Pembiayaan</label>
+                                    <select id="loanType" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg border-0 focus:ring-2 focus:ring-primary-500">
+                                        <option value="kendaraan">🚗 Kendaraan</option>
+                                        <option value="rumah">🏠 Rumah/Properti</option>
+                                        <option value="modal">💼 Modal Usaha</option>
+                                        <option value="multiguna">📦 Multiguna</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Harga Barang (Rp)</label>
+                                    <input type="number" id="price" min="10000000" max="2000000000" step="1000000" value="250000000" onchange="updateLabels()" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg border-0 focus:ring-2 focus:ring-primary-500" placeholder="Contoh: 250000000">
+                                    <p class="text-xs text-gray-500 mt-1">Min: Rp 10.000.000 | Max: Rp 2.000.000.000</p>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Uang Muka (%)</label>
+                                    <input type="number" id="dp" min="0" max="50" step="1" value="20" onchange="updateLabels()" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg border-0 focus:ring-2 focus:ring-primary-500" placeholder="Contoh: 20">
+                                    <p class="text-xs text-gray-500 mt-1">Min: 0% | Max: 50%</p>
+                                </div>
+
+                                <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl">
+                                    <div class="flex items-center">
+                                        <i data-lucide="info" class="w-5 h-5 text-blue-500 mr-2"></i>
+                                        <p class="text-sm text-blue-700 dark:text-blue-300">Uang muka Anda: <span id="dpAmount" class="font-bold">Rp 50.000.000</span></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between mt-8">
+                                <button onclick="prevStep()" class="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition flex items-center">
+                                    <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i> Kembali
+                                </button>
+                                <button onclick="nextStep()" class="px-6 py-3 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition flex items-center">
+                                    Lanjut <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Parameter Keuangan -->
+                        <div id="step3" class="wizard-step p-8 hidden">
+                            <h3 class="text-xl font-bold mb-2 flex items-center"><i data-lucide="percent" class="w-6 h-6 mr-2 text-primary-500"></i>Parameter Keuangan</h3>
+                            <p class="text-gray-500 dark:text-gray-400 mb-6">Atur margin keuntungan dan tenor pembiayaan</p>
+
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Margin Keuntungan (%)</label>
+                                    <input type="number" id="margin" min="5" max="25" step="0.5" value="10" onchange="updateLabels()" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg border-0 focus:ring-2 focus:ring-primary-500" placeholder="Contoh: 10">
+                                    <p class="text-xs text-gray-500 mt-1">Min: 5% | Max: 25%</p>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Tenor (bulan)</label>
+                                    <input type="number" id="tenor" min="12" max="180" step="1" value="60" onchange="updateLabels()" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg border-0 focus:ring-2 focus:ring-primary-500" placeholder="Contoh: 60">
+                                    <p class="text-xs text-gray-500 mt-1">Min: 12 bulan | Max: 180 bulan</p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-xl text-center">
+                                        <p class="text-xs text-gray-500">Estimasi Angsuran</p>
+                                        <p id="previewPayment" class="text-2xl font-bold text-green-600">Rp 0</p>
+                                    </div>
+                                    <div class="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-xl text-center">
+                                        <p class="text-xs text-gray-500">Total Pembayaran</p>
+                                        <p id="previewTotal" class="text-2xl font-bold text-purple-600">Rp 0</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between mt-8">
+                                <button onclick="prevStep()" class="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition flex items-center">
+                                    <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i> Kembali
+                                </button>
+                                <button onclick="nextStep()" class="px-6 py-3 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition flex items-center">
+                                    Lihat Hasil <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Hasil Simulasi -->
+                        <div id="step4" class="wizard-step p-8 hidden">
+                            <h3 class="text-xl font-bold mb-2 flex items-center"><i data-lucide="check-circle" class="w-6 h-6 mr-2 text-green-500"></i>Hasil Simulasi</h3>
+                            <p class="text-gray-500 dark:text-gray-400 mb-6">Berikut adalah ringkasan simulasi pembiayaan Anda</p>
+
+                            <!-- Main Result -->
+                            <div class="p-6 bg-gradient-to-r from-green-500 to-teal-500 rounded-2xl text-white text-center mb-6 shadow-lg">
+                                <p class="text-sm opacity-80 mb-1">Angsuran Per Bulan</p>
+                                <p id="monthlyPayment" class="text-5xl font-bold mb-2">Rp 0</p>
+                                <p class="text-sm opacity-80">Tetap sampai lunas (fixed)</p>
+                            </div>
+
+                            <!-- Summary Cards -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                                <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl text-center">
+                                    <p class="text-xs text-gray-500 mb-1">Harga Pokok</p>
+                                    <p id="basePriceResult" class="text-lg font-bold">Rp 0</p>
+                                </div>
+                                <div class="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl text-center">
+                                    <p class="text-xs text-gray-500 mb-1">Uang Muka</p>
+                                    <p id="dpResult" class="text-lg font-bold text-amber-600">Rp 0</p>
+                                </div>
+                                <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl text-center">
+                                    <p class="text-xs text-gray-500 mb-1">Pokok Pembiayaan</p>
+                                    <p id="principalResult" class="text-lg font-bold text-blue-600">Rp 0</p>
+                                </div>
+                                <div class="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-xl text-center">
+                                    <p class="text-xs text-gray-500 mb-1">Total Margin</p>
+                                    <p id="marginResult" class="text-lg font-bold text-purple-600">Rp 0</p>
+                                </div>
+                            </div>
+
+                            <!-- Total Breakdown -->
+                            <div class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl mb-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-gray-600 dark:text-gray-400">Total Harga Jual</span>
+                                    <span id="totalPrice" class="text-xl font-bold text-primary-600">Rp 0</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-gray-600 dark:text-gray-400">Total yang Dibayar</span>
+                                    <span id="totalPaid" class="text-xl font-bold">Rp 0</span>
+                                </div>
+                                <hr class="dark:border-gray-600 my-3">
+                                <div class="text-sm text-gray-500">
+                                    <p class="flex justify-between"><span>Akad:</span><span id="akadResult" class="font-medium">Murabahah</span></p>
+                                    <p class="flex justify-between"><span>Margin efektif:</span><span id="effectiveRate" class="font-medium">0% flat</span></p>
+                                </div>
+                            </div>
+
+                            <!-- Installment Table -->
+                            <div class="bg-white dark:bg-gray-700 rounded-xl shadow overflow-hidden mb-6">
+                                <div class="p-4 border-b dark:border-gray-600">
+                                    <h4 class="font-semibold flex items-center"><i data-lucide="table" class="w-5 h-5 mr-2 text-primary-500"></i>Tabel Angsuran (12 bulan pertama)</h4>
+                                </div>
+                                <div class="max-h-64 overflow-y-auto">
+                                    <table class="w-full text-sm">
+                                        <thead class="sticky top-0 bg-gray-50 dark:bg-gray-600"><tr class="text-left text-gray-500 dark:text-gray-300 border-b dark:border-gray-600">
+                                            <th class="p-3">Bulan</th><th class="p-3 text-right">Angsuran</th><th class="p-3 text-right">Sisa</th>
+                                        </tr></thead>
+                                        <tbody id="installmentTable"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Bank Comparison -->
+                            <div class="bg-white dark:bg-gray-700 rounded-xl shadow p-6 mb-6">
+                                <h4 class="font-semibold mb-4 flex items-center"><i data-lucide="git-compare" class="w-5 h-5 mr-2 text-primary-500"></i>Perbandingan Bank</h4>
+                                <div class="space-y-3" id="bankComparison"></div>
+                            </div>
+
+                            <div class="flex justify-between mt-8">
+                                <button onclick="prevStep()" class="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition flex items-center">
+                                    <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i> Kembali
+                                </button>
+                                <button onclick="resetWizard()" class="px-6 py-3 bg-teal-600 text-white rounded-lg font-medium hover:bg-teal-700 transition flex items-center">
+                                    <i data-lucide="rotate-ccw" class="w-5 h-5 mr-2"></i> Mulai Baru
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let currentAkad = 'murabahah';
+        let currentStep = 1;
+
+        function setAkad(type) {
+            currentAkad = type;
+            const murabahahCard = document.getElementById('cardMurabahah');
+            const imbtCard = document.getElementById('cardImbt');
+            
+            if (type === 'murabahah') {
+                murabahahCard.className = 'cursor-pointer p-6 rounded-xl border-2 border-primary-500 bg-primary-50 dark:bg-primary-900/20 transition-all hover:shadow-lg';
+                imbtCard.className = 'cursor-pointer p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 transition-all hover:shadow-lg';
+            } else {
+                imbtCard.className = 'cursor-pointer p-6 rounded-xl border-2 border-primary-500 bg-primary-50 dark:bg-primary-900/20 transition-all hover:shadow-lg';
+                murabahahCard.className = 'cursor-pointer p-6 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 transition-all hover:shadow-lg';
+            }
+        }
+
+        function updateLabels() {
+            const priceInput = document.getElementById('price');
+            const dpInput = document.getElementById('dp');
+            const marginInput = document.getElementById('margin');
+            const tenorInput = document.getElementById('tenor');
+
+            let price = 250000000;
+            let dpPercent = 20;
+            let marginPercent = 10;
+            let tenor = 60;
+
+            if (priceInput && priceInput.value) price = parseFloat(priceInput.value);
+            if (dpInput && dpInput.value) dpPercent = parseFloat(dpInput.value);
+            if (marginInput && marginInput.value) marginPercent = parseFloat(marginInput.value);
+            if (tenorInput && tenorInput.value) tenor = parseInt(tenorInput.value);
+
+            price = Math.max(10000000, Math.min(2000000000, price));
+            dpPercent = Math.max(0, Math.min(50, dpPercent));
+            marginPercent = Math.max(5, Math.min(25, marginPercent));
+            tenor = Math.max(12, Math.min(180, tenor));
+
+            const priceLabel = document.getElementById('priceLabel');
+            const dpLabel = document.getElementById('dpLabel');
+            const marginLabel = document.getElementById('marginLabel');
+            const tenorLabel = document.getElementById('tenorLabel');
+            const dpAmount = document.getElementById('dpAmount');
+            
+            if (priceLabel) priceLabel.textContent = formatCurrency(price);
+            if (dpLabel) dpLabel.textContent = dpPercent + '%';
+            if (marginLabel) marginLabel.textContent = marginPercent + '%';
+            if (tenorLabel) tenorLabel.textContent = tenor + ' bulan';
+            
+            const dp = price * (dpPercent / 100);
+            if (dpAmount) dpAmount.textContent = formatCurrency(dp);
+
+            const principal = price - dp;
+            const totalMargin = principal * (marginPercent / 100) * (tenor / 12);
+            const totalPaid = dp + principal + totalMargin;
+            const monthlyPayment = (principal + totalMargin) / tenor;
+
+            const previewPayment = document.getElementById('previewPayment');
+            const previewTotal = document.getElementById('previewTotal');
+            
+            if (previewPayment) previewPayment.textContent = formatCurrency(monthlyPayment);
+            if (previewTotal) previewTotal.textContent = formatCurrency(totalPaid);
+        }
+
+        function calculate() {
+            const priceInput = document.getElementById('price');
+            const dpInput = document.getElementById('dp');
+            const marginInput = document.getElementById('margin');
+            const tenorInput = document.getElementById('tenor');
+
+            let price = 250000000;
+            let dpPercent = 20;
+            let marginPercent = 10;
+            let tenor = 60;
+
+            if (priceInput && priceInput.value) price = parseFloat(priceInput.value);
+            if (dpInput && dpInput.value) dpPercent = parseFloat(dpInput.value);
+            if (marginInput && marginInput.value) marginPercent = parseFloat(marginInput.value);
+            if (tenorInput && tenorInput.value) tenor = parseInt(tenorInput.value);
+
+            price = Math.max(10000000, Math.min(2000000000, price));
+            dpPercent = Math.max(0, Math.min(50, dpPercent));
+            marginPercent = Math.max(5, Math.min(25, marginPercent));
+            tenor = Math.max(12, Math.min(180, tenor));
+
+            const dp = price * (dpPercent / 100);
+            const principal = price - dp;
+            const totalMargin = principal * (marginPercent / 100) * (tenor / 12);
+            const totalPrice = price + totalMargin;
+            const totalPaid = dp + principal + totalMargin;
+            const monthlyPayment = (principal + totalMargin) / tenor;
+            const effectiveRate = (marginPercent * (tenor / 12) / (tenor / 12)).toFixed(2);
+
+            // Update labels
+            const priceLabel = document.getElementById('priceLabel');
+            const dpLabel = document.getElementById('dpLabel');
+            const marginLabel = document.getElementById('marginLabel');
+            const tenorLabel = document.getElementById('tenorLabel');
+            const dpAmount = document.getElementById('dpAmount');
+            
+            if (priceLabel) priceLabel.textContent = formatCurrency(price);
+            if (dpLabel) dpLabel.textContent = dpPercent + '%';
+            if (marginLabel) marginLabel.textContent = marginPercent + '%';
+            if (tenorLabel) tenorLabel.textContent = tenor + ' bulan';
+            if (dpAmount) dpAmount.textContent = formatCurrency(dp);
+
+            // Update results
+            const monthlyPaymentEl = document.getElementById('monthlyPayment');
+            const basePriceResult = document.getElementById('basePriceResult');
+            const dpResult = document.getElementById('dpResult');
+            const principalResult = document.getElementById('principalResult');
+            const marginResult = document.getElementById('marginResult');
+            const totalPriceEl = document.getElementById('totalPrice');
+            const totalPaidEl = document.getElementById('totalPaid');
+            const effectiveRateEl = document.getElementById('effectiveRate');
+            const akadResult = document.getElementById('akadResult');
+            const previewPayment = document.getElementById('previewPayment');
+            const previewTotal = document.getElementById('previewTotal');
+            
+            if (monthlyPaymentEl) monthlyPaymentEl.textContent = formatCurrency(monthlyPayment);
+            if (basePriceResult) basePriceResult.textContent = formatCurrency(price);
+            if (dpResult) dpResult.textContent = formatCurrency(dp);
+            if (principalResult) principalResult.textContent = formatCurrency(principal);
+            if (marginResult) marginResult.textContent = formatCurrency(totalMargin);
+            if (totalPriceEl) totalPriceEl.textContent = formatCurrency(totalPrice);
+            if (totalPaidEl) totalPaidEl.textContent = formatCurrency(totalPaid);
+            if (effectiveRateEl) effectiveRateEl.textContent = marginPercent + '% flat';
+            if (akadResult) akadResult.textContent = currentAkad === 'murabahah' ? 'Murabahah' : 'IMBT';
+            if (previewPayment) previewPayment.textContent = formatCurrency(monthlyPayment);
+            if (previewTotal) previewTotal.textContent = formatCurrency(totalPaid);
+
+            // Installment table
+            let remaining = principal + totalMargin;
+            let tableHTML = '';
+            for (let i = 1; i <= Math.min(tenor, 12); i++) {
+                remaining -= monthlyPayment;
+                tableHTML += `
+                    <tr class="border-b dark:border-gray-600">
+                        <td class="p-3">${i}</td>
+                        <td class="p-3 text-right">${formatCurrency(monthlyPayment)}</td>
+                        <td class="p-3 text-right">${formatCurrency(Math.max(0, remaining))}</td>
+                    </tr>
+                `;
+            }
+            if (tenor > 12) {
+                tableHTML += `<tr><td colspan="3" class="p-3 text-center text-gray-500">... dan ${tenor - 12} bulan lainnya</td></tr>`;
+            }
+            const installmentTable = document.getElementById('installmentTable');
+            if (installmentTable) installmentTable.innerHTML = tableHTML;
+
+            // Bank comparison
+            renderBankComparison(monthlyPayment, marginPercent);
+        }
+
+        function renderBankComparison(basePayment, baseMargin) {
+            const banks = [
+                { name: 'Bank Syariah Indonesia', margin: baseMargin - 0.5 },
+                { name: 'Bank Muamalat', margin: baseMargin },
+                { name: 'BNI Syariah', margin: baseMargin + 0.5 },
+                { name: 'BRI Syariah', margin: baseMargin + 0.3 },
+            ];
+
+            document.getElementById('bankComparison').innerHTML = banks.map(b => {
+                const diff = ((b.margin - baseMargin) / baseMargin * 100).toFixed(1);
+                return `
+                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-600/50 rounded-lg">
+                        <div>
+                            <p class="font-medium text-sm">${b.name}</p>
+                            <p class="text-xs text-gray-500">Margin ${b.margin}%</p>
+                        </div>
+                        <span class="text-sm ${diff <= 0 ? 'text-green-600' : 'text-amber-600'}">${diff <= 0 ? '' : '+'}${diff}%</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatCurrency(v) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
+        }
+
+        function nextStep() {
+            if (currentStep < 4) {
+                document.getElementById(`step${currentStep}`).classList.add('hidden');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.remove('hidden');
+                updateStepIndicators();
+                if (currentStep === 4) {
+                    updateLabels();
+                    calculate();
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.add('hidden');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.remove('hidden');
+                updateStepIndicators();
+            }
+        }
+
+        function updateStepIndicators() {
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = `${currentStep * 25}%`;
+
+            for (let i = 1; i <= 4; i++) {
+                const indicator = document.getElementById(`step${i}Indicator`);
+                if (i <= currentStep) {
+                    indicator.className = 'w-10 h-10 rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 text-white flex items-center justify-center font-semibold shadow-lg';
+                } else {
+                    indicator.className = 'w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 flex items-center justify-center font-semibold';
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function resetWizard() {
+            currentStep = 1;
+            document.querySelectorAll('.wizard-step').forEach((step, index) => {
+                if (index === 0) {
+                    step.classList.remove('hidden');
+                } else {
+                    step.classList.add('hidden');
+                }
+            });
+            updateStepIndicators();
+            setAkad('murabahah');
+            document.getElementById('price').value = 250000000;
+            document.getElementById('dp').value = 20;
+            document.getElementById('margin').value = 10;
+            document.getElementById('tenor').value = 60;
+            updateLabels();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            updateLabels();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

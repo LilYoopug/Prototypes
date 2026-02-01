@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Manajemen Syariah OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554' },
+                        secondary: { '50': '#f0f9ff', '100': '#e0f2fe', '200': '#bae6fd', '300': '#7dd3fc', '400': '#38bdf8', '500': '#0ea5e9', '600': '#0284c7', '700': '#0369a1', '800': '#075985', '900': '#0c4a6e', '950': '#082f49' },
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                        'scale-in': 'scaleIn 0.3s ease-out',
+                        'shake': 'shake 0.4s ease-out',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-8px)' },
+                            '75%': { transform: 'translateX(8px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/recharts/umd/Recharts.min.js"></script>
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        * {
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .kpi-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .kpi-card:hover .kpi-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+        
+        .kpi-icon {
+            transition: transform 0.3s ease-out;
+        }
+        
+        .btn-primary {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        .btn-secondary {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        
+        .btn-secondary:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        .progress-bar {
+            transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .task-item {
+            transition: all 0.2s ease-out;
+        }
+        
+        .task-item:hover {
+            transform: translateX(4px);
+        }
+        
+        .task-checkbox:checked + .task-text {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .filter-pill {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .filter-pill:hover {
+            transform: scale(1.05) translateY(-2px);
+        }
+        
+        .filter-pill.active {
+            transform: scale(1.1);
+        }
+        
+        .input-field {
+            transition: all 0.2s ease-out;
+        }
+        
+        .input-field:focus {
+            transform: scale(1.01);
+        }
+        
+        .loading-dot {
+            animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .loading-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .loading-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        .shimmer-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shimmer-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s linear infinite;
+        }
+        
+        .modal-backdrop {
+            transition: opacity 0.3s ease-out;
+        }
+        
+        .modal-content {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .count-up {
+            animation: countUp 0.8s ease-out;
+        }
+        
+        .chart-container {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .goal-tracker {
+            animation: slideUp 0.4s ease-out;
+        }
+        
+        .goal-tracker:nth-child(1) { animation-delay: 0.1s; }
+        .goal-tracker:nth-child(2) { animation-delay: 0.2s; }
+        .goal-tracker:nth-child(3) { animation-delay: 0.3s; }
+        .goal-tracker:nth-child(4) { animation-delay: 0.4s; }
+        
+        .kpi-card {
+            animation: slideUp 0.4s ease-out;
+        }
+        
+        .kpi-card:nth-child(1) { animation-delay: 0.1s; }
+        .kpi-card:nth-child(2) { animation-delay: 0.2s; }
+        .kpi-card:nth-child(3) { animation-delay: 0.3s; }
+        .kpi-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        .ai-insight-card {
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        .success-glow {
+            animation: successGlow 0.6s ease-out;
+        }
+        
+        @keyframes successGlow {
+            0% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+            50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.5); }
+            100% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        
+        .subtask-expand {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        
+        .subtask-expand.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+        
+        .checkbox-custom {
+            transition: all 0.15s ease-out;
+        }
+        
+        .checkbox-custom:checked {
+            transform: scale(0.9);
+        }
+        
+        .checkbox-custom:checked + svg {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .checkbox-custom + svg {
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.15s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Overlay for Mobile -->
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col">
+            <!-- Sidebar Header -->
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <div class="flex-1 overflow-y-auto">
+                <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                    <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                    <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                    <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                    <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                    <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                    <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                    <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                    <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                    <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                    <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                    <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                    <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                    <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                    <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                    <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                    <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                    <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                    <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                    <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                    <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                    <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                    <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                    <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                    <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                    <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                    <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                    <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                    <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+                </nav>
+
+                <div class="px-4">
+                    <hr class="border-gray-200 dark:border-gray-700" />
+                </div>
+
+                <!-- Directory Section -->
+                <div class="p-4 text-gray-600 dark:text-gray-300">
+                    <button onclick="toggleDirectory()" class="flex items-center w-full p-2 text-sm font-medium transition-colors duration-200 rounded-lg hover:bg-primary-100 dark:hover:bg-gray-700">
+                        <i data-lucide="folder" class="w-6 h-6 mr-3"></i>
+                        <span class="truncate font-semibold">Directory Wawasan</span>
+                        <i data-lucide="chevron-down" id="directoryChevron" class="w-4 h-4 ml-auto transition-transform"></i>
+                    </button>
+
+                    <div id="directoryContent" class="mt-2 space-y-1">
+                        <div class="px-2 pb-2">
+                            <input type="text" placeholder="Cari wawasan..." class="w-full px-3 py-1.5 text-sm text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-md focus:outline-none focus:ring-1 focus:ring-primary-500">
+                        </div>
+
+                        <!-- Al-Qur'an -->
+                        <div class="directory-node">
+                            <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 1rem;">
+                                <i data-lucide="chevron-down" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span class="truncate font-semibold">Al-Qur'an</span>
+                            </div>
+                            <div class="border-l border-gray-200 dark:border-gray-600" style="margin-left: 1.5rem;">
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Amanah (QS. An-Nisa: 58)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Syura (QS. Asy-Syura: 38)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Adil (QS. An-Nahl: 90)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- As-Sunnah -->
+                        <div class="directory-node">
+                            <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 1rem;">
+                                <i data-lucide="chevron-down" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span class="truncate font-semibold">As-Sunnah</span>
+                            </div>
+                            <div class="border-l border-gray-200 dark:border-gray-600" style="margin-left: 1.5rem;">
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Upah Tepat Waktu</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Profesionalisme (Itqan)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Maqasid Syariah -->
+                        <div class="directory-node">
+                            <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 1rem;">
+                                <i data-lucide="chevron-down" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span class="truncate font-semibold">Maqasid Syariah</span>
+                            </div>
+                            <div class="border-l border-gray-200 dark:border-gray-600" style="margin-left: 1.5rem;">
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz ad-Din</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz an-Nafs</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz al-Aql</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz an-Nasl</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz al-Mal</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prinsip POAC Islami -->
+                        <div class="directory-node">
+                            <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 1rem;">
+                                <i data-lucide="chevron-down" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span class="truncate font-semibold">Prinsip POAC Islami</span>
+                            </div>
+                            <div class="border-l border-gray-200 dark:border-gray-600" style="margin-left: 1.5rem;">
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Planning (Takhthith)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Organizing (Tanzhim)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Actuating (Tawjih)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Controlling (Riqabah)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none">
+                            <i data-lucide="menu" class="h-6 w-6"></i>
+                        </button>
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100 ml-4 lg:ml-0 hidden sm:block">
+                            Manajemen Syariah OS
+                        </h1>
+                    </div>
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <button class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800" aria-label="Open AI Assistant">
+                            <i data-lucide="message-square" class="h-6 w-6"></i>
+                        </button>
+                        <button onclick="toggleTheme()" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800" aria-label="Toggle theme">
+                            <i data-lucide="moon" id="themeIcon" class="h-6 w-6"></i>
+                        </button>
+                        <div class="relative">
+                            <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
+                                <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 lg:p-8">
+                <!-- Welcome Banner -->
+                <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-lg animate-fade-in">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full">
+                            <i data-lucide="home" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold">Selamat Datang di Manajemen Syariah OS</h1>
+                            <p class="mt-1 text-primary-100">Platform terpadu untuk wawasan, alat, dan monitoring manajemen berbasis Syariah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Header Section -->
+                <div class="flex flex-wrap justify-between items-center gap-4 mb-8 animate-fade-in">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Monitoring Dashboard</h2>
+                    <div class="flex items-center space-x-2 flex-wrap">
+                        <div class="relative">
+                            <select id="dateRange" class="appearance-none cursor-pointer pl-10 pr-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all hover:border-primary-400">
+                                <option value="all">Semua Waktu</option>
+                                <option value="30">30 Hari Terakhir</option>
+                                <option value="7">7 Hari Terakhir</option>
+                            </select>
+                            <i data-lucide="calendar-days" class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                        </div>
+                        <button onclick="exportPDF()" class="btn-primary flex items-center px-3 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                            <i data-lucide="download" class="w-4 h-4 mr-2"></i>
+                            PDF
+                        </button>
+                        <button onclick="exportExcel()" class="btn-secondary flex items-center px-3 py-2 text-sm font-medium text-white bg-secondary-600 rounded-lg hover:bg-secondary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary-500">
+                            <i data-lucide="download" class="w-4 h-4 mr-2"></i>
+                            Excel
+                        </button>
+                    </div>
+                </div>
+
+        <!-- AI Insight Card -->
+        <div class="ai-insight-card bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-primary-200 dark:border-primary-700/50 mb-8">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center">
+                        <i data-lucide="sparkles" class="w-6 h-6 mr-3 text-primary-500"></i>
+                        Insight Mingguan dari AI
+                    </h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Dapatkan ringkasan dan rekomendasi berbasis data Anda.</p>
+                </div>
+                <button onclick="generateInsight()" id="generateInsightBtn" class="btn-primary flex-shrink-0 items-center px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:bg-primary-400 disabled:cursor-not-allowed">
+                    <span id="generateBtnText">Hasilkan Insight</span>
+                </button>
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                <div id="insightLoading" class="hidden">
+                    <div class="flex justify-center items-center h-24">
+                        <div class="flex items-center space-x-2">
+                            <div class="loading-dot w-2 h-2 bg-primary-500 rounded-full"></div>
+                            <div class="loading-dot w-2 h-2 bg-primary-500 rounded-full"></div>
+                            <div class="loading-dot w-2 h-2 bg-primary-500 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="insightError" class="hidden">
+                    <p class="text-sm text-red-500">Terjadi kesalahan saat mencoba menghasilkan insight. Silakan coba lagi.</p>
+                </div>
+                <div id="insightContent" class="hidden">
+                    <div class="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed"></div>
+                </div>
+                <div id="insightPlaceholder" class="text-sm text-center text-gray-500 dark:text-gray-400 py-4">
+                    Klik "Hasilkan Insight" untuk mendapatkan analisis AI tentang kinerja Anda.
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8" id="kpiCards">
+            <!-- KPI cards will be rendered here -->
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            <!-- Goals Progress Chart -->
+            <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md chart-container">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Goal Progress (%)</h3>
+                <div class="h-96" id="chartContainer">
+                    <div class="flex items-center justify-center h-full text-gray-500 dark:text-gray-400">
+                        Loading Chart...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column for Goals & Tasks -->
+            <div class="lg:col-span-1 space-y-8">
+                <!-- Goal Trackers List -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Goals & Targets</h3>
+                    <div class="space-y-6" id="goalTrackers">
+                        <!-- Goal trackers will be rendered here -->
+                    </div>
+                </div>
+                
+                <!-- Task Manager -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Daftar Tugas Harian</h3>
+                    
+                    <form id="addTaskForm" class="flex flex-col sm:flex-row gap-2 mb-4">
+                        <input type="text" id="newTaskText" placeholder="Tambah tugas baru..." class="input-field flex-1 w-full px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <div class="flex gap-2">
+                            <input type="text" id="newTaskCategory" placeholder="Kategori (opsional)" list="categories-datalist" class="input-field w-full sm:w-36 px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            <datalist id="categories-datalist">
+                                <option value="Umum"></option>
+                                <option value="Pekerjaan"></option>
+                                <option value="Pribadi"></option>
+                            </datalist>
+                            <button type="submit" id="addTaskBtn" class="btn-primary px-4 py-2 bg-primary-600 text-white rounded-lg disabled:bg-primary-400 dark:disabled:bg-primary-800 hover:bg-primary-700 transition" disabled>
+                                Add
+                            </button>
+                            <button type="button" onclick="exportTasksCSV()" id="exportCSVBtn" class="btn-secondary p-2 bg-secondary-600 text-white rounded-lg disabled:bg-secondary-400 dark:disabled:bg-secondary-800 hover:bg-secondary-700 transition" disabled aria-label="Export Tasks as CSV">
+                                <i data-lucide="download" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mb-4">
+                        <input type="text" id="searchQuery" placeholder="Cari tugas..." class="input-field w-full px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    
+                    <div class="mb-4 flex flex-wrap gap-2" id="filterButtons">
+                        <button onclick="filterTasks(null)" class="filter-pill active px-3 py-1 text-xs font-medium rounded-full bg-primary-600 text-white">All</button>
+                        <button onclick="filterTasks('Umum')" class="filter-pill px-3 py-1 text-xs font-medium rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600">Umum</button>
+                        <button onclick="filterTasks('Pekerjaan')" class="filter-pill px-3 py-1 text-xs font-medium rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600">Pekerjaan</button>
+                        <button onclick="filterTasks('Pribadi')" class="filter-pill px-3 py-1 text-xs font-medium rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600">Pribadi</button>
+                    </div>
+
+                    <ul class="space-y-3 max-h-96 overflow-y-auto pr-2" id="taskList">
+                        <!-- Tasks will be rendered here -->
+                    </ul>
+                    <div id="emptyTasks" class="text-center text-sm text-gray-500 dark:text-gray-400 py-4">
+                        Belum ada tugas.
+                    </div>
+                </div>
+            </div>
+        </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Dependency Modal -->
+    <div id="dependencyModal" class="fixed inset-0 bg-black bg-opacity-60 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="modal-content bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-lg">
+            <div class="p-6 border-b dark:border-gray-700">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">Kelola Dependensi</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-400 truncate" id="modalTaskText"></p>
+            </div>
+            <div class="p-6 max-h-[60vh] overflow-y-auto">
+                <div class="mb-6">
+                    <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Tugas Prasyarat (Harus selesai dahulu):</h4>
+                    <ul id="modalDependenciesList" class="space-y-2">
+                        <!-- Dependencies will be rendered here -->
+                    </ul>
+                    <p id="modalNoDeps" class="text-sm text-gray-500 dark:text-gray-400 hidden">Belum ada prasyarat.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-2 text-gray-800 dark:text-gray-200">Tambah Prasyarat Baru:</h4>
+                    <div class="flex gap-2">
+                        <select id="newDependencySelect" class="flex-1 w-full px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            <option value="">Pilih sebuah tugas...</option>
+                        </select>
+                        <button onclick="addDependency()" id="addDepBtn" class="btn-primary px-4 py-2 bg-primary-600 text-white rounded-lg disabled:bg-primary-400 hover:bg-primary-700 transition" disabled>Tambah</button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-gray-50 dark:bg-gray-700/50 border-t dark:border-gray-700 text-right">
+                <button onclick="closeDependencyModal()" class="px-4 py-2 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mock Data
+        const kpiData = [
+            { title: 'Wage Timeliness Ratio', value: '98.5%', change: '+1.2%', changeType: 'increase', icon: 'check-circle' },
+            { title: 'Contract Fulfillment Rate', value: '99.2%', change: '+0.3%', changeType: 'increase', icon: 'file-check' },
+            { title: 'Zakat Distributed (YTD)', value: 'Rp 85 Juta', change: '+15%', changeType: 'increase', icon: 'trending-up' },
+            { title: 'Audit Findings Closure', value: '95%', change: '-0.5%', changeType: 'decrease', icon: 'pie-chart' }
+        ];
+
+        const goalData = [
+            { id: 'g1', title: 'Target Sedekah Bulanan', target: 5000000, progress: 3750000, unit: 'Rp' },
+            { id: 'g2', title: 'Jumlah Transaksi Halal', target: 1000, progress: 820, unit: 'transaksi' },
+            { id: 'g3', title: 'Kepatuhan Akad', target: 100, progress: 99, unit: '%' },
+            { id: 'g4', title: 'Penerima Manfaat Wakaf', target: 50, progress: 45, unit: 'orang' }
+        ];
+
+        let tasks = [];
+        let currentFilter = null;
+        let selectedTaskForDeps = null;
+
+        // Render KPI Cards
+        function renderKpiCards() {
+            const container = document.getElementById('kpiCards');
+            container.innerHTML = kpiData.map((kpi, index) => {
+                const isIncrease = kpi.changeType === 'increase';
+                const changeColor = isIncrease ? 'text-green-500' : 'text-red-500';
+                const bgColor = isIncrease ? 'bg-green-100 dark:bg-green-900/50' : 'bg-red-100 dark:bg-red-900/50';
+                const iconColor = isIncrease ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400';
+                
+                return `
+                    <div class="kpi-card bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md flex items-start space-x-4" style="animation-delay: ${index * 0.1}s">
+                        <div class="kpi-icon p-3 rounded-full ${bgColor}">
+                            <i data-lucide="${kpi.icon}" class="w-6 h-6 ${iconColor}"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">${kpi.title}</p>
+                            <div class="flex items-baseline space-x-2 mt-1">
+                                <p class="text-2xl font-semibold text-gray-900 dark:text-gray-100 count-up">${kpi.value}</p>
+                                <span class="text-sm font-semibold ${changeColor}">${kpi.change}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // Render Goal Trackers
+        function renderGoalTrackers() {
+            const container = document.getElementById('goalTrackers');
+            container.innerHTML = goalData.map((goal, index) => {
+                const percentage = Math.min(Math.round((goal.progress / goal.target) * 100), 100);
+                return `
+                    <div class="goal-tracker" style="animation-delay: ${index * 0.1}s">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">${goal.title}</span>
+                            <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                                ${goal.progress.toLocaleString()} / ${goal.target.toLocaleString()} ${goal.unit !== '%' ? goal.unit : ''}
+                            </span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+                            <div class="progress-bar bg-primary-600 h-2.5 rounded-full" style="width: 0%" data-width="${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Animate progress bars
+            setTimeout(() => {
+                document.querySelectorAll('.progress-bar').forEach(bar => {
+                    bar.style.width = bar.dataset.width;
+                });
+            }, 100);
+        }
+
+        // Render Chart
+        function renderChart() {
+            const container = document.getElementById('chartContainer');
+            
+            // Check if Recharts is loaded
+            if (typeof Recharts === 'undefined') {
+                setTimeout(renderChart, 100);
+                return;
+            }
+
+            const { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } = Recharts;
+            
+            const chartData = goalData.map(g => ({
+                name: g.title.split(' ').slice(0, 2).join(' '),
+                progress: Math.round((g.progress / g.target) * 100)
+            }));
+
+            const chartElement = React.createElement(ResponsiveContainer, { width: '100%', height: '100%' },
+                React.createElement(BarChart, { 
+                    data: chartData, 
+                    margin: { top: 5, right: 20, left: -10, bottom: 5 }
+                },
+                    React.createElement(CartesianGrid, { strokeDasharray: '3 3', stroke: 'rgba(128, 128, 128, 0.2)' }),
+                    React.createElement(XAxis, { dataKey: 'name', tick: { fill: 'currentColor' }, className: 'text-xs' }),
+                    React.createElement(YAxis, { unit: '%', tick: { fill: 'currentColor' } }),
+                    React.createElement(Tooltip, {
+                        contentStyle: {
+                            backgroundColor: 'rgba(31, 41, 55, 0.8)',
+                            borderColor: 'rgba(255, 255, 255, 0.2)',
+                            color: 'white',
+                            borderRadius: '0.5rem'
+                        },
+                        cursor: { fill: 'rgba(128, 128, 128, 0.1)' }
+                    }),
+                    React.createElement(Legend),
+                    React.createElement(Bar, { 
+                        dataKey: 'progress', 
+                        fill: '#3b82f6', 
+                        name: 'Progress (%)', 
+                        barSize: 30, 
+                        radius: [4, 4, 0, 0] 
+                    })
+                )
+            );
+
+            ReactDOM.render(chartElement, container);
+        }
+
+        // Task Manager Functions
+        function renderTasks() {
+            const container = document.getElementById('taskList');
+            const emptyState = document.getElementById('emptyTasks');
+            const exportBtn = document.getElementById('exportCSVBtn');
+            
+            let filteredTasks = tasks;
+            if (currentFilter) {
+                filteredTasks = tasks.filter(task => task.category === currentFilter);
+            }
+            
+            const searchQuery = document.getElementById('searchQuery').value.toLowerCase();
+            if (searchQuery) {
+                filteredTasks = filteredTasks.filter(task => task.text.toLowerCase().includes(searchQuery));
+            }
+
+            if (filteredTasks.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.textContent = tasks.length > 0 ? 'Tidak ada tugas yang cocok dengan filter.' : 'Belum ada tugas.';
+                exportBtn.disabled = true;
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            exportBtn.disabled = false;
+
+            container.innerHTML = filteredTasks.map(task => {
+                const isLocked = isTaskLocked(task);
+                const subtasks = task.subtasks || [];
+                const completedSubtasks = subtasks.filter(st => st.completed).length;
+                const subtaskProgress = subtasks.length > 0 ? (completedSubtasks / subtasks.length) * 100 : 0;
+
+                return `
+                    <li class="task-item bg-gray-50 dark:bg-gray-700/50 p-3 rounded-lg group ${isLocked ? 'opacity-60' : ''}">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center flex-grow overflow-hidden mr-2">
+                                ${isLocked ? `<i data-lucide="lock-closed" class="w-4 h-4 text-yellow-500 flex-shrink-0 mr-2" title="Tugas terkunci, selesaikan prasyaratnya"></i>` : ''}
+                                <input type="checkbox" ${task.completed ? 'checked' : ''} ${isLocked && !task.completed ? 'disabled' : ''} 
+                                    onchange="toggleTask('${task.id}')" 
+                                    class="checkbox-custom h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 flex-shrink-0 ${isLocked ? 'cursor-not-allowed' : 'cursor-pointer'}">
+                                <span class="task-text ml-3 text-sm text-gray-800 dark:text-gray-200 truncate ${task.completed ? 'line-through text-gray-500 dark:text-gray-400' : ''}">${task.text}</span>
+                            </div>
+                            <div class="flex items-center space-x-2 flex-shrink-0">
+                                <span class="text-xs font-semibold text-secondary-700 dark:text-secondary-400 bg-secondary-100 dark:bg-secondary-900/50 px-2 py-1 rounded-full cursor-pointer hover:bg-secondary-200 dark:hover:bg-secondary-800" onclick="editTaskCategory('${task.id}')">
+                                    ${task.category || 'Uncategorized'}
+                                </span>
+                                <button onclick="toggleSubtasks('${task.id}')" class="text-gray-400 hover:text-primary-500" aria-label="Manage Subtasks">
+                                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="openDependencyModal('${task.id}')" class="text-gray-400 hover:text-primary-500" aria-label="Manage Dependencies">
+                                    <i data-lucide="link" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="deleteTask('${task.id}')" class="text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition opacity-0 group-hover:opacity-100" aria-label="Delete task">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        ${subtasks.length > 0 ? `
+                            <div class="pl-7 mt-2">
+                                <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-1.5 overflow-hidden">
+                                    <div class="progress-bar bg-secondary-500 h-1.5 rounded-full" style="width: 0%" data-width="${subtaskProgress}%"></div>
+                                </div>
+                            </div>
+                        ` : ''}
+                        <div id="subtasks-${task.id}" class="subtask-expand pl-7 mt-3 space-y-2">
+                            ${subtasks.map(st => `
+                                <div class="flex items-center justify-between group/sub">
+                                    <div class="flex items-center">
+                                        <input type="checkbox" ${st.completed ? 'checked' : ''} onchange="toggleSubtask('${task.id}', '${st.id}')" class="checkbox-custom h-4 w-4 rounded border-gray-300 text-secondary-600 focus:ring-secondary-500">
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300 ${st.completed ? 'line-through text-gray-500' : ''}">${st.text}</span>
+                                    </div>
+                                    <button onclick="deleteSubtask('${task.id}', '${st.id}')" class="text-gray-400 hover:text-red-500 opacity-0 group-hover/sub:opacity-100">
+                                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                            <form onsubmit="event.preventDefault(); addSubtask('${task.id}');" class="flex items-center gap-2 pt-2">
+                                <input type="text" id="newSubtask-${task.id}" placeholder="Tambah sub-tugas" class="input-field flex-1 w-full px-2 py-1 text-sm bg-gray-100 dark:bg-gray-600 border-transparent rounded focus:outline-none focus:ring-1 focus:ring-secondary-500">
+                                <button type="submit" class="text-secondary-600 hover:text-secondary-800" disabled>
+                                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+            
+            lucide.createIcons();
+            
+            // Animate progress bars
+            setTimeout(() => {
+                document.querySelectorAll('.progress-bar').forEach(bar => {
+                    bar.style.width = bar.dataset.width;
+                });
+            }, 100);
+        }
+
+        function addTask(e) {
+            e.preventDefault();
+            const text = document.getElementById('newTaskText').value.trim();
+            const category = document.getElementById('newTaskCategory').value.trim() || 'Uncategorized';
+            
+            if (!text) return;
+
+            const newTask = {
+                id: Date.now().toString(),
+                text,
+                completed: false,
+                category,
+                progress: 0,
+                dependencies: [],
+                subtasks: []
+            };
+
+            tasks.unshift(newTask);
+            document.getElementById('newTaskText').value = '';
+            document.getElementById('newTaskCategory').value = '';
+            renderTasks();
+        }
+
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+
+            if (!task.completed && isTaskLocked(task)) {
+                alert('Tugas ini tidak dapat diselesaikan karena masih memiliki prasyarat yang belum tuntas.');
+                return;
+            }
+
+            if (!task.completed && task.subtasks && task.subtasks.some(st => !st.completed)) {
+                alert('Selesaikan semua sub-tugas terlebih dahulu sebelum menyelesaikan tugas utama.');
+                return;
+            }
+
+            task.completed = !task.completed;
+            task.progress = task.completed ? 100 : 0;
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(task => task.id !== id);
+            tasks.forEach(task => {
+                if (task.dependencies) {
+                    task.dependencies = task.dependencies.filter(depId => depId !== id);
+                }
+            });
+            renderTasks();
+        }
+
+        function isTaskLocked(task) {
+            if (!task.dependencies || task.dependencies.length === 0) return false;
+            return task.dependencies.some(depId => {
+                const depTask = tasks.find(t => t.id === depId);
+                return depTask ? !depTask.completed : false;
+            });
+        }
+
+        function toggleSubtasks(taskId) {
+            const container = document.getElementById(`subtasks-${taskId}`);
+            container.classList.toggle('open');
+        }
+
+        function addSubtask(taskId) {
+            const input = document.getElementById(`newSubtask-${taskId}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.subtasks = task.subtasks || [];
+                task.subtasks.push({
+                    id: Date.now().toString(),
+                    text,
+                    completed: false
+                });
+                input.value = '';
+                renderTasks();
+            }
+        }
+
+        function toggleSubtask(taskId, subtaskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task && task.subtasks) {
+                const subtask = task.subtasks.find(st => st.id === subtaskId);
+                if (subtask) {
+                    subtask.completed = !subtask.completed;
+                    renderTasks();
+                }
+            }
+        }
+
+        function deleteSubtask(taskId, subtaskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task && task.subtasks) {
+                task.subtasks = task.subtasks.filter(st => st.id !== subtaskId);
+                renderTasks();
+            }
+        }
+
+        function filterTasks(category) {
+            currentFilter = category;
+            
+            // Update filter button styles
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.classList.remove('active', 'bg-primary-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-200');
+            });
+            
+            event.target.classList.add('active', 'bg-primary-600', 'text-white');
+            event.target.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-200');
+            
+            renderTasks();
+        }
+
+        function editTaskCategory(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            
+            const newCategory = prompt('Masukkan kategori baru:', task.category || 'Uncategorized');
+            if (newCategory !== null) {
+                task.category = newCategory.trim() || 'Uncategorized';
+                renderTasks();
+            }
+        }
+
+        // Dependency Modal Functions
+        function openDependencyModal(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            selectedTaskForDeps = task;
+            document.getElementById('modalTaskText').textContent = task.text;
+            
+            renderDependenciesList();
+            renderDependencyOptions();
+            
+            document.getElementById('dependencyModal').classList.remove('hidden');
+            document.getElementById('dependencyModal').classList.add('flex');
+        }
+
+        function closeDependencyModal() {
+            document.getElementById('dependencyModal').classList.add('hidden');
+            document.getElementById('dependencyModal').classList.remove('flex');
+            selectedTaskForDeps = null;
+        }
+
+        function renderDependenciesList() {
+            const container = document.getElementById('modalDependenciesList');
+            const noDeps = document.getElementById('modalNoDeps');
+            
+            if (!selectedTaskForDeps.dependencies || selectedTaskForDeps.dependencies.length === 0) {
+                container.innerHTML = '';
+                noDeps.classList.remove('hidden');
+                return;
+            }
+
+            noDeps.classList.add('hidden');
+            container.innerHTML = selectedTaskForDeps.dependencies.map(depId => {
+                const depTask = tasks.find(t => t.id === depId);
+                return `
+                    <li class="flex items-center justify-between bg-gray-100 dark:bg-gray-700 p-2 rounded-md">
+                        <span class="text-sm text-gray-800 dark:text-gray-200">${depTask ? depTask.text : 'Tugas tidak ditemukan'}</span>
+                        <button onclick="removeDependency('${depId}')" class="text-red-500 hover:text-red-700">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </li>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderDependencyOptions() {
+            const select = document.getElementById('newDependencySelect');
+            const potentialDeps = tasks.filter(t => 
+                t.id !== selectedTaskForDeps.id && 
+                !(selectedTaskForDeps.dependencies || []).includes(t.id)
+            );
+
+            select.innerHTML = '<option value="">Pilih sebuah tugas...</option>' +
+                potentialDeps.map(t => `<option value="${t.id}">${t.text}</option>`).join('');
+            
+            select.onchange = () => {
+                document.getElementById('addDepBtn').disabled = !select.value;
+            };
+        }
+
+        function addDependency() {
+            const select = document.getElementById('newDependencySelect');
+            const depId = select.value;
+            if (!depId) return;
+
+            if (isCircular(selectedTaskForDeps.id, depId)) {
+                alert('Error: Menambahkan dependensi ini akan menciptakan putaran sirkular.');
+                return;
+            }
+
+            selectedTaskForDeps.dependencies = selectedTaskForDeps.dependencies || [];
+            selectedTaskForDeps.dependencies.push(depId);
+            
+            renderDependenciesList();
+            renderDependencyOptions();
+            renderTasks();
+        }
+
+        function removeDependency(depId) {
+            selectedTaskForDeps.dependencies = selectedTaskForDeps.dependencies.filter(id => id !== depId);
+            renderDependenciesList();
+            renderDependencyOptions();
+            renderTasks();
+        }
+
+        function isCircular(startTaskId, potentialDepId) {
+            const visited = new Set();
+            const stack = [potentialDepId];
+            
+            while (stack.length > 0) {
+                const currentId = stack.pop();
+                if (currentId === startTaskId) return true;
+                if (visited.has(currentId)) continue;
+                
+                visited.add(currentId);
+                
+                const currentTask = tasks.find(t => t.id === currentId);
+                if (currentTask?.dependencies) {
+                    for (const dep of currentTask.dependencies) {
+                        if (!visited.has(dep)) {
+                            stack.push(dep);
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        // Export Functions
+        function exportPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const dateRange = document.getElementById('dateRange').value;
+            
+            doc.text('Laporan Dashboard Manajemen Syariah OS', 20, 10);
+            doc.text(`Periode: ${dateRange === 'all' ? 'Semua Waktu' : `${dateRange} Hari Terakhir`}`, 20, 20);
+            doc.text('Key Performance Indicators (KPI)', 20, 30);
+            
+            let yPos = 40;
+            kpiData.forEach(kpi => {
+                doc.text(`${kpi.title}: ${kpi.value} (${kpi.change})`, 20, yPos);
+                yPos += 10;
+            });
+
+            doc.text('Goals & Targets', 20, yPos + 10);
+            yPos += 20;
+            goalData.forEach(goal => {
+                doc.text(`${goal.title}: ${goal.progress.toLocaleString()} / ${goal.target.toLocaleString()} ${goal.unit}`, 20, yPos);
+                yPos += 10;
+            });
+
+            doc.save('dashboard-report.pdf');
+        }
+
+        function exportExcel() {
+            const kpiWorksheet = XLSX.utils.json_to_sheet(kpiData);
+            const goalsWorksheet = XLSX.utils.json_to_sheet(goalData);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, kpiWorksheet, 'KPIs');
+            XLSX.utils.book_append_sheet(workbook, goalsWorksheet, 'Goals');
+            XLSX.writeFile(workbook, 'dashboard-report.xlsx');
+        }
+
+        function exportTasksCSV() {
+            if (tasks.length === 0) return;
+
+            const headers = ['id', 'text', 'completed', 'category', 'progress', 'dependencies', 'subtasks'];
+            const csvContent = [
+                headers.join(','),
+                ...tasks.map(task => [
+                    task.id,
+                    `"${task.text.replace(/"/g, '""')}"`,
+                    task.completed,
+                    `"${(task.category || '').replace(/"/g, '""')}"`,
+                    task.progress || 0,
+                    `"${(task.dependencies || []).join(';')}"`,
+                    `"${(task.subtasks || []).map(st => `${st.text} (${st.completed ? 'done' : 'pending'})`).join(';')}"`
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'tasks.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // AI Insight Functions
+        function generateInsight() {
+            const btn = document.getElementById('generateInsightBtn');
+            const btnText = document.getElementById('generateBtnText');
+            const loading = document.getElementById('insightLoading');
+            const error = document.getElementById('insightError');
+            const content = document.getElementById('insightContent');
+            const placeholder = document.getElementById('insightPlaceholder');
+
+            btn.disabled = true;
+            btnText.textContent = 'Menganalisis...';
+            loading.classList.remove('hidden');
+            error.classList.add('hidden');
+            content.classList.add('hidden');
+            placeholder.classList.add('hidden');
+
+            // Simulate AI generation
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                btn.disabled = false;
+                btnText.textContent = 'Hasilkan Insight';
+                
+                // Mock insight response
+                const mockInsight = `**Ringkasan Mingguan:**
+Kinerja Anda menunjukkan tren positif dengan peningkatan signifikan pada distribusi zakat dan kepatuhan akad. Rasio ketepatan waktu pembayaran upah tetap维持在 tingkat yang sangat baik.
+
+**Insight Utama:**
+Target sedekah bulanan telah mencapai 75% dengan pencapaian Rp 3,75 juta dari Rp 5 juta. Ini menunjukkan komitmen yang kuat dalam berbagi kebaikan.
+
+**Rekomendasi:**
+Pertimbangkan untuk meningkatkan strategi penggalangan dana sedekah melalui kampanye digital dan kolaborasi dengan komunitas lokal untuk mencapai target bulan ini.`;
+
+                content.querySelector('div').innerHTML = mockInsight.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-gray-800 dark:text-gray-200">$1</strong>');
+                content.classList.remove('hidden');
+                content.classList.add('success-glow');
+            }, 2000);
+        }
+
+        // Event Listeners
+        document.getElementById('addTaskForm').addEventListener('submit', addTask);
+        document.getElementById('newTaskText').addEventListener('input', (e) => {
+            document.getElementById('addTaskBtn').disabled = !e.target.value.trim();
+        });
+        document.getElementById('searchQuery').addEventListener('input', renderTasks);
+
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            sidebar.classList.toggle('translate-x-0');
+            
+            if (sidebar.classList.contains('translate-x-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                overlay.classList.remove('opacity-100');
+            }
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.setAttribute('data-lucide', 'moon');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.setAttribute('data-lucide', 'sun');
+            }
+            
+            lucide.createIcons();
+        }
+
+        // Directory Toggle
+        function toggleDirectory() {
+            const content = document.getElementById('directoryContent');
+            const chevron = document.getElementById('directoryChevron');
+            
+            content.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize theme from localStorage
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+            }
+            
+            renderKpiCards();
+            renderGoalTrackers();
+            renderChart();
+            renderTasks();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

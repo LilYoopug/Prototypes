@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Kelayakan Bisnis Syariah - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554' },
+                        secondary: { '50': '#f0f9ff', '100': '#e0f2fe', '200': '#bae6fd', '300': '#7dd3fc', '400': '#38bdf8', '500': '#0ea5e9', '600': '#0284c7', '700': '#0369a1', '800': '#075985', '900': '#0c4a6e', '950': '#082f49' },
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        * { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Analisis Kelayakan Bisnis</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 lg:p-8">
+                <!-- Header -->
+                <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-lg animate-fade-in">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="bar-chart-3" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold">Analisis Kelayakan Bisnis Syariah</h1>
+                            <p class="mt-1 text-primary-100">Evaluasi ide bisnis dari perspektif syariah dan pasar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wizard Container -->
+                <div id="wizardContainer" class="max-w-4xl mx-auto">
+                    <!-- Progress Steps -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div id="stepIndicator1" class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-600 text-white font-semibold">1</div>
+                                <div class="w-16 md:w-24 h-1 bg-gray-200 dark:bg-gray-700 mx-2">
+                                    <div id="progress1" class="h-full bg-primary-600 transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div id="stepIndicator2" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 font-semibold">2</div>
+                                <div class="w-16 md:w-24 h-1 bg-gray-200 dark:bg-gray-700 mx-2">
+                                    <div id="progress2" class="h-full bg-primary-600 transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div id="stepIndicator3" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 font-semibold">3</div>
+                                <div class="w-16 md:w-24 h-1 bg-gray-200 dark:bg-gray-700 mx-2">
+                                    <div id="progress3" class="h-full bg-primary-600 transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div id="stepIndicator4" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 font-semibold">4</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-2 text-xs text-gray-500">
+                            <span>Ide Bisnis</span>
+                            <span>Finansial</span>
+                            <span>Pasar</span>
+                            <span>AI Result</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Business Idea -->
+                    <div id="step1" class="wizard-step bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md animate-slide-up">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Ide Bisnis Anda</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">Mari mulai dengan mendefinisikan konsep bisnis Anda.</p>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nama Bisnis</label>
+                                <input type="text" id="businessName" value="Catering Halal Berkah" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 text-lg">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Jenis Usaha</label>
+                                <select id="businessType" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    <option>Kuliner/F&B</option>
+                                    <option>Retail</option>
+                                    <option>Jasa</option>
+                                    <option>Manufaktur</option>
+                                    <option>Teknologi</option>
+                                    <option>Pendidikan</option>
+                                    <option>Kesehatan</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Deskripsi Singkat</label>
+                                <textarea id="businessDesc" rows="3" placeholder="Jelaskan produk/jasa yang ditawarkan..." class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none">Layanan katering halal untuk acara kantor, pernikahan, dan keluarga dengan menu sehat dan berkualitas.</textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Lokasi Target</label>
+                                <input type="text" id="location" value="Jakarta Selatan" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end">
+                            <button onclick="nextStep(1)" class="px-8 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition shadow-lg">
+                                Lanjut <i data-lucide="arrow-right" class="w-4 h-4 inline ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Financial Data -->
+                    <div id="step2" class="wizard-step hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md animate-slide-up">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Data Finansial</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">Estimasi kebutuhan modal dan proyeksi keuangan.</p>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Modal Awal (Rp)</label>
+                                <input type="number" id="initialCapital" value="50000000" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 text-lg">
+                                <p class="text-xs text-gray-500 mt-1">Total investasi awal untuk memulai bisnis</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Proyeksi Pendapatan/Bulan (Rp)</label>
+                                <input type="number" id="monthlyRevenue" value="20000000" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 text-lg">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Biaya Operasional/Bulan (Rp)</label>
+                                <input type="number" id="monthlyExpense" value="12000000" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 text-lg">
+                                <p class="text-xs text-gray-500 mt-1">Termasuk sewa, gaji, bahan baku, dll</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sumber Modal</label>
+                                <select id="capitalSource" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    <option value="pribadi">Modal Pribadi</option>
+                                    <option value="mitra">Mitra Investor</option>
+                                    <option value="pembiayaan">Pembiayaan Syariah Bank</option>
+                                    <option value="campuran">Campuran</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="prevStep(2)" class="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                                <i data-lucide="arrow-left" class="w-4 h-4 inline mr-2"></i> Kembali
+                            </button>
+                            <button onclick="nextStep(2)" class="px-8 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition shadow-lg">
+                                Lanjut <i data-lucide="arrow-right" class="w-4 h-4 inline ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Market & Shariah -->
+                    <div id="step3" class="wizard-step hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md animate-slide-up">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Pasar & Kepatuhan Syariah</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">Analisis target pasar dan aspek syariah bisnis.</p>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Target Pasar</label>
+                                <textarea id="targetMarket" rows="2" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none">Kantor & acara keluarga Muslim di area Jakarta Selatan</textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Keunggulan Kompetitif</label>
+                                <textarea id="competitiveAdvantage" rows="2" placeholder="Apa yang membuat bisnis Anda unik?" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none">Menu sehat, halal bersertifikat, harga kompetitif, pelayanan prima</textarea>
+                            </div>
+
+                            <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+                                <h4 class="font-semibold text-primary-900 dark:text-primary-100 mb-2 flex items-center">
+                                    <i data-lucide="sparkles" class="w-5 h-5 mr-2"></i> Analisis Kepatuhan Syariah
+                                </h4>
+                                <p class="text-sm text-gray-700 dark:text-gray-300">AI akan menganalisis kepatuhan syariah bisnis Anda berdasarkan jenis usaha, model bisnis, dan sumber modal yang dijelaskan.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="prevStep(3)" class="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                                <i data-lucide="arrow-left" class="w-4 h-4 inline mr-2"></i> Kembali
+                            </button>
+                            <button onclick="generateAIAnalysis()" class="px-8 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition shadow-lg">
+                                <i data-lucide="sparkles" class="w-4 h-4 inline mr-2"></i> Generate AI Analysis
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: AI Results -->
+                    <div id="step4" class="wizard-step hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md animate-slide-up">
+                        <div id="aiLoading" class="py-12 text-center">
+                            <div class="inline-flex items-center space-x-2 mb-4">
+                                <div class="w-3 h-3 bg-primary-500 rounded-full animate-bounce"></div>
+                                <div class="w-3 h-3 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                <div class="w-3 h-3 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            </div>
+                            <p class="text-lg font-medium text-gray-700 dark:text-gray-300">AI sedang menganalisis kelayakan bisnis...</p>
+                            <p class="text-sm text-gray-500 mt-2">Mengevaluasi aspek syariah, finansial, dan pasar</p>
+                        </div>
+
+                        <div id="aiResults" class="hidden">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">Hasil Analisis Kelayakan</h3>
+                                <button onclick="resetWizard()" class="px-4 py-2 text-sm text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-lg transition">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4 inline mr-1"></i> Mulai Baru
+                                </button>
+                            </div>
+
+                            <!-- Score Cards -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6" id="scoreCards">
+                            </div>
+
+                            <!-- Overall Verdict -->
+                            <div id="verdictCard" class="p-6 rounded-xl mb-6 text-white">
+                            </div>
+
+                            <!-- Detailed Analysis -->
+                            <div class="space-y-4 mb-6" id="detailedAnalysis">
+                            </div>
+
+                            <!-- Financial Projection -->
+                            <div class="bg-gray-50 dark:bg-gray-700/50 p-6 rounded-xl mb-6">
+                                <h4 class="font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                    <i data-lucide="trending-up" class="w-5 h-5 mr-2"></i> Proyeksi Keuangan
+                                </h4>
+                                <div id="financialProjection" class="space-y-3">
+                                </div>
+                            </div>
+
+                            <!-- Recommendations -->
+                            <div class="bg-primary-50 dark:bg-primary-900/20 p-6 rounded-xl border-l-4 border-primary-500">
+                                <h4 class="font-bold text-primary-900 dark:text-primary-100 mb-3">Rekomendasi Tindakan</h4>
+                                <ul id="recommendations" class="text-sm text-gray-700 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let currentStep = 1;
+
+        function nextStep(step) {
+            document.getElementById(`step${step}`).classList.add('hidden');
+            document.getElementById(`step${step + 1}`).classList.remove('hidden');
+            
+            document.getElementById(`progress${step}`).style.width = '100%';
+            document.getElementById(`stepIndicator${step + 1}`).classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500');
+            document.getElementById(`stepIndicator${step + 1}`).classList.add('bg-primary-600', 'text-white');
+            
+            currentStep = step + 1;
+            lucide.createIcons();
+        }
+
+        function prevStep(step) {
+            document.getElementById(`step${step}`).classList.add('hidden');
+            document.getElementById(`step${step - 1}`).classList.remove('hidden');
+            
+            document.getElementById(`progress${step - 1}`).style.width = '0%';
+            document.getElementById(`stepIndicator${step}`).classList.remove('bg-primary-600', 'text-white');
+            document.getElementById(`stepIndicator${step}`).classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500');
+            
+            currentStep = step - 1;
+            lucide.createIcons();
+        }
+
+        function generateAIAnalysis() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+            document.getElementById('progress3').style.width = '100%';
+            document.getElementById('stepIndicator4').classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500');
+            document.getElementById('stepIndicator4').classList.add('bg-primary-600', 'text-white');
+            
+            currentStep = 4;
+            lucide.createIcons();
+
+            const loading = document.getElementById('aiLoading');
+            const results = document.getElementById('aiResults');
+
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                results.classList.remove('hidden');
+
+                renderAIResults();
+                lucide.createIcons();
+            }, 3000);
+        }
+
+        function renderAIResults() {
+            const businessName = document.getElementById('businessName').value || 'Bisnis Anda';
+            const businessType = document.getElementById('businessType').value;
+            const businessDesc = document.getElementById('businessDesc').value || '';
+            const capitalSource = document.getElementById('capitalSource').value;
+            const capital = parseFloat(document.getElementById('initialCapital').value) || 0;
+            const revenue = parseFloat(document.getElementById('monthlyRevenue').value) || 0;
+            const expense = parseFloat(document.getElementById('monthlyExpense').value) || 0;
+            const profit = revenue - expense;
+            const roi = (profit / capital * 100).toFixed(1);
+            const bep = Math.ceil(capital / profit);
+
+            const shariahAnalysis = analyzeShariahCompliance(businessType, businessDesc, capitalSource);
+            const shariahScore = shariahAnalysis.score;
+            const financialScore = roi > 10 ? 90 : roi > 5 ? 75 : roi > 0 ? 60 : 40;
+            const marketScore = 72;
+            const overallScore = Math.round((shariahScore + financialScore + marketScore) / 3);
+
+            const isViable = overallScore >= 70 && bep <= 12;
+
+            renderScoreCards(overallScore, shariahScore, financialScore, marketScore);
+            renderVerdict(isViable, overallScore, bep);
+            renderDetailedAnalysis(profit, roi, bep, shariahAnalysis);
+            renderFinancialProjection(profit, bep, capital, revenue, expense);
+            renderRecommendations(shariahAnalysis, bep, roi);
+        }
+
+        function analyzeShariahCompliance(businessType, businessDesc, capitalSource) {
+            let score = 85;
+            const issues = [];
+            const strengths = [];
+
+            strengths.push('✅ Bisnis ini memiliki potensi untuk mematuhi prinsip syariah');
+
+            if (businessType === 'Kuliner/F&B') {
+                strengths.push('✅ Jenis usaha kuliner/F&B umumnya mudah disesuaikan dengan syariah');
+                if (businessDesc.toLowerCase().includes('halal')) {
+                    score += 5;
+                    strengths.push('✅ Sudah ada kesadaran akan pentingnya sertifikasi halal');
+                }
+                issues.push('⚠️ Perlu rencana pengurusan sertifikasi halal MUI/BPJPH');
+            } else if (businessType === 'Teknologi') {
+                strengths.push('✅ Bisnis teknologi dapat dioperasikan dengan prinsip syariah');
+                if (businessDesc.toLowerCase().includes('fintech') || businessDesc.toLowerCase().includes('pembayaran')) {
+                    issues.push('⚠️ Perlu pastikan tidak ada unsur riba dalam model bisnis');
+                    score -= 10;
+                }
+            } else if (businessType === 'Manufaktur') {
+                strengths.push('✅ Bisnis manufaktur dapat mematuhi syariah dengan memperhatikan bahan baku');
+                issues.push('⚠️ Perlu verifikasi kehalalan seluruh bahan baku dan proses produksi');
+            }
+
+            if (capitalSource === 'pembiayaan') {
+                strengths.push('✅ Menggunakan pembiayaan syariah - sesuai prinsip Islam');
+                score += 5;
+            } else if (capitalSource === 'mitra' || capitalSource === 'campuran') {
+                issues.push('⚠️ Perlu pastikan skema kemitraan menggunakan akad syariah (mudharabah/musyarakah)');
+                score -= 5;
+            }
+
+            if (businessDesc.toLowerCase().includes('bank') || businessDesc.toLowerCase().includes('bunga') || businessDesc.toLowerCase().includes('interest')) {
+                issues.push('❌ Terdeteksi kemungkinan unsur riba - perlu tinjau ulang model bisnis');
+                score -= 20;
+            }
+
+            if (businessDesc.toLowerCase().includes('spekulasi') || businessDesc.toLowerCase().includes('judi') || businessDesc.toLowerCase().includes('taruhan')) {
+                issues.push('❌ Terdeteksi kemungkinan unsur maysir - tidak sesuai syariah');
+                score -= 25;
+            }
+
+            score = Math.max(40, Math.min(95, score));
+
+            return {
+                score: score,
+                issues: issues,
+                strengths: strengths,
+                isHalal: score >= 70,
+                noRiba: !businessDesc.toLowerCase().includes('bank') && !businessDesc.toLowerCase().includes('bunga') && !businessDesc.toLowerCase().includes('interest'),
+                noGharar: true,
+                noMaysir: !businessDesc.toLowerCase().includes('spekulasi') && !businessDesc.toLowerCase().includes('judi') && !businessDesc.toLowerCase().includes('taruhan')
+            };
+        }
+
+        function renderScoreCards(overall, shariah, financial, market) {
+            const container = document.getElementById('scoreCards');
+            container.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow text-center">
+                    <p class="text-xs text-gray-500 mb-1">Skor Keseluruhan</p>
+                    <p class="text-3xl font-bold ${overall >= 70 ? 'text-green-600' : overall >= 50 ? 'text-amber-600' : 'text-red-600'}">${overall}</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow text-center">
+                    <p class="text-xs text-gray-500 mb-1">Kepatuhan Syariah</p>
+                    <p class="text-3xl font-bold ${shariah >= 80 ? 'text-green-600' : shariah >= 60 ? 'text-amber-600' : 'text-red-600'}">${shariah}</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow text-center">
+                    <p class="text-xs text-gray-500 mb-1">Kelayakan Finansial</p>
+                    <p class="text-3xl font-bold ${financial >= 70 ? 'text-blue-600' : financial >= 50 ? 'text-amber-600' : 'text-red-600'}">${financial}</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow text-center">
+                    <p class="text-xs text-gray-500 mb-1">Potensi Pasar</p>
+                    <p class="text-3xl font-bold text-amber-600">${market}</p>
+                </div>
+            `;
+        }
+
+        function renderVerdict(isViable, overall, bep) {
+            const container = document.getElementById('verdictCard');
+            if (isViable) {
+                container.className = 'p-6 rounded-xl mb-6 bg-gradient-to-r from-green-500 to-green-600 text-white';
+                container.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="bg-white/20 p-3 rounded-full mr-4">
+                            <i data-lucide="check-circle" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold">LAYAK DIJALANKAN</h4>
+                            <p class="text-sm opacity-90">Bisnis ini memenuhi kriteria kelayakan dari perspektif syariah dan finansial. BEP akan tercapai dalam ${bep} bulan.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.className = 'p-6 rounded-xl mb-6 bg-gradient-to-r from-amber-500 to-orange-500 text-white';
+                container.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="bg-white/20 p-3 rounded-full mr-4">
+                            <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold">PERLU PENYESUAIAN</h4>
+                            <p class="text-sm opacity-90">Bisnis ini memerlukan perbaikan sebelum dilanjutkan. Perhatikan rekomendasi di bawah ini.</p>
+                        </div>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function renderDetailedAnalysis(profit, roi, bep, shariahAnalysis) {
+            const container = document.getElementById('detailedAnalysis');
+            
+            const shariahItems = [...shariahAnalysis.strengths, ...shariahAnalysis.issues];
+            
+            container.innerHTML = `
+                <div class="p-4 ${shariahAnalysis.isHalal ? 'bg-green-50 dark:bg-green-900/20' : 'bg-amber-50 dark:bg-amber-900/20'} rounded-lg border-l-4 ${shariahAnalysis.isHalal ? 'border-green-500' : 'border-amber-500'}">
+                    <h4 class="font-semibold ${shariahAnalysis.isHalal ? 'text-green-800 dark:text-green-200' : 'text-amber-800 dark:text-amber-200'} mb-2 flex items-center">
+                        <i data-lucide="shield-check" class="w-5 h-5 mr-2"></i> Analisis Kepatuhan Syariah AI
+                    </h4>
+                    <p class="text-xs text-gray-500 mb-2 italic">Berdasarkan analisis AI terhadap jenis usaha dan deskripsi bisnis</p>
+                    <ul class="text-sm text-gray-700 dark:text-gray-300 space-y-1 list-disc list-inside">
+                        ${shariahItems.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
+                    <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2 flex items-center">
+                        <i data-lucide="calculator" class="w-5 h-5 mr-2"></i> Analisis Finansial
+                    </h4>
+                    <ul class="text-sm text-gray-700 dark:text-gray-300 space-y-1 list-disc list-inside">
+                        <li>Profit margin: ${((profit/parseFloat(document.getElementById('monthlyRevenue').value))*100).toFixed(1)}% - ${profit/parseFloat(document.getElementById('monthlyRevenue').value) > 0.3 ? 'Sehat' : 'Perlu optimasi'}</li>
+                        <li>ROI bulanan: ${roi}% - ${roi > 10 ? 'Sangat menarik' : roi > 5 ? 'Menarik' : 'Perlu evaluasi'}</li>
+                        <li>Break Even Point: ${bep} bulan - ${bep <= 12 ? 'Wajar' : 'Cukup lama, pertimbangkan penurunan biaya'}</li>
+                        <li>Profit bulanan: ${formatCurrency(profit)}</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg border-l-4 border-purple-500">
+                    <h4 class="font-semibold text-purple-800 dark:text-purple-200 mb-2 flex items-center">
+                        <i data-lucide="target" class="w-5 h-5 mr-2"></i> Analisis Pasar
+                    </h4>
+                    <ul class="text-sm text-gray-700 dark:text-gray-300 space-y-1 list-disc list-inside">
+                        <li>Pasar Muslim terus bertumbuh - Peluang besar</li>
+                        <li>Produk halal menjadi tren global - Momentum baik</li>
+                        <li>Konsumen semakin sadar pentingnya halal - Keunggulan kompetitif</li>
+                        <li>Pertimbangkan digital marketing untuk jangkauan lebih luas</li>
+                    </ul>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function renderFinancialProjection(profit, bep, capital, revenue, expense) {
+            const container = document.getElementById('financialProjection');
+            container.innerHTML = `
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="p-3 bg-white dark:bg-gray-800 rounded-lg text-center">
+                        <p class="text-xs text-gray-500">Bulan ke-6</p>
+                        <p class="font-bold text-gray-900 dark:text-gray-100">${formatCurrency(profit * 6)}</p>
+                    </div>
+                    <div class="p-3 bg-white dark:bg-gray-800 rounded-lg text-center">
+                        <p class="text-xs text-gray-500">Bulan ke-12</p>
+                        <p class="font-bold text-gray-900 dark:text-gray-100">${formatCurrency(profit * 12)}</p>
+                    </div>
+                    <div class="p-3 bg-white dark:bg-gray-800 rounded-lg text-center">
+                        <p class="text-xs text-gray-500">Bulan ke-24</p>
+                        <p class="font-bold text-gray-900 dark:text-gray-100">${formatCurrency(profit * 24)}</p>
+                    </div>
+                    <div class="p-3 ${bep <= 12 ? 'bg-green-50 dark:bg-green-900/20' : 'bg-amber-50 dark:bg-amber-900/20'} rounded-lg text-center">
+                        <p class="text-xs text-gray-500">BEP Tercapai</p>
+                        <p class="font-bold ${bep <= 12 ? 'text-green-600' : 'text-amber-600'}">Bulan ke-${bep}</p>
+                    </div>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <div class="p-3 bg-white dark:bg-gray-800 rounded-lg">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600 dark:text-gray-400">Pendapatan</span>
+                            <span class="font-medium text-gray-900 dark:text-gray-100">${formatCurrency(revenue)}/bln</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2 mt-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white dark:bg-gray-800 rounded-lg">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600 dark:text-gray-400">Biaya</span>
+                            <span class="font-medium text-gray-900 dark:text-gray-100">${formatCurrency(expense)}/bln</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2 mt-2">
+                            <div class="bg-red-500 h-2 rounded-full" style="width: ${(expense/revenue)*100}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+function renderRecommendations(shariahAnalysis, bep, roi) {
+            const container = document.getElementById('recommendations');
+            const recs = [];
+            
+            if (!shariahAnalysis.isHalal) {
+                recs.push('⚠️ Prioritaskan penyesuaian model bisnis untuk memenuhi prinsip syariah');
+                recs.push('⚠️ Konsultasikan dengan ahli syariah atau lembaga halal untuk panduan');
+            } else {
+                recs.push('✅ Pertahankan kepatuhan syariah dan lanjutkan sertifikasi');
+            }
+            
+            if (shariahAnalysis.issues.length > 0) {
+                recs.push('⚠️ Perhatikan dan selesaikan isu kepatuhan syariah yang diidentifikasi');
+            }
+            
+            if (bep > 12) {
+                recs.push('Review dan optimalkan biaya operasional untuk mempercepat BEP');
+            }
+            if (roi < 5) {
+                recs.push('Tingkatkan margin profit melalui efisiensi atau peningkatan harga');
+            }
+            recs.push('Pertimbangkan skema pembiayaan syariah untuk ekspansi bisnis');
+            recs.push('Perkuat branding sebagai bisnis halal & berkah');
+            recs.push('Jalin kemitraan dengan komunitas Muslim lokal dan online');
+            recs.push('Implementasikan sistem akuntansi syariah untuk transparansi');
+
+            container.innerHTML = recs.map(rec => `<li>${rec}</li>`).join('');
+        }
+
+        function resetWizard() {
+            currentStep = 1;
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`progress${i}`).style.width = '0%';
+                if (i > 1) {
+                    document.getElementById(`stepIndicator${i}`).classList.remove('bg-primary-600', 'text-white');
+                    document.getElementById(`stepIndicator${i}`).classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500');
+                }
+            }
+            
+            document.getElementById('aiLoading').classList.remove('hidden');
+            document.getElementById('aiResults').classList.add('hidden');
+            
+            lucide.createIcons();
+        }
+
+        function formatCurrency(v) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Planner Islami - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554' },
+                        secondary: { '50': '#f0f9ff', '100': '#e0f2fe', '200': '#bae6fd', '300': '#7dd3fc', '400': '#38bdf8', '500': '#0ea5e9', '600': '#0284c7', '700': '#0369a1', '800': '#075985', '900': '#0c4a6e', '950': '#082f49' },
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        * { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .tab-content { transition: opacity 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Overlay -->
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                    <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                    <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                    <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                    <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                    <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                    <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                    <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                    <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                    <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                    <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                    <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                    <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                    <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                    <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                    <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                    <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                    <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                    <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                    <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                    <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                    <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                    <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                    <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                    <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                    <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                    <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                    <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                    <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400 mr-4">
+                            <i data-lucide="menu" class="h-6 w-6"></i>
+                        </button>
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Life Planner Islami</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="toggleTheme()" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i data-lucide="moon" id="themeIcon" class="h-6 w-6"></i>
+                        </button>
+                        <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 lg:p-8">
+                <!-- Tool Header -->
+                <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-lg animate-fade-in">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full">
+                            <i data-lucide="target" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold">Life Planner Islami</h1>
+                            <p class="mt-1 text-primary-100">Rencanakan tujuan hidup dunia & akhirat dengan roadmap yang seimbang.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wizard Container -->
+                <div id="wizardContainer" class="max-w-4xl mx-auto">
+                    <!-- Progress Steps -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div id="stepIndicator1" class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-600 text-white font-semibold">1</div>
+                                <div class="w-16 md:w-24 h-1 bg-gray-200 dark:bg-gray-700 mx-2">
+                                    <div id="progress1" class="h-full bg-primary-600 transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div id="stepIndicator2" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 font-semibold">2</div>
+                                <div class="w-16 md:w-24 h-1 bg-gray-200 dark:bg-gray-700 mx-2">
+                                    <div id="progress2" class="h-full bg-primary-600 transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div id="stepIndicator3" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 font-semibold">3</div>
+                                <div class="w-16 md:w-24 h-1 bg-gray-200 dark:bg-gray-700 mx-2">
+                                    <div id="progress3" class="h-full bg-primary-600 transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div id="stepIndicator4" class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 font-semibold">4</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-2 text-xs text-gray-500">
+                            <span>Vision</span>
+                            <span>Goals</span>
+                            <span>Priorities</span>
+                            <span>AI Roadmap</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Vision & Mission -->
+                    <div id="step1" class="wizard-step bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md animate-slide-up">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Tentukan Visi & Misi Hidup</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">Mulailah dengan menetapkan tujuan hidup yang seimbang antara dunia dan akhirat.</p>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Visi Hidup Saya</label>
+                                <textarea id="vision" rows="4" placeholder="Contoh: Menjadi hamba Allah yang bertakwa, sukses dunia akhirat, bermanfaat bagi umat..." class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none">Menjadi Muslim yang kaffah, sukses dalam karir halal, dan menjadi kepala keluarga yang membawa keluarga ke surga.</textarea>
+                                <p class="text-xs text-gray-500 mt-1">Sebuah kalimat yang menggambarkan tujuan hidup utama Anda</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Misi Hidup Saya</label>
+                                <textarea id="mission" rows="4" placeholder="1) Menjaga ibadah wajib & sunnah, 2) Menafkahi keluarga dengan halal, 3) Berbagi ilmu..." class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none">1. Menjaga sholat 5 waktu berjamaah di masjid
+2. Menghafal Al-Qur'an minimal 5 juz
+3. Membangun bisnis halal yang bermanfaat
+4. Mendidik anak-anak menjadi hafidz/hafidzah</textarea>
+                                <p class="text-xs text-gray-500 mt-1">Langkah-langkah konkret untuk mencapai visi</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end">
+                            <button onclick="nextStep(1)" class="px-8 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition shadow-lg">
+                                Lanjut <i data-lucide="arrow-right" class="w-4 h-4 inline ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Life Goals -->
+                    <div id="step2" class="wizard-step hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md animate-slide-up">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Tetapkan Target di Setiap Area Hidup</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">Identifikasi tujuan spesifik untuk ibadah, karir, keluarga, dan sosial.</p>
+
+                        <div class="space-y-6">
+                            <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                                <h4 class="font-semibold text-green-800 dark:text-green-200 mb-3 flex items-center">
+                                    <i data-lucide="moon" class="w-5 h-5 mr-2"></i> Ibadah
+                                </h4>
+                                <textarea id="ibadahGoals" rows="2" placeholder="Hafal Al-Qur'an 5 juz, Sholat tahajud rutin..." class="w-full px-4 py-3 bg-white dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-green-500 resize-none text-sm">Hafal Al-Qur'an 5 juz, Sholat tahajud rutin, Ikuti kajian rutin 2x seminggu</textarea>
+                            </div>
+
+                            <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-3 flex items-center">
+                                    <i data-lucide="briefcase" class="w-5 h-5 mr-2"></i> Karir
+                                </h4>
+                                <textarea id="careerGoals" rows="2" placeholder="Promosi ke senior, Mulai bisnis halal..." class="w-full px-4 py-3 bg-white dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-blue-500 resize-none text-sm">Promosi ke level senior, Mulai bisnis halal, Tingkatkan skill profesional</textarea>
+                            </div>
+
+                            <div class="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                                <h4 class="font-semibold text-purple-800 dark:text-purple-200 mb-3 flex items-center">
+                                    <i data-lucide="home" class="w-5 h-5 mr-2"></i> Keluarga
+                                </h4>
+                                <textarea id="familyGoals" rows="2" placeholder="Kajian keluarga, Umrah bersama..." class="w-full px-4 py-3 bg-white dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-purple-500 resize-none text-sm">Kajian keluarga mingguan, Umrah bersama, Quality time dengan anak</textarea>
+                            </div>
+
+                            <div class="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                                <h4 class="font-semibold text-amber-800 dark:text-amber-200 mb-3 flex items-center">
+                                    <i data-lucide="users" class="w-5 h-5 mr-2"></i> Sosial
+                                </h4>
+                                <textarea id="socialGoals" rows="2" placeholder="Mengajar ngaji, Donasi rutin..." class="w-full px-4 py-3 bg-white dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-amber-500 resize-none text-sm">Mengajar ngaji anak-anak, Donasi rutin ke panti asuhan, Aktif di masjid</textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="prevStep(2)" class="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                                <i data-lucide="arrow-left" class="w-4 h-4 inline mr-2"></i> Kembali
+                            </button>
+                            <button onclick="nextStep(2)" class="px-8 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition shadow-lg">
+                                Lanjut <i data-lucide="arrow-right" class="w-4 h-4 inline ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Priorities & Timeline -->
+                    <div id="step3" class="wizard-step hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md animate-slide-up">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Prioritas & Timeline</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">Tentukan prioritas utama dan jangka waktu pencapaian.</p>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Prioritas Utama Saat Ini</label>
+                                <select id="priorityFocus" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    <option value="ibadah">Penguatan Ibadah & Taqwa</option>
+                                    <option value="karir">Pengembangan Karir Halal</option>
+                                    <option value="keluarga">Membangun Keluarga Sakinah</option>
+                                    <option value="sosial">Kontribusi Sosial & Umat</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Jangka Waktu Target Utama</label>
+                                <select id="timeframe" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    <option value="6bulan">6 Bulan</option>
+                                    <option value="1tahun">1 Tahun</option>
+                                    <option value="3tahun">3 Tahun</option>
+                                    <option value="5tahun">5 Tahun</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tantangan Utama</label>
+                                <textarea id="challenges" rows="3" placeholder="Apa tantangan terbesar yang Anda hadapi?" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none">Waktu terbatas antara kerja dan ibadah, Kesulitan konsisten dalam hafalan, Pengeluaran keluarga yang tinggi</textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sumber Dukungan</label>
+                                <textarea id="support" rows="2" placeholder="Siapa yang bisa mendukung perjalanan Anda?" class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none">Istri/Suami, Ustadz pembimbing, Teman sejawat Muslim</textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="prevStep(3)" class="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                                <i data-lucide="arrow-left" class="w-4 h-4 inline mr-2"></i> Kembali
+                            </button>
+                            <button onclick="generateAIRoadmap()" class="px-8 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition shadow-lg">
+                                <i data-lucide="sparkles" class="w-4 h-4 inline mr-2"></i> Generate AI Roadmap
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: AI Results -->
+                    <div id="step4" class="wizard-step hidden bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-md animate-slide-up">
+                        <div id="aiLoading" class="py-12 text-center">
+                            <div class="inline-flex items-center space-x-2 mb-4">
+                                <div class="w-3 h-3 bg-primary-500 rounded-full animate-bounce"></div>
+                                <div class="w-3 h-3 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                <div class="w-3 h-3 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            </div>
+                            <p class="text-lg font-medium text-gray-700 dark:text-gray-300">AI sedang menyusun roadmap hidup...</p>
+                            <p class="text-sm text-gray-500 mt-2">Menganalisis visi, misi, dan tujuan Anda untuk menciptakan rencana yang seimbang</p>
+                        </div>
+
+                        <div id="aiResults" class="hidden">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">Roadmap Hidup Islami</h3>
+                                <button onclick="resetWizard()" class="px-4 py-2 text-sm text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-lg transition">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4 inline mr-1"></i> Mulai Baru
+                                </button>
+                            </div>
+
+                            <!-- Vision Summary -->
+                            <div class="bg-gradient-to-r from-primary-500 to-secondary-500 p-6 rounded-xl text-white mb-6">
+                                <h4 class="font-bold mb-2 flex items-center">
+                                    <i data-lucide="star" class="w-5 h-5 mr-2"></i> Visi & Misi Anda
+                                </h4>
+                                <p id="visionSummary" class="text-sm opacity-90 mb-2"></p>
+                                <p id="missionSummary" class="text-xs opacity-75"></p>
+                            </div>
+
+                            <!-- AI Roadmap Phases -->
+                            <div class="space-y-4 mb-6" id="roadmapPhases">
+                            </div>
+
+                            <!-- Action Matrix -->
+                            <div class="bg-gray-50 dark:bg-gray-700/50 p-6 rounded-xl mb-6">
+                                <h4 class="font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                    <i data-lucide="list-checks" class="w-5 h-5 mr-2"></i> Matriks Aksi
+                                </h4>
+                                <div id="actionMatrix" class="space-y-3">
+                                </div>
+                            </div>
+
+                            <!-- Spiritual Advice -->
+                            <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-xl border-l-4 border-green-500">
+                                <h4 class="font-bold text-green-900 dark:text-green-100 mb-3 flex items-center">
+                                    <i data-lucide="book-open" class="w-5 h-5 mr-2"></i> Nasihat Spiritual
+                                </h4>
+                                <div id="spiritualAdvice" class="text-sm text-gray-700 dark:text-gray-300 space-y-2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        function nextStep(step) {
+            document.getElementById(`step${step}`).classList.add('hidden');
+            document.getElementById(`step${step + 1}`).classList.remove('hidden');
+            
+            document.getElementById(`progress${step}`).style.width = '100%';
+            document.getElementById(`stepIndicator${step + 1}`).classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500');
+            document.getElementById(`stepIndicator${step + 1}`).classList.add('bg-primary-600', 'text-white');
+            
+            currentStep = step + 1;
+            lucide.createIcons();
+        }
+
+        function prevStep(step) {
+            document.getElementById(`step${step}`).classList.add('hidden');
+            document.getElementById(`step${step - 1}`).classList.remove('hidden');
+            
+            document.getElementById(`progress${step - 1}`).style.width = '0%';
+            document.getElementById(`stepIndicator${step}`).classList.remove('bg-primary-600', 'text-white');
+            document.getElementById(`stepIndicator${step}`).classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500');
+            
+            currentStep = step - 1;
+            lucide.createIcons();
+        }
+
+        function generateAIRoadmap() {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+            document.getElementById('progress3').style.width = '100%';
+            document.getElementById('stepIndicator4').classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500');
+            document.getElementById('stepIndicator4').classList.add('bg-primary-600', 'text-white');
+            
+            currentStep = 4;
+            lucide.createIcons();
+
+            const loading = document.getElementById('aiLoading');
+            const results = document.getElementById('aiResults');
+
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                results.classList.remove('hidden');
+
+                renderAIResults();
+                lucide.createIcons();
+            }, 3000);
+        }
+
+        function renderAIResults() {
+            const vision = document.getElementById('vision').value || 'Menjadi Muslim yang kaffah';
+            const mission = document.getElementById('mission').value || 'Menjaga ibadah, berbagi ilmu';
+            const priority = document.getElementById('priorityFocus').value;
+            const timeframe = document.getElementById('timeframe').value;
+            const challenges = document.getElementById('challenges').value || 'Waktu terbatas';
+            
+            document.getElementById('visionSummary').textContent = `"${vision}"`;
+            document.getElementById('missionSummary').textContent = mission;
+
+            const phases = generatePhases(priority, timeframe);
+            document.getElementById('roadmapPhases').innerHTML = phases.map(phase => `
+                <div class="p-4 ${phase.colorBg} dark:${phase.colorDark} rounded-lg border-l-4 ${phase.colorBorder}">
+                    <h4 class="font-bold ${phase.colorText} dark:${phase.colorTextDark} mb-2">${phase.title}</h4>
+                    <ul class="text-sm text-gray-700 dark:text-gray-300 space-y-1 list-disc list-inside">
+                        ${phase.items.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            const actions = generateActions(priority, challenges);
+            document.getElementById('actionMatrix').innerHTML = actions.map(action => `
+                <div class="flex items-start p-3 bg-white dark:bg-gray-800 rounded-lg">
+                    <div class="flex-shrink-0 w-6 h-6 ${action.priority === 'high' ? 'bg-red-500' : action.priority === 'medium' ? 'bg-amber-500' : 'bg-green-500'} rounded-full flex items-center justify-center mr-3 mt-0.5">
+                        <i data-lucide="${action.priority === 'high' ? 'alert-triangle' : action.priority === 'medium' ? 'clock' : 'check'}" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900 dark:text-gray-100">${action.text}</p>
+                        <p class="text-xs text-gray-500">${action.timeline}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const advice = generateSpiritualAdvice(priority);
+            document.getElementById('spiritualAdvice').innerHTML = advice.map(item => `<p>• ${item}</p>`).join('');
+        }
+
+        function generatePhases(priority, timeframe) {
+            const timeFrames = {
+                '6bulan': [
+                    { title: 'Fase 1: Fondasi Iman (Bulan 1-2)', colorBg: 'bg-primary-50', colorDark: 'bg-primary-900/20', colorBorder: 'border-primary-500', colorText: 'text-primary-900', colorTextDark: 'text-primary-100', items: ['Konsistenkan sholat 5 waktu berjamaah', 'Mulai program hafalan Al-Qur\'an', 'Ikuti kajian rutin 2x seminggu'] },
+                    { title: 'Fase 2: Evaluasi & Penyesuaian (Bulan 3-4)', colorBg: 'bg-secondary-50', colorDark: 'bg-secondary-900/20', colorBorder: 'border-secondary-500', colorText: 'text-secondary-900', colorTextDark: 'text-secondary-100', items: ['Review progres ibadah bulanan', 'Identifikasi hambatan utama', 'Sesuaikan target jika perlu'] },
+                    { title: 'Fase 3: Konsolidasi (Bulan 5-6)', colorBg: 'bg-green-50', colorDark: 'bg-green-900/20', colorBorder: 'border-green-500', colorText: 'text-green-900', colorTextDark: 'text-green-100', items: ['Perkuat kebiasaan positif', 'Mulai target area lain', 'Persiapan fase selanjutnya'] }
+                ],
+                '1tahun': [
+                    { title: 'Fase 1: Fondasi Iman (3 bulan pertama)', colorBg: 'bg-primary-50', colorDark: 'bg-primary-900/20', colorBorder: 'border-primary-500', colorText: 'text-primary-900', colorTextDark: 'text-primary-100', items: ['Konsistenkan sholat 5 waktu', 'Hafal 1-2 juz Al-Qur\'an', 'Ikuti kajian rutin'] },
+                    { title: 'Fase 2: Pengembangan Diri (3-6 bulan)', colorBg: 'bg-secondary-50', colorDark: 'bg-secondary-900/20', colorBorder: 'border-secondary-500', colorText: 'text-secondary-900', colorTextDark: 'text-secondary-100', items: ['Tingkatkan kualitas ibadah', 'Mulai target karir/keluarga', 'Bangun kebiasaan positif'] },
+                    { title: 'Fase 3: Ekspansi (6-9 bulan)', colorBg: 'bg-amber-50', colorDark: 'bg-amber-900/20', colorBorder: 'border-amber-500', colorText: 'text-amber-900', colorTextDark: 'text-amber-100', items: ['Mulai bisnis halal (jika karir)', 'Perkuat ikatan keluarga', 'Aktif di kegiatan sosial'] },
+                    { title: 'Fase 4: Konsolidasi & Evaluasi (9-12 bulan)', colorBg: 'bg-green-50', colorDark: 'bg-green-900/20', colorBorder: 'border-green-500', colorText: 'text-green-900', colorTextDark: 'text-green-100', items: ['Review semua target', 'Perbaiki area yang lemah', 'Siapkan roadmap tahun depan'] }
+                ],
+                '3tahun': [
+                    { title: 'Tahun 1: Fondasi & Konsistensi', colorBg: 'bg-primary-50', colorDark: 'bg-primary-900/20', colorBorder: 'border-primary-500', colorText: 'text-primary-900', colorTextDark: 'text-primary-100', items: ['Kuasai dasar-dasar ibadah', 'Hafal 3-5 juz Al-Qur\'an', 'Bangun sistem keuangan halal'] },
+                    { title: 'Tahun 2: Pengembangan & Pertumbuhan', colorBg: 'bg-secondary-50', colorDark: 'bg-secondary-900/20', colorBorder: 'border-secondary-500', colorText: 'text-secondary-900', colorTextDark: 'text-secondary-100', items: ['Tingkatkan kualitas ibadah', 'Capai milestone karir', 'Perkuat keluarga sakinah'] },
+                    { title: 'Tahun 3: Stabilisasi & Kontribusi', colorBg: 'bg-green-50', colorDark: 'bg-green-900/20', colorBorder: 'border-green-500', colorText: 'text-green-900', colorTextDark: 'text-green-100', items: ['Hafal target Al-Qur\'an', 'Bisnis/karir stabil', 'Mulai kontribusi sosial'] }
+                ],
+                '5tahun': [
+                    { title: 'Tahun 1-2: Fondasi & Konsistensi', colorBg: 'bg-primary-50', colorDark: 'bg-primary-900/20', colorBorder: 'border-primary-500', colorText: 'text-primary-900', colorTextDark: 'text-primary-100', items: ['Kuasai dasar ibadah', 'Hafal 5 juz Al-Qur\'an', 'Bangun keuangan halal'] },
+                    { title: 'Tahun 3: Pengembangan', colorBg: 'bg-secondary-50', colorDark: 'bg-secondary-900/20', colorBorder: 'border-secondary-500', colorText: 'text-secondary-900', colorTextDark: 'text-secondary-100', items: ['Tingkatkan kualitas ibadah', 'Capai milestone karir', 'Perkuat keluarga'] },
+                    { title: 'Tahun 4-5: Stabilisasi & Kontribusi', colorBg: 'bg-green-50', colorDark: 'bg-green-900/20', colorBorder: 'border-green-500', colorText: 'text-green-900', colorTextDark: 'text-green-100', items: ['Hafal target Al-Qur\'an', 'Bisnis/karir stabil', 'Kontribusi sosial aktif'] }
+                ]
+            };
+
+            return timeFrames[timeframe] || timeFrames['1tahun'];
+        }
+
+        function generateActions(priority, challenges) {
+            const priorityActions = {
+                ibadah: [
+                    { text: 'Buat jadwal ibadah harian & weekly check', timeline: 'Minggu 1', priority: 'high' },
+                    { text: 'Cari ustadz pembimbing untuk konsultasi', timeline: 'Minggu 2', priority: 'high' },
+                    { text: 'Mulai program hafalan 1 halaman/hari', timeline: 'Minggu 3', priority: 'medium' },
+                    { text: 'Ikuti kajian rutin di masjid terdekat', timeline: 'Minggu 4', priority: 'medium' },
+                    { text: 'Evaluasi progres ibadah setiap bulan', timeline: 'Bulanan', priority: 'low' }
+                ],
+                karir: [
+                    { text: 'Identifikasi skill yang perlu dikembangkan', timeline: 'Minggu 1', priority: 'high' },
+                    { text: 'Cari mentor atau pelatihan relevant', timeline: 'Minggu 2', priority: 'high' },
+                    { text: 'Buat rencana pengembangan karir 1 tahun', timeline: 'Minggu 3', priority: 'medium' },
+                    { text: 'Networking dengan profesional Muslim', timeline: 'Minggu 4', priority: 'medium' },
+                    { text: 'Riset peluang bisnis halal', timeline: 'Bulanan', priority: 'low' }
+                ],
+                keluarga: [
+                    { text: 'Jadwalkan quality time keluarga mingguan', timeline: 'Minggu 1', priority: 'high' },
+                    { text: 'Mulai kajian keluarga di rumah', timeline: 'Minggu 2', priority: 'high' },
+                    { text: 'Buat rencana keuangan keluarga halal', timeline: 'Minggu 3', priority: 'medium' },
+                    { text: 'Libatkan anak dalam kegiatan ibadah', timeline: 'Minggu 4', priority: 'medium' },
+                    { text: 'Rencanakan liburan edukatif keluarga', timeline: 'Bulanan', priority: 'low' }
+                ],
+                sosial: [
+                    { text: 'Identifikasi komunitas Muslim terdekat', timeline: 'Minggu 1', priority: 'high' },
+                    { text: 'Mulai donasi rutin ke lembaga syariah', timeline: 'Minggu 2', priority: 'high' },
+                    { text: 'Cari kesempatan mengajar/membagi ilmu', timeline: 'Minggu 3', priority: 'medium' },
+                    { text: 'Aktif di kegiatan masjid/komunitas', timeline: 'Minggu 4', priority: 'medium' },
+                    { text: 'Rencanakan kontribusi wakaf produktif', timeline: 'Bulanan', priority: 'low' }
+                ]
+            };
+
+            return priorityActions[priority] || priorityActions['ibadah'];
+        }
+
+        function generateSpiritualAdvice(priority) {
+            const advice = {
+                ibadah: [
+                    'Istiqamah lebih baik daripada amal yang banyak tapi tidak konsisten',
+                    'Jangan menunda-nunda sholat, karena sholat adalah tiang agama',
+                    'Awali setiap aktivitas dengan doa dan niat yang ikhlas',
+                    'Perbanyak istighfar untuk membersihkan hati'
+                ],
+                karir: [
+                    'Cari rizki yang halal karena makanan halal mempengaruhi ibadah',
+                    'Jangan sampai karir mengorbankan waktu ibadah',
+                    'Sedekah dari penghasilan untuk mendapat keberkahan',
+                    'Hindari riba dalam semua transaksi keuangan'
+                ],
+                keluarga: [
+                    'Jadilah teladan yang baik bagi keluarga',
+                    'Prioritaskan kualitas waktu bersama keluarga',
+                    'Ajarkan anak tentang Islam sejak dini',
+                    'Buat rumah sebagai surga kecil bagi keluarga'
+                ],
+                sosial: [
+                    'Mulailah dari lingkungan terdekat: tetangga, kerabat',
+                    'Jangan riya\' dalam berbuat kebaikan',
+                    'Sedekah bukan hanya materi, tapi juga waktu dan ilmu',
+                    'Bangun jaringan ukhuwah islamiyah'
+                ]
+            };
+
+            return advice[priority] || advice['ibadah'];
+        }
+
+        function resetWizard() {
+            currentStep = 1;
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`progress${i}`).style.width = '0%';
+                if (i > 1) {
+                    document.getElementById(`stepIndicator${i}`).classList.remove('bg-primary-600', 'text-white');
+                    document.getElementById(`stepIndicator${i}`).classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500');
+                }
+            }
+            
+            document.getElementById('aiLoading').classList.remove('hidden');
+            document.getElementById('aiResults').classList.add('hidden');
+            
+            lucide.createIcons();
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            sidebar.classList.toggle('translate-x-0');
+            if (sidebar.classList.contains('translate-x-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            html.classList.toggle('dark');
+            icon.setAttribute('data-lucide', html.classList.contains('dark') ? 'sun' : 'moon');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Distribusi Infaq & Sedekah - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Sistem Distribusi Infaq & Sedekah</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="share-2" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Sistem Distribusi Infaq & Sedekah</h1>
+                            <p class="text-rose-100">Kelola dan salurkan infaq dengan transparan dan tepat sasaran.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dalil -->
+                <div class="mb-6 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border-l-4 border-amber-500">
+                    <p class="text-sm italic text-gray-700 dark:text-gray-300">"Perumpamaan orang yang menginfakkan hartanya di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai, pada setiap tangkai ada seratus biji."</p>
+                    <p class="text-right text-xs text-gray-500 mt-1">— QS. Al-Baqarah: 261</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Total Terkumpul</p>
+                        <p class="text-2xl font-bold text-green-600">Rp 156 Jt</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Tersalurkan</p>
+                        <p class="text-2xl font-bold text-primary-600">Rp 142 Jt</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Penerima Manfaat</p>
+                        <p class="text-2xl font-bold text-amber-600">1,234</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Program Aktif</p>
+                        <p class="text-2xl font-bold text-purple-600">8</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Main Content -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Distribution Programs -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md">
+                            <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                                <h3 class="font-semibold flex items-center"><i data-lucide="gift" class="w-5 h-5 mr-2 text-primary-500"></i>Program Penyaluran</h3>
+                                <button onclick="addProgram()" class="px-3 py-1 bg-primary-600 text-white text-sm rounded-lg">+ Program Baru</button>
+                            </div>
+                            <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4" id="programList"></div>
+                        </div>
+
+                        <!-- Distribution History -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md">
+                            <div class="p-4 border-b dark:border-gray-700">
+                                <h3 class="font-semibold flex items-center"><i data-lucide="history" class="w-5 h-5 mr-2 text-primary-500"></i>Riwayat Penyaluran</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead><tr class="text-left text-gray-500 border-b dark:border-gray-700">
+                                        <th class="p-4">Tanggal</th><th class="p-4">Program</th><th class="p-4">Penerima</th><th class="p-4 text-right">Jumlah</th><th class="p-4">Status</th>
+                                    </tr></thead>
+                                    <tbody id="historyTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Map Distribution -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="map-pin" class="w-5 h-5 mr-2 text-primary-500"></i>Sebaran Penyaluran</h3>
+                            <div class="h-48 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                                <p class="text-gray-500">Peta sebaran penyaluran</p>
+                            </div>
+                            <div class="mt-4 grid grid-cols-4 gap-2 text-center">
+                                <div class="p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                    <p class="text-lg font-bold text-primary-600">12</p>
+                                    <p class="text-xs text-gray-500">Kota</p>
+                                </div>
+                                <div class="p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                    <p class="text-lg font-bold text-green-600">45</p>
+                                    <p class="text-xs text-gray-500">Kelurahan</p>
+                                </div>
+                                <div class="p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                    <p class="text-lg font-bold text-amber-600">156</p>
+                                    <p class="text-xs text-gray-500">RT/RW</p>
+                                </div>
+                                <div class="p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                    <p class="text-lg font-bold text-purple-600">1,234</p>
+                                    <p class="text-xs text-gray-500">KK</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Quick Distribution -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="send" class="w-5 h-5 mr-2 text-green-500"></i>Penyaluran Cepat</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Pilih Program</label>
+                                    <select class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm">
+                                        <option>Bantuan Sembako</option>
+                                        <option>Beasiswa Yatim</option>
+                                        <option>Bantuan Kesehatan</option>
+                                        <option>Santunan Janda</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Jumlah</label>
+                                    <input type="number" placeholder="Rp 0" class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Penerima</label>
+                                    <input type="text" placeholder="Nama/ID penerima" class="w-full px-3 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                </div>
+                                <button onclick="distribute()" class="w-full py-3 bg-green-600 text-white rounded-lg font-semibold">Salurkan</button>
+                            </div>
+                        </div>
+
+                        <!-- Beneficiaries -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="users" class="w-5 h-5 mr-2 text-primary-500"></i>Kategori Penerima</h3>
+                            <div class="space-y-2" id="beneficiaryList"></div>
+                        </div>
+
+                        <!-- AI Optimization -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2 text-primary-500"></i>AI Optimasi Distribusi</h3>
+                            <p class="text-sm text-gray-500 mb-3">Analisis otomatis untuk penyaluran yang lebih efektif</p>
+                            <button onclick="analyzeDistribution()" class="w-full py-2 bg-primary-600 text-white rounded-lg text-sm">Analisis Sekarang</button>
+                            <div id="aiAnalysis" class="mt-4 hidden"></div>
+                        </div>
+
+                        <!-- Transparency Report -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="file-text" class="w-5 h-5 mr-2 text-primary-500"></i>Laporan Transparansi</h3>
+                            <div class="space-y-2">
+                                <button class="w-full py-2 px-4 border rounded-lg text-sm text-left flex justify-between items-center hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <span>Laporan Januari 2025</span>
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                </button>
+                                <button class="w-full py-2 px-4 border rounded-lg text-sm text-left flex justify-between items-center hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <span>Laporan Desember 2024</span>
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const programs = [
+            { id: 1, name: 'Bantuan Sembako', budget: 50000000, distributed: 45000000, recipients: 500, icon: 'shopping-basket' },
+            { id: 2, name: 'Beasiswa Yatim', budget: 35000000, distributed: 32000000, recipients: 80, icon: 'graduation-cap' },
+            { id: 3, name: 'Bantuan Kesehatan', budget: 25000000, distributed: 22000000, recipients: 45, icon: 'heart-pulse' },
+            { id: 4, name: 'Santunan Janda', budget: 20000000, distributed: 18000000, recipients: 120, icon: 'home' },
+        ];
+
+        const history = [
+            { date: '2025-01-30', program: 'Bantuan Sembako', recipient: 'RT 05/03 Kel. Sukamaju', amount: 5000000, status: 'completed' },
+            { date: '2025-01-28', program: 'Beasiswa Yatim', recipient: '10 anak yatim', amount: 10000000, status: 'completed' },
+            { date: '2025-01-25', program: 'Bantuan Kesehatan', recipient: 'Ibu Siti (biaya operasi)', amount: 15000000, status: 'completed' },
+            { date: '2025-01-22', program: 'Santunan Janda', recipient: '20 janda di Kel. Mekarjaya', amount: 4000000, status: 'completed' },
+        ];
+
+        const beneficiaries = [
+            { category: 'Fakir', count: 245, percentage: 20 },
+            { category: 'Miskin', count: 456, percentage: 37 },
+            { category: 'Yatim', count: 189, percentage: 15 },
+            { category: 'Janda', count: 234, percentage: 19 },
+            { category: 'Lansia', count: 110, percentage: 9 },
+        ];
+
+        function renderPrograms() {
+            document.getElementById('programList').innerHTML = programs.map(p => {
+                const progress = (p.distributed / p.budget * 100).toFixed(0);
+                return `
+                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center">
+                                <i data-lucide="${p.icon}" class="w-5 h-5 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">${p.name}</p>
+                                <p class="text-xs text-gray-500">${p.recipients} penerima</p>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span>${formatCurrency(p.distributed)}</span>
+                                <span class="text-gray-500">${progress}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                        <button onclick="viewProgram(${p.id})" class="w-full py-2 text-primary-600 text-sm">Lihat Detail</button>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderHistory() {
+            document.getElementById('historyTable').innerHTML = history.map(h => `
+                <tr class="border-b dark:border-gray-700">
+                    <td class="p-4">${h.date}</td>
+                    <td class="p-4">${h.program}</td>
+                    <td class="p-4 text-sm">${h.recipient}</td>
+                    <td class="p-4 text-right font-medium text-green-600">${formatCurrency(h.amount)}</td>
+                    <td class="p-4"><span class="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700">Tersalurkan</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderBeneficiaries() {
+            document.getElementById('beneficiaryList').innerHTML = beneficiaries.map(b => `
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>${b.category}</span>
+                            <span class="text-gray-500">${b.count}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
+                            <div class="bg-primary-500 h-1.5 rounded-full" style="width: ${b.percentage}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function analyzeDistribution() {
+            const container = document.getElementById('aiAnalysis');
+            container.innerHTML = `<div class="text-center py-4"><div class="animate-spin w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full mx-auto"></div></div>`;
+            container.classList.remove('hidden');
+
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                            <p class="font-medium text-green-800 dark:text-green-200">Efisiensi Tinggi</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">91% dana tersalurkan dengan tepat sasaran.</p>
+                        </div>
+                        <div class="p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                            <p class="font-medium text-amber-800 dark:text-amber-200">Rekomendasi</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Fokuskan distribusi ke Kel. Sukamaju yang memiliki banyak mustahik.</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                            <p class="font-medium text-blue-800 dark:text-blue-200">Prioritas</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">45 keluarga baru terdata yang belum menerima bantuan.</p>
+                        </div>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        function addProgram() { alert('Form tambah program baru'); }
+        function viewProgram(id) { alert('Detail program #' + id); }
+        function distribute() { alert('Proses penyaluran'); }
+
+        function formatCurrency(v) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            renderPrograms();
+            renderHistory();
+            renderBeneficiaries();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

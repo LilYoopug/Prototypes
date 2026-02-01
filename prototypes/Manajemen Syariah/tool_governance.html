@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shariah Governance Toolkit - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Shariah Governance Toolkit</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+                    <img class="h-8 w-8 rounded-full" src="https://picsum.photos/100" alt="User">
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header Banner -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-slate-700 to-slate-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="shield-check" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Shariah Governance Toolkit</h1>
+                            <p class="text-slate-200">Alat bantu untuk Dewan Pengawas Syariah (DPS) dalam audit dan pengawasan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Produk Direview</p>
+                        <p class="text-2xl font-bold text-gray-900 dark:text-gray-100">45</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Opini Diterbitkan</p>
+                        <p class="text-2xl font-bold text-green-600">42</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Pending Review</p>
+                        <p class="text-2xl font-bold text-amber-600">3</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Tingkat Kepatuhan</p>
+                        <p class="text-2xl font-bold text-primary-600">98.2%</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Main Content -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Product Review Queue -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md">
+                            <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                                <h3 class="font-semibold flex items-center"><i data-lucide="clipboard-list" class="w-5 h-5 mr-2 text-primary-500"></i>Antrian Review Produk</h3>
+                                <button onclick="addReview()" class="px-3 py-1 bg-primary-600 text-white text-sm rounded-lg">+ Ajukan Review</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm">
+                                    <thead><tr class="text-left text-gray-500 border-b dark:border-gray-700">
+                                        <th class="p-4">Produk/Layanan</th><th class="p-4">Jenis Akad</th><th class="p-4">Status</th><th class="p-4">Prioritas</th><th class="p-4">Aksi</th>
+                                    </tr></thead>
+                                    <tbody id="reviewTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Compliance Checklist -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="check-square" class="w-5 h-5 mr-2 text-primary-500"></i>Checklist Kepatuhan Syariah</h3>
+                            <div class="space-y-3" id="checklistItems"></div>
+                            <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-medium">Skor Kepatuhan</span>
+                                    <span id="complianceScore" class="text-2xl font-bold text-green-600">--</span>
+                                </div>
+                                <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-3 mt-2">
+                                    <div id="complianceBar" class="bg-green-500 h-3 rounded-full transition-all" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Opini Generator -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="file-text" class="w-5 h-5 mr-2 text-primary-500"></i>Generator Draft Opini Syariah</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Nama Produk</label>
+                                    <input type="text" id="opiniProduct" value="Pembiayaan Murabahah Kendaraan" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Jenis Akad</label>
+                                    <select id="opiniAkad" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                        <option>Murabahah</option>
+                                        <option>Mudharabah</option>
+                                        <option>Musyarakah</option>
+                                        <option>Ijarah</option>
+                                        <option>Wakalah</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Hasil Review</label>
+                                    <select id="opiniResult" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                        <option value="approved">Sesuai Syariah</option>
+                                        <option value="revision">Perlu Revisi</option>
+                                        <option value="rejected">Tidak Sesuai Syariah</option>
+                                    </select>
+                                </div>
+                                <button onclick="generateOpini()" class="w-full py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700">
+                                    <i data-lucide="sparkles" class="w-4 h-4 inline mr-2"></i>Generate Draft Opini
+                                </button>
+                            </div>
+                            <div id="opiniResult" class="mt-4 hidden"></div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Recent Opinions -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="file-check" class="w-5 h-5 mr-2 text-green-500"></i>Opini Terbaru</h3>
+                            <div class="space-y-3" id="recentOpinions"></div>
+                        </div>
+
+                        <!-- Fatwa Reference -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="book-open" class="w-5 h-5 mr-2 text-primary-500"></i>Referensi Fatwa</h3>
+                            <div class="space-y-2" id="fatwaList"></div>
+                            <button class="mt-4 w-full py-2 text-primary-600 border border-primary-200 rounded-lg text-sm">Lihat Semua Fatwa</button>
+                        </div>
+
+                        <!-- AI Assistant -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2 text-primary-500"></i>AI Shariah Assistant</h3>
+                            <textarea id="aiQuestion" rows="3" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg text-sm" placeholder="Tanyakan tentang kepatuhan syariah..."></textarea>
+                            <button onclick="askAI()" class="mt-2 w-full py-2 bg-primary-600 text-white rounded-lg text-sm">Tanya AI</button>
+                            <div id="aiAnswer" class="mt-4 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const reviews = [
+            { id: 1, name: 'KPR Syariah Premium', akad: 'Murabahah', status: 'pending', priority: 'high' },
+            { id: 2, name: 'Deposito Mudharabah', akad: 'Mudharabah', status: 'review', priority: 'medium' },
+            { id: 3, name: 'Asuransi Takaful Keluarga', akad: 'Wakalah bil Ujrah', status: 'pending', priority: 'high' },
+            { id: 4, name: 'Pembiayaan Modal Kerja', akad: 'Musyarakah', status: 'approved', priority: 'low' },
+        ];
+
+        const checklist = [
+            { id: 1, item: 'Akad sesuai dengan jenis transaksi', checked: true },
+            { id: 2, item: 'Tidak mengandung unsur riba', checked: true },
+            { id: 3, item: 'Tidak ada gharar (ketidakjelasan) yang signifikan', checked: true },
+            { id: 4, item: 'Tidak ada maysir (judi/spekulasi)', checked: true },
+            { id: 5, item: 'Objek akad jelas dan halal', checked: true },
+            { id: 6, item: 'Harga dan margin transparan', checked: false },
+            { id: 7, item: 'Dokumentasi akad lengkap', checked: false },
+            { id: 8, item: 'Sesuai dengan fatwa DSN-MUI terkait', checked: true },
+        ];
+
+        const opinions = [
+            { product: 'Tabungan Haji Berkah', result: 'approved', date: '2025-01-28' },
+            { product: 'Gadai Emas Syariah', result: 'approved', date: '2025-01-25' },
+            { product: 'Kredit Mikro Syariah', result: 'revision', date: '2025-01-22' },
+        ];
+
+        const fatwas = [
+            { number: 'DSN-MUI No. 04/2000', title: 'Murabahah' },
+            { number: 'DSN-MUI No. 07/2000', title: 'Mudharabah' },
+            { number: 'DSN-MUI No. 08/2000', title: 'Musyarakah' },
+            { number: 'DSN-MUI No. 09/2000', title: 'Ijarah' },
+        ];
+
+        function renderReviews() {
+            document.getElementById('reviewTable').innerHTML = reviews.map(r => `
+                <tr class="border-b dark:border-gray-700">
+                    <td class="p-4 font-medium">${r.name}</td>
+                    <td class="p-4">${r.akad}</td>
+                    <td class="p-4"><span class="px-2 py-1 text-xs rounded-full ${r.status === 'approved' ? 'bg-green-100 text-green-700' : r.status === 'review' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}">${r.status}</span></td>
+                    <td class="p-4"><span class="px-2 py-1 text-xs rounded-full ${r.priority === 'high' ? 'bg-red-100 text-red-700' : r.priority === 'medium' ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-700'}">${r.priority}</span></td>
+                    <td class="p-4"><button onclick="reviewProduct(${r.id})" class="text-primary-600 hover:underline text-sm">Review</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklistItems');
+            container.innerHTML = checklist.map(c => `
+                <label class="flex items-center space-x-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-lg cursor-pointer">
+                    <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="updateChecklist(${c.id})" class="w-5 h-5 rounded text-primary-600">
+                    <span class="${c.checked ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500'}">${c.item}</span>
+                </label>
+            `).join('');
+            updateComplianceScore();
+        }
+
+        function updateChecklist(id) {
+            const item = checklist.find(c => c.id === id);
+            if (item) item.checked = !item.checked;
+            updateComplianceScore();
+        }
+
+        function updateComplianceScore() {
+            const total = checklist.length;
+            const checked = checklist.filter(c => c.checked).length;
+            const score = Math.round((checked / total) * 100);
+            document.getElementById('complianceScore').textContent = score + '%';
+            document.getElementById('complianceBar').style.width = score + '%';
+            document.getElementById('complianceBar').className = `h-3 rounded-full transition-all ${score >= 80 ? 'bg-green-500' : score >= 60 ? 'bg-amber-500' : 'bg-red-500'}`;
+        }
+
+        function renderOpinions() {
+            document.getElementById('recentOpinions').innerHTML = opinions.map(o => `
+                <div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <div class="flex justify-between items-start">
+                        <p class="font-medium text-sm">${o.product}</p>
+                        <span class="px-2 py-0.5 text-xs rounded ${o.result === 'approved' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${o.result === 'approved' ? 'Sesuai' : 'Revisi'}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">${o.date}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderFatwas() {
+            document.getElementById('fatwaList').innerHTML = fatwas.map(f => `
+                <div class="p-2 hover:bg-gray-50 dark:hover:bg-gray-700/50 rounded-lg cursor-pointer">
+                    <p class="font-medium text-sm text-primary-600">${f.number}</p>
+                    <p class="text-xs text-gray-500">${f.title}</p>
+                </div>
+            `).join('');
+        }
+
+        function generateOpini() {
+            const container = document.getElementById('opiniResult');
+            container.innerHTML = `<div class="text-center py-4"><div class="animate-spin w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full mx-auto"></div><p class="text-sm text-gray-500 mt-2">Generating draft...</p></div>`;
+            container.classList.remove('hidden');
+
+            const product = document.getElementById('opiniProduct').value;
+            const akad = document.getElementById('opiniAkad').value;
+
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border-l-4 border-green-500">
+                        <h4 class="font-bold mb-2">Draft Opini Syariah</h4>
+                        <div class="text-sm space-y-2">
+                            <p><strong>Produk:</strong> ${product}</p>
+                            <p><strong>Jenis Akad:</strong> ${akad}</p>
+                            <p><strong>Tanggal Review:</strong> ${new Date().toLocaleDateString('id-ID')}</p>
+                            <hr class="my-2 dark:border-gray-600">
+                            <p><strong>Kesimpulan:</strong></p>
+                            <p class="text-gray-600 dark:text-gray-400">Berdasarkan hasil kajian dan analisis terhadap produk "${product}" dengan akad ${akad}, Dewan Pengawas Syariah menyatakan bahwa produk ini <strong class="text-green-600">SESUAI</strong> dengan prinsip-prinsip syariah sebagaimana diatur dalam Fatwa DSN-MUI yang berlaku.</p>
+                            <p class="mt-2"><strong>Rekomendasi:</strong></p>
+                            <ol class="list-decimal list-inside text-gray-600 dark:text-gray-400">
+                                <li>Pastikan transparansi harga dan margin kepada nasabah</li>
+                                <li>Dokumentasi akad harus lengkap dan ditandatangani kedua pihak</li>
+                                <li>Lakukan review berkala setiap 6 bulan</li>
+                            </ol>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button class="flex-1 py-2 bg-primary-600 text-white rounded-lg text-sm">Download PDF</button>
+                            <button class="flex-1 py-2 border border-primary-600 text-primary-600 rounded-lg text-sm">Edit Draft</button>
+                        </div>
+                    </div>
+                `;
+            }, 2500);
+        }
+
+        function askAI() {
+            const question = document.getElementById('aiQuestion').value;
+            if (!question) return;
+
+            const container = document.getElementById('aiAnswer');
+            container.innerHTML = `<div class="text-center py-4"><div class="animate-spin w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full mx-auto"></div></div>`;
+            container.classList.remove('hidden');
+
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="p-3 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-sm">
+                        <p class="text-gray-700 dark:text-gray-300">Berdasarkan fatwa DSN-MUI dan prinsip fiqh muamalah, hal yang Anda tanyakan termasuk dalam kategori yang <strong>diperbolehkan</strong> dengan syarat:</p>
+                        <ul class="list-disc list-inside mt-2 text-gray-600 dark:text-gray-400">
+                            <li>Akad dilakukan dengan jelas dan transparan</li>
+                            <li>Tidak ada unsur gharar yang signifikan</li>
+                            <li>Kedua pihak ridha dan sepakat</li>
+                        </ul>
+                        <p class="mt-2 text-xs text-gray-500">Referensi: DSN-MUI No. 04/2000 tentang Murabahah</p>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        function addReview() { alert('Form pengajuan review akan muncul'); }
+        function reviewProduct(id) { alert('Halaman review produk akan muncul'); }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+            }
+            renderReviews();
+            renderChecklist();
+            renderOpinions();
+            renderFatwas();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parenting Islami Assistant - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554' },
+                        secondary: { '50': '#f0f9ff', '100': '#e0f2fe', '200': '#bae6fd', '300': '#7dd3fc', '400': '#38bdf8', '500': '#0ea5e9', '600': '#0284c7', '700': '#0369a1', '800': '#075985', '900': '#0c4a6e', '950': '#082f49' },
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        * { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .card-hover { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Overlay -->
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400 mr-4">
+                            <i data-lucide="menu" class="h-6 w-6"></i>
+                        </button>
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Parenting Islami Assistant</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="toggleTheme()" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i data-lucide="moon" id="themeIcon" class="h-6 w-6"></i>
+                        </button>
+                        <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 lg:p-8">
+                <!-- Tool Header -->
+                <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-lg animate-fade-in">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full">
+                            <i data-lucide="baby" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold">Parenting Islami Assistant</h1>
+                            <p class="mt-1 text-primary-100">Panduan mendidik anak sesuai sunnah untuk membentuk generasi Rabbani.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Child Profile & Input -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <!-- Child Profiles -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md animate-slide-up">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="users" class="w-5 h-5 mr-2 text-primary-500"></i>
+                                Profil Anak
+                            </h3>
+                            <div class="space-y-3" id="childProfiles">
+                                <!-- Profiles will be rendered here -->
+                            </div>
+                            <button onclick="addChild()" class="mt-4 w-full py-2 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-gray-500 hover:border-primary-500 hover:text-primary-500 transition">
+                                <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i> Tambah Anak
+                            </button>
+                        </div>
+
+                        <!-- Issue Input -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md animate-slide-up">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="help-circle" class="w-5 h-5 mr-2 text-primary-500"></i>
+                                Konsultasi Parenting
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pilih Anak</label>
+                                    <select id="selectedChild" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                        <option value="1">Ahmad (7 tahun)</option>
+                                        <option value="2">Fatimah (4 tahun)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kategori Isu</label>
+                                    <select id="issueCategory" class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                        <option value="akhlak">Akhlak & Adab</option>
+                                        <option value="ibadah">Pengenalan Ibadah</option>
+                                        <option value="quran">Belajar Al-Quran</option>
+                                        <option value="perilaku">Perilaku & Disiplin</option>
+                                        <option value="sosial">Interaksi Sosial</option>
+                                        <option value="pendidikan">Pendidikan & Sekolah</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jelaskan Masalah/Pertanyaan</label>
+                                    <textarea id="issueDescription" rows="4" placeholder="Contoh: Anak saya susah untuk bangun sholat subuh..." class="w-full px-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500 resize-none"></textarea>
+                                </div>
+                                <button onclick="getAdvice()" class="w-full py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700 transition shadow-lg">
+                                    <i data-lucide="sparkles" class="w-5 h-5 inline mr-2"></i>
+                                    Dapatkan Saran
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Area -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- AI Advice Result -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="message-circle" class="w-5 h-5 mr-2 text-primary-500"></i>
+                                Saran AI Parenting
+                            </h3>
+                            <div id="adviceLoading" class="hidden py-8 text-center">
+                                <div class="inline-flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce"></div>
+                                    <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                    <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                                </div>
+                                <p class="text-sm text-gray-500 mt-2">AI sedang menyiapkan saran...</p>
+                            </div>
+                            <div id="adviceResult" class="hidden"></div>
+                            <div id="advicePlaceholder" class="text-sm text-gray-500 dark:text-gray-400 text-center py-8">
+                                Jelaskan masalah atau pertanyaan parenting Anda untuk mendapatkan saran berbasis sunnah.
+                            </div>
+                        </div>
+
+                        <!-- Quick Tips by Age -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="lightbulb" class="w-5 h-5 mr-2 text-amber-500"></i>
+                                Tips Cepat Berdasarkan Usia
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="card-hover p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl cursor-pointer" onclick="showAgeTips('0-2')">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">👶</span>
+                                        <h4 class="font-semibold text-gray-900 dark:text-gray-100">0-2 Tahun</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Tahdzib, adzan di telinga, pemberian nama baik</p>
+                                </div>
+                                <div class="card-hover p-4 bg-green-50 dark:bg-green-900/20 rounded-xl cursor-pointer" onclick="showAgeTips('3-6')">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">🧒</span>
+                                        <h4 class="font-semibold text-gray-900 dark:text-gray-100">3-6 Tahun</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Pengenalan sholat, doa harian, akhlak dasar</p>
+                                </div>
+                                <div class="card-hover p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl cursor-pointer" onclick="showAgeTips('7-10')">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">👦</span>
+                                        <h4 class="font-semibold text-gray-900 dark:text-gray-100">7-10 Tahun</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Perintahkan sholat, mulai hafalan, pisah tempat tidur</p>
+                                </div>
+                                <div class="card-hover p-4 bg-purple-50 dark:bg-purple-900/20 rounded-xl cursor-pointer" onclick="showAgeTips('10+')">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">🧑</span>
+                                        <h4 class="font-semibold text-gray-900 dark:text-gray-100">10+ Tahun</h4>
+                                    </div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Persiapan baligh, tanggung jawab, pendidikan akhlak lanjut</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Doa Collection -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="book-open" class="w-5 h-5 mr-2 text-primary-500"></i>
+                                Kumpulan Doa untuk Anak
+                            </h3>
+                            <div class="space-y-4" id="doaList">
+                                <!-- Doa items will be rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Stories/Kisah Teladan -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                                <i data-lucide="book-marked" class="w-5 h-5 mr-2 text-secondary-500"></i>
+                                Kisah Teladan
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="storiesList">
+                                <!-- Stories will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Age Tips Modal -->
+    <div id="ageTipsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b dark:border-gray-700 flex items-center justify-between">
+                <h3 id="modalTitle" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Tips Usia</h3>
+                <button onclick="closeAgeTipsModal()" class="text-gray-400 hover:text-gray-600">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="p-6">
+                <!-- Content will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const childrenData = [
+            { id: 1, name: 'Ahmad', age: 7, gender: 'Laki-laki', notes: 'Sedang belajar hafalan juz 30' },
+            { id: 2, name: 'Fatimah', age: 4, gender: 'Perempuan', notes: 'Mulai belajar huruf hijaiyah' },
+        ];
+
+        const doaData = [
+            { title: 'Doa Keturunan yang Baik', arabic: 'رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً', translation: 'Ya Rabbku, anugerahkanlah kepadaku dari sisi-Mu keturunan yang baik.' },
+            { title: 'Doa Anak Sholeh', arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ', translation: 'Ya Rabb kami, anugerahkanlah kepada kami pasangan dan keturunan sebagai penyejuk hati kami.' },
+            { title: 'Doa Perlindungan Anak', arabic: 'أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ', translation: 'Aku berlindung kepada kalimat-kalimat Allah yang sempurna dari setiap setan dan hewan berbisa.' },
+        ];
+
+        const storiesData = [
+            { title: 'Kisah Luqman & Anaknya', summary: 'Nasihat bijak Luqman kepada anaknya tentang tauhid, akhlak, dan ibadah', icon: 'book' },
+            { title: 'Masa Kecil Rasulullah', summary: 'Teladan dari masa kecil Nabi Muhammad SAW', icon: 'star' },
+            { title: 'Pemuda Gua Kahfi', summary: 'Keteguhan iman pemuda dalam mempertahankan akidah', icon: 'mountain' },
+            { title: 'Ibrahim & Ismail', summary: 'Kesabaran dan ketaatan anak kepada orang tua', icon: 'heart' },
+        ];
+
+        const ageTipsData = {
+            '0-2': {
+                title: 'Tips Parenting Usia 0-2 Tahun',
+                tips: [
+                    'Adzankan di telinga kanan dan iqamat di telinga kiri saat bayi lahir',
+                    'Berikan nama yang baik dan bermakna islami',
+                    'Tahnik dengan kurma (menggosokkan kurma di langit-langit mulut)',
+                    'Aqiqah pada hari ke-7',
+                    'Susui hingga 2 tahun (jika memungkinkan)',
+                    'Bacakan ayat-ayat Al-Quran sejak dalam kandungan',
+                    'Perdengarkan lantunan Al-Quran di rumah',
+                    'Tunjukkan kasih sayang melalui pelukan dan ciuman'
+                ]
+            },
+            '3-6': {
+                title: 'Tips Parenting Usia 3-6 Tahun',
+                tips: [
+                    'Ajarkan kalimat tauhid "Laa ilaaha illallah"',
+                    'Kenalkan gerakan sholat melalui bermain',
+                    'Ajarkan doa-doa harian (makan, tidur, masuk WC, dll)',
+                    'Mulai mengenalkan huruf hijaiyah dengan cara menyenangkan',
+                    'Ceritakan kisah-kisah Nabi dengan ilustrasi',
+                    'Ajarkan adab: salam, makan dengan tangan kanan, dll',
+                    'Libatkan dalam kegiatan ibadah sederhana',
+                    'Berikan pujian atas perilaku baik'
+                ]
+            },
+            '7-10': {
+                title: 'Tips Parenting Usia 7-10 Tahun',
+                tips: [
+                    'Perintahkan sholat (hadits: "Perintahkan anak sholat saat usia 7 tahun")',
+                    'Mulai program hafalan Al-Quran secara rutin',
+                    'Pisahkan tempat tidur (hadits: "Pisahkan tempat tidur mereka")',
+                    'Ajarkan membaca Al-Quran dengan tajwid',
+                    'Latih puasa sunnah secara bertahap',
+                    'Ajarkan tanggung jawab melalui tugas-tugas rumah',
+                    'Pilihkan teman dan lingkungan yang baik',
+                    'Berikan penjelasan tentang halal-haram'
+                ]
+            },
+            '10+': {
+                title: 'Tips Parenting Usia 10+ Tahun',
+                tips: [
+                    'Persiapkan pendidikan baligh (tanda-tanda, kewajiban)',
+                    'Tegakkan disiplin sholat dengan bijak',
+                    'Ajarkan konsep aurat dan pergaulan',
+                    'Diskusikan tentang iman dan akidah secara mendalam',
+                    'Berikan tanggung jawab nyata (keuangan, tugas)',
+                    'Jadilah teman curhat yang baik',
+                    'Awasi penggunaan gadget dan internet',
+                    'Libatkan dalam kegiatan sosial dan dakwah'
+                ]
+            }
+        };
+
+        function renderChildProfiles() {
+            const container = document.getElementById('childProfiles');
+            container.innerHTML = childrenData.map(child => `
+                <div class="flex items-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <div class="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center mr-3">
+                        <i data-lucide="${child.gender === 'Laki-laki' ? 'user' : 'user'}" class="w-5 h-5 text-primary-600"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium text-gray-900 dark:text-gray-100">${child.name}</p>
+                        <p class="text-xs text-gray-500">${child.age} tahun • ${child.gender}</p>
+                    </div>
+                    <button class="text-gray-400 hover:text-primary-500">
+                        <i data-lucide="edit-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderDoaList() {
+            const container = document.getElementById('doaList');
+            container.innerHTML = doaData.map(doa => `
+                <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-xl">
+                    <h4 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">${doa.title}</h4>
+                    <p class="text-right text-xl text-gray-800 dark:text-gray-200 mb-2 font-arabic leading-loose">${doa.arabic}</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 italic">"${doa.translation}"</p>
+                </div>
+            `).join('');
+        }
+
+        function renderStories() {
+            const container = document.getElementById('storiesList');
+            container.innerHTML = storiesData.map(story => `
+                <div class="card-hover p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl cursor-pointer">
+                    <div class="flex items-center mb-2">
+                        <div class="w-8 h-8 rounded-full bg-secondary-100 dark:bg-secondary-900/50 flex items-center justify-center mr-3">
+                            <i data-lucide="${story.icon}" class="w-4 h-4 text-secondary-600"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 dark:text-gray-100">${story.title}</h4>
+                    </div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">${story.summary}</p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addChild() {
+            const name = prompt('Nama anak:');
+            if (name) {
+                const age = prompt('Usia anak (tahun):');
+                const gender = prompt('Jenis kelamin (Laki-laki/Perempuan):');
+                childrenData.push({
+                    id: Date.now(),
+                    name: name,
+                    age: parseInt(age) || 0,
+                    gender: gender || 'Laki-laki',
+                    notes: ''
+                });
+                renderChildProfiles();
+            }
+        }
+
+        function getAdvice() {
+            const loading = document.getElementById('adviceLoading');
+            const result = document.getElementById('adviceResult');
+            const placeholder = document.getElementById('advicePlaceholder');
+            const issue = document.getElementById('issueDescription').value;
+            const category = document.getElementById('issueCategory').value;
+
+            if (!issue.trim()) {
+                alert('Silakan jelaskan masalah atau pertanyaan Anda.');
+                return;
+            }
+
+            placeholder.classList.add('hidden');
+            loading.classList.remove('hidden');
+            result.classList.add('hidden');
+
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                result.classList.remove('hidden');
+
+                result.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border-l-4 border-green-500">
+                            <h4 class="font-semibold text-green-800 dark:text-green-200 mb-2">Saran Praktis</h4>
+                            <ul class="text-sm text-gray-700 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                <li>Berikan teladan dengan bangun terlebih dahulu dan sholat tepat waktu</li>
+                                <li>Ajak anak tidur lebih awal (setelah Isya) agar mudah bangun subuh</li>
+                                <li>Gunakan alarm dengan suara adzan atau murottal</li>
+                                <li>Berikan reward sederhana untuk konsistensi sholat subuh</li>
+                                <li>Jadikan ini kebiasaan keluarga, bukan hanya perintah</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg border-l-4 border-amber-500">
+                            <h4 class="font-semibold text-amber-800 dark:text-amber-200 mb-2">Dalil & Hikmah</h4>
+                            <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">
+                                Rasulullah SAW bersabda: <em>"Perintahkanlah anak-anakmu untuk sholat ketika mereka berusia 7 tahun, dan pukullah (dengan pukulan yang mendidik) jika mereka meninggalkannya pada usia 10 tahun."</em> (HR. Abu Dawud)
+                            </p>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">
+                                Sholat subuh memiliki keutamaan besar. Membiasakan anak sejak kecil akan membentuk karakter disiplin dan ketaatan.
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
+                            <h4 class="font-semibold text-blue-800 dark:text-blue-200 mb-2">Kisah Inspiratif</h4>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">
+                                Umar bin Abdul Aziz, khalifah yang terkenal adil, dididik oleh ibunya sejak kecil untuk bangun malam dan sholat. Ibunya selalu membangunkannya dengan lembut dan penuh kasih sayang, bukan dengan bentakan. Kebiasaan ini membentuk kepribadiannya yang kuat dalam beribadah.
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 dark:text-purple-200 mb-2">Doa yang Dianjurkan</h4>
+                            <p class="text-right text-lg text-gray-800 dark:text-gray-200 mb-1">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 italic">"Ya Rabbku, jadikanlah aku dan anak cucuku orang yang menegakkan sholat." (QS. Ibrahim: 40)</p>
+                        </div>
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        function showAgeTips(ageGroup) {
+            const modal = document.getElementById('ageTipsModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            const data = ageTipsData[ageGroup];
+
+            title.textContent = data.title;
+            content.innerHTML = `
+                <ul class="space-y-3">
+                    ${data.tips.map((tip, index) => `
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-600 dark:text-primary-400 text-sm flex items-center justify-center mr-3 mt-0.5">${index + 1}</span>
+                            <span class="text-gray-700 dark:text-gray-300">${tip}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAgeTipsModal() {
+            const modal = document.getElementById('ageTipsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            sidebar.classList.toggle('translate-x-0');
+            if (sidebar.classList.contains('translate-x-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            html.classList.toggle('dark');
+            icon.setAttribute('data-lucide', html.classList.contains('dark') ? 'sun' : 'moon');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+                lucide.createIcons();
+            }
+            renderChildProfiles();
+            renderDoaList();
+            renderStories();
+        });
+    </script>
+</body>
+</html>

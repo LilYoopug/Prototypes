@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Dalil Kontekstual - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Generator Dalil Kontekstual</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="book-open" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Generator Dalil Kontekstual</h1>
+                            <p class="text-emerald-100">Temukan dalil Al-Quran & Hadits terkait topik tertentu.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Search Panel -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Search Box -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="search" class="w-5 h-5 mr-2 text-primary-500"></i>Cari Dalil</h3>
+                            <div class="flex gap-2 mb-4">
+                                <input type="text" id="searchQuery" placeholder="Masukkan kata kunci (contoh: jual beli, riba, zakat...)" class="flex-1 px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                <button onclick="searchDalil()" class="px-6 py-3 bg-primary-600 text-white rounded-lg font-semibold"><i data-lucide="sparkles" class="w-5 h-5 inline mr-1"></i>Cari</button>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-sm text-gray-500">Populer:</span>
+                                <button onclick="quickSearch('riba')" class="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm hover:bg-primary-100">riba</button>
+                                <button onclick="quickSearch('jual beli')" class="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm hover:bg-primary-100">jual beli</button>
+                                <button onclick="quickSearch('zakat')" class="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm hover:bg-primary-100">zakat</button>
+                                <button onclick="quickSearch('sabar')" class="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm hover:bg-primary-100">sabar</button>
+                                <button onclick="quickSearch('sedekah')" class="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm hover:bg-primary-100">sedekah</button>
+                            </div>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md" id="resultsPanel">
+                            <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                                <h3 class="font-semibold flex items-center"><i data-lucide="file-text" class="w-5 h-5 mr-2 text-primary-500"></i>Hasil Pencarian</h3>
+                                <span id="resultCount" class="text-sm text-gray-500 hidden">0 dalil ditemukan</span>
+                            </div>
+                            <div id="searchResults" class="p-6">
+                                <div class="text-center py-12 text-gray-500">
+                                    <i data-lucide="search" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+                                    <p>Masukkan kata kunci untuk mencari dalil</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Categories -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="folder" class="w-5 h-5 mr-2 text-primary-500"></i>Kategori</h3>
+                            <div class="space-y-2" id="categoryList"></div>
+                        </div>
+
+                        <!-- Saved Dalil -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="bookmark" class="w-5 h-5 mr-2 text-amber-500"></i>Dalil Tersimpan</h3>
+                            <div class="space-y-2" id="savedDalil"></div>
+                        </div>
+
+                        <!-- Recent Searches -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="history" class="w-5 h-5 mr-2 text-primary-500"></i>Pencarian Terakhir</h3>
+                            <div class="space-y-2" id="recentSearches"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const dalilDatabase = {
+            'riba': [
+                {
+                    type: 'quran',
+                    reference: 'QS. Al-Baqarah: 275',
+                    arabic: 'الَّذِينَ يَأْكُلُونَ الرِّبَا لَا يَقُومُونَ إِلَّا كَمَا يَقُومُ الَّذِي يَتَخَبَّطُهُ الشَّيْطَانُ مِنَ الْمَسِّ',
+                    translation: 'Orang-orang yang memakan riba tidak dapat berdiri melainkan seperti berdirinya orang yang kemasukan setan karena gila.'
+                },
+                {
+                    type: 'hadits',
+                    reference: 'HR. Muslim',
+                    arabic: 'لَعَنَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ آكِلَ الرِّبَا وَمُؤْكِلَهُ',
+                    translation: 'Rasulullah SAW melaknat pemakan riba dan pemberi makan riba.'
+                }
+            ],
+            'jual beli': [
+                {
+                    type: 'quran',
+                    reference: 'QS. Al-Baqarah: 275',
+                    arabic: 'وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا',
+                    translation: 'Allah telah menghalalkan jual beli dan mengharamkan riba.'
+                },
+                {
+                    type: 'hadits',
+                    reference: 'HR. Al-Bazzar',
+                    arabic: 'أَطْيَبُ الْكَسْبِ عَمَلُ الرَّجُلِ بِيَدِهِ وَكُلُّ بَيْعٍ مَبْرُورٍ',
+                    translation: 'Pekerjaan yang paling baik adalah pekerjaan seseorang dengan tangannya sendiri dan setiap jual beli yang mabrur.'
+                }
+            ],
+            'zakat': [
+                {
+                    type: 'quran',
+                    reference: 'QS. At-Taubah: 103',
+                    arabic: 'خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا',
+                    translation: 'Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu membersihkan dan mensucikan mereka.'
+                },
+                {
+                    type: 'hadits',
+                    reference: 'HR. Bukhari & Muslim',
+                    arabic: 'بُنِيَ الإِسْلَامُ عَلَى خَمْسٍ... وَإِيتَاءِ الزَّكَاةِ',
+                    translation: 'Islam dibangun di atas lima perkara... dan menunaikan zakat.'
+                }
+            ],
+            'sabar': [
+                {
+                    type: 'quran',
+                    reference: 'QS. Al-Baqarah: 153',
+                    arabic: 'يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ',
+                    translation: 'Wahai orang-orang yang beriman, mohonlah pertolongan dengan sabar dan shalat.'
+                },
+                {
+                    type: 'hadits',
+                    reference: 'HR. Muslim',
+                    arabic: 'الصَّبْرُ ضِيَاءٌ',
+                    translation: 'Sabar adalah cahaya.'
+                }
+            ],
+            'sedekah': [
+                {
+                    type: 'quran',
+                    reference: 'QS. Al-Baqarah: 261',
+                    arabic: 'مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ',
+                    translation: 'Perumpamaan orang yang menginfakkan hartanya di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai.'
+                },
+                {
+                    type: 'hadits',
+                    reference: 'HR. Bukhari & Muslim',
+                    arabic: 'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ',
+                    translation: 'Sedekah tidak akan mengurangi harta.'
+                }
+            ]
+        };
+
+        const categories = [
+            { name: 'Muamalah', count: 45, icon: 'shopping-cart' },
+            { name: 'Ibadah', count: 120, icon: 'moon' },
+            { name: 'Akhlak', count: 85, icon: 'heart' },
+            { name: 'Aqidah', count: 60, icon: 'sun' },
+            { name: 'Keluarga', count: 40, icon: 'home' },
+        ];
+
+        const recentSearches = ['riba', 'jual beli', 'zakat'];
+        const saved = [
+            { ref: 'QS. Al-Baqarah: 275', topic: 'Riba' },
+            { ref: 'HR. Bukhari', topic: 'Zakat' },
+        ];
+
+        function renderCategories() {
+            document.getElementById('categoryList').innerHTML = categories.map(c => `
+                <button onclick="searchByCategory('${c.name}')" class="w-full p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg flex items-center justify-between hover:bg-primary-50 dark:hover:bg-primary-900/20 transition">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="${c.icon}" class="w-4 h-4 text-primary-500"></i>
+                        <span class="text-sm">${c.name}</span>
+                    </div>
+                    <span class="text-xs text-gray-500">${c.count}</span>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderSaved() {
+            document.getElementById('savedDalil').innerHTML = saved.map(s => `
+                <div class="p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <p class="font-medium text-sm text-primary-600">${s.ref}</p>
+                    <p class="text-xs text-gray-500">${s.topic}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderRecent() {
+            document.getElementById('recentSearches').innerHTML = recentSearches.map(s => `
+                <button onclick="quickSearch('${s}')" class="w-full p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-left text-sm hover:bg-primary-50 dark:hover:bg-primary-900/20 transition">
+                    <i data-lucide="search" class="w-3 h-3 inline mr-2 text-gray-400"></i>${s}
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function quickSearch(query) {
+            document.getElementById('searchQuery').value = query;
+            searchDalil();
+        }
+
+        function searchByCategory(category) {
+            document.getElementById('searchQuery').value = category;
+            searchDalil();
+        }
+
+        function searchDalil() {
+            const query = document.getElementById('searchQuery').value.toLowerCase().trim();
+            if (!query) return;
+
+            const container = document.getElementById('searchResults');
+            container.innerHTML = `<div class="text-center py-12"><div class="animate-spin w-8 h-8 border-3 border-primary-500 border-t-transparent rounded-full mx-auto"></div><p class="text-sm text-gray-500 mt-4">Mencari dalil...</p></div>`;
+
+            setTimeout(() => {
+                const results = dalilDatabase[query] || [];
+
+                if (results.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-12 text-gray-500">
+                            <i data-lucide="search-x" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+                            <p>Tidak ditemukan dalil untuk "${query}"</p>
+                            <p class="text-sm mt-2">Coba kata kunci lain seperti: riba, jual beli, zakat</p>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('resultCount').textContent = `${results.length} dalil ditemukan`;
+                    document.getElementById('resultCount').classList.remove('hidden');
+
+                    container.innerHTML = results.map((d, i) => `
+                        <div class="mb-6 p-5 ${d.type === 'quran' ? 'bg-emerald-50 dark:bg-emerald-900/20 border-l-4 border-emerald-500' : 'bg-amber-50 dark:bg-amber-900/20 border-l-4 border-amber-500'} rounded-r-xl">
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="px-2 py-1 ${d.type === 'quran' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} rounded text-xs font-medium">${d.type === 'quran' ? 'Al-Quran' : 'Hadits'}</span>
+                                <button onclick="saveDalil('${d.reference}', '${query}')" class="text-gray-400 hover:text-amber-500"><i data-lucide="bookmark" class="w-5 h-5"></i></button>
+                            </div>
+                            <p class="text-right text-xl leading-loose mb-3 font-arabic" dir="rtl">${d.arabic}</p>
+                            <p class="text-gray-700 dark:text-gray-300 mb-2">"${d.translation}"</p>
+                            <p class="text-sm font-medium ${d.type === 'quran' ? 'text-emerald-700' : 'text-amber-700'}">${d.reference}</p>
+                        </div>
+                    `).join('');
+                }
+                lucide.createIcons();
+            }, 1500);
+        }
+
+        function saveDalil(ref, topic) {
+            saved.push({ ref, topic });
+            renderSaved();
+            alert('Dalil disimpan!');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            renderCategories();
+            renderSaved();
+            renderRecent();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

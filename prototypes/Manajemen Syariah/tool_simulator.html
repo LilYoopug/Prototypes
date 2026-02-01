@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulator Keputusan Syariah - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Simulator Keputusan Syariah</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="gamepad-2" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Simulator Keputusan Syariah</h1>
+                            <p class="text-orange-100">Belajar fiqh muamalah melalui simulasi interaktif.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Skenario Selesai</p>
+                        <p class="text-2xl font-bold text-green-600">12/25</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Akurasi Keputusan</p>
+                        <p class="text-2xl font-bold text-primary-600">78%</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Streak Benar</p>
+                        <p class="text-2xl font-bold text-amber-600">5</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Poin XP</p>
+                        <p class="text-2xl font-bold text-purple-600">850</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Scenario Selection -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6" id="scenarioSelection">
+                        <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="list" class="w-5 h-5 mr-2 text-primary-500"></i>Pilih Skenario</h3>
+                        <div class="space-y-3" id="scenarioList"></div>
+                    </div>
+
+                    <!-- Main Game Area -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Game Panel -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md" id="gamePanel">
+                            <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                                <h3 class="font-semibold" id="scenarioTitle">Pilih skenario untuk mulai</h3>
+                                <div class="flex items-center space-x-2">
+                                    <span id="scoreDisplay" class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm hidden">Skor: 0</span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div id="gameIntro" class="text-center py-12">
+                                    <i data-lucide="gamepad-2" class="w-16 h-16 mx-auto text-gray-300 mb-4"></i>
+                                    <p class="text-gray-500">Pilih skenario dari daftar di samping untuk memulai simulasi</p>
+                                </div>
+                                <div id="gameContent" class="hidden">
+                                    <div id="situationBox" class="p-6 bg-amber-50 dark:bg-amber-900/20 rounded-xl mb-6">
+                                        <h4 class="font-semibold text-amber-800 dark:text-amber-200 mb-2">Situasi:</h4>
+                                        <p id="situationText" class="text-gray-700 dark:text-gray-300"></p>
+                                    </div>
+                                    <div id="optionsBox" class="space-y-3"></div>
+                                </div>
+                                <div id="resultBox" class="hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- Explanation Panel -->
+                        <div id="explanationPanel" class="hidden bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="book-open" class="w-5 h-5 mr-2 text-primary-500"></i>Pembahasan Syariah</h3>
+                            <div id="explanationContent"></div>
+                            <button onclick="nextQuestion()" class="mt-4 w-full py-3 bg-primary-600 text-white rounded-lg font-semibold">Pertanyaan Selanjutnya</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const scenarios = [
+            {
+                id: 1,
+                title: 'Jual Beli Online',
+                category: 'Muamalah',
+                difficulty: 'Mudah',
+                questions: [
+                    {
+                        situation: 'Anda ingin membeli handphone secara online. Penjual menawarkan sistem pre-order dengan DP 50% dan barang dikirim 2 minggu kemudian. Barang belum ada di tangan penjual.',
+                        options: [
+                            { text: 'Setuju dengan sistem pre-order tersebut', correct: false },
+                            { text: 'Minta penjual untuk memiliki barang terlebih dahulu sebelum dijual', correct: true },
+                            { text: 'Bayar penuh di depan agar lebih aman', correct: false },
+                            { text: 'Batalkan pembelian karena terlalu ribet', correct: false }
+                        ],
+                        explanation: 'Dalam Islam, jual beli barang yang belum dimiliki penjual (bay\' ma\'dum) tidak diperbolehkan karena mengandung gharar. Rasulullah SAW bersabda: "Jangan kamu menjual apa yang tidak ada padamu" (HR. Ahmad). Solusinya adalah dengan akad salam yang memiliki ketentuan khusus atau menunggu barang ada di tangan penjual.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: 'Investasi Saham',
+                category: 'Keuangan',
+                difficulty: 'Menengah',
+                questions: [
+                    {
+                        situation: 'Teman Anda menawarkan investasi saham dengan jaminan return 20% per bulan. Dia bilang ini halal karena bukan riba bank.',
+                        options: [
+                            { text: 'Ikut investasi karena return tinggi dan bukan dari bank', correct: false },
+                            { text: 'Tolak karena jaminan return tetap termasuk riba', correct: true },
+                            { text: 'Ikut sedikit saja untuk coba-coba', correct: false },
+                            { text: 'Tanya dulu ke orang lain yang sudah ikut', correct: false }
+                        ],
+                        explanation: 'Investasi dengan jaminan return tetap termasuk riba karena menjamin keuntungan tanpa risiko. Dalam akad musyarakah dan mudharabah yang syar\'i, keuntungan dan kerugian harus ditanggung bersama sesuai kesepakatan. Return 20% per bulan juga merupakan tanda money game/ponzi scheme.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: 'Hutang Piutang',
+                category: 'Muamalah',
+                difficulty: 'Mudah',
+                questions: [
+                    {
+                        situation: 'Anda meminjamkan uang Rp 1.000.000 kepada teman. Saat mengembalikan, dia memberi tambahan Rp 100.000 sebagai tanda terima kasih tanpa diminta.',
+                        options: [
+                            { text: 'Terima karena itu pemberian sukarela', correct: true },
+                            { text: 'Tolak karena itu termasuk riba', correct: false },
+                            { text: 'Terima tapi kembalikan separuhnya', correct: false },
+                            { text: 'Minta dia untuk menyedekahkannya saja', correct: false }
+                        ],
+                        explanation: 'Tambahan yang diberikan secara sukarela tanpa syarat atau kesepakatan di awal adalah hadiah yang halal. Rasulullah SAW bersabda bahwa sebaik-baik orang adalah yang paling baik dalam membayar hutang. Yang termasuk riba adalah jika tambahan tersebut disyaratkan di awal akad.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: 'Kerjasama Bisnis',
+                category: 'Bisnis',
+                difficulty: 'Menengah',
+                questions: [
+                    {
+                        situation: 'Anda ditawari kerjasama bisnis kuliner. Partner memberikan modal 100%, Anda yang mengelola. Dia minta 70% keuntungan, kerugian ditanggung bersama 50:50.',
+                        options: [
+                            { text: 'Setuju karena dia yang memberikan modal penuh', correct: false },
+                            { text: 'Tolak karena pembagian kerugian tidak adil', correct: true },
+                            { text: 'Negosiasi agar kerugian ditanggung sesuai modal', correct: true },
+                            { text: 'Minta porsi keuntungan lebih besar', correct: false }
+                        ],
+                        explanation: 'Dalam akad mudharabah, kerugian finansial sepenuhnya ditanggung oleh pemilik modal (shahibul mal), sedangkan pengelola (mudharib) menanggung kerugian waktu dan tenaga. Jika pengelola diminta menanggung kerugian finansial, ini bertentangan dengan prinsip mudharabah yang syar\'i.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: 'Asuransi',
+                category: 'Keuangan',
+                difficulty: 'Lanjut',
+                questions: [
+                    {
+                        situation: 'Anda ditawari asuransi jiwa konvensional dengan premi murah dan manfaat besar. Ada juga opsi asuransi syariah dengan premi lebih tinggi.',
+                        options: [
+                            { text: 'Pilih konvensional karena lebih murah', correct: false },
+                            { text: 'Pilih syariah meskipun lebih mahal', correct: true },
+                            { text: 'Tidak perlu asuransi, tawakkal saja', correct: false },
+                            { text: 'Bandingkan dulu benefit keduanya', correct: false }
+                        ],
+                        explanation: 'Asuransi konvensional mengandung unsur gharar (ketidakjelasan), maysir (judi), dan riba dalam pengelolaan dananya. Asuransi syariah (takaful) menggunakan akad tabarru\' (tolong-menolong) dan investasi di instrumen syariah. Meskipun lebih mahal, ini adalah pilihan yang sesuai syariah.'
+                    }
+                ]
+            }
+        ];
+
+        let currentScenario = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function renderScenarios() {
+            document.getElementById('scenarioList').innerHTML = scenarios.map(s => `
+                <button onclick="startScenario(${s.id})" class="w-full p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl text-left hover:bg-primary-50 dark:hover:bg-primary-900/20 transition">
+                    <div class="flex justify-between items-start mb-1">
+                        <p class="font-medium">${s.title}</p>
+                        <span class="text-xs px-2 py-0.5 rounded ${s.difficulty === 'Mudah' ? 'bg-green-100 text-green-700' : s.difficulty === 'Menengah' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'}">${s.difficulty}</span>
+                    </div>
+                    <p class="text-xs text-gray-500">${s.category} • ${s.questions.length} pertanyaan</p>
+                </button>
+            `).join('');
+        }
+
+        function startScenario(id) {
+            currentScenario = scenarios.find(s => s.id === id);
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('scoreDisplay').classList.remove('hidden');
+            document.getElementById('scoreDisplay').textContent = 'Skor: 0';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = currentScenario.questions[currentQuestionIndex];
+            document.getElementById('scenarioTitle').textContent = currentScenario.title;
+            document.getElementById('gameIntro').classList.add('hidden');
+            document.getElementById('gameContent').classList.remove('hidden');
+            document.getElementById('resultBox').classList.add('hidden');
+            document.getElementById('explanationPanel').classList.add('hidden');
+
+            document.getElementById('situationText').textContent = q.situation;
+            document.getElementById('optionsBox').innerHTML = q.options.map((opt, i) => `
+                <button onclick="selectOption(${i})" class="w-full p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl text-left hover:bg-primary-50 dark:hover:bg-primary-900/20 transition flex items-center space-x-3">
+                    <span class="w-8 h-8 flex items-center justify-center bg-primary-100 dark:bg-primary-900/50 rounded-full text-primary-600 font-bold">${String.fromCharCode(65 + i)}</span>
+                    <span>${opt.text}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectOption(index) {
+            const q = currentScenario.questions[currentQuestionIndex];
+            const isCorrect = q.options[index].correct;
+
+            if (isCorrect) score += 100;
+            document.getElementById('scoreDisplay').textContent = 'Skor: ' + score;
+
+            // Show result
+            document.getElementById('gameContent').classList.add('hidden');
+            document.getElementById('resultBox').classList.remove('hidden');
+            document.getElementById('resultBox').innerHTML = `
+                <div class="text-center py-8">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full ${isCorrect ? 'bg-green-100' : 'bg-red-100'} flex items-center justify-center">
+                        <i data-lucide="${isCorrect ? 'check' : 'x'}" class="w-10 h-10 ${isCorrect ? 'text-green-600' : 'text-red-600'}"></i>
+                    </div>
+                    <h3 class="text-xl font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}">${isCorrect ? 'Benar!' : 'Kurang Tepat'}</h3>
+                    <p class="text-gray-500 mt-2">${isCorrect ? '+100 XP' : 'Tidak ada XP'}</p>
+                </div>
+            `;
+            lucide.createIcons();
+
+            // Show explanation
+            document.getElementById('explanationPanel').classList.remove('hidden');
+            document.getElementById('explanationContent').innerHTML = `
+                <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+                    <p class="text-gray-700 dark:text-gray-300">${q.explanation}</p>
+                </div>
+                <div class="mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+                    <p class="text-sm text-amber-800 dark:text-amber-200"><strong>Jawaban yang benar:</strong> ${q.options.find(o => o.correct).text}</p>
+                </div>
+            `;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentScenario.questions.length) {
+                showQuestion();
+            } else {
+                // Scenario complete
+                document.getElementById('resultBox').innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-purple-100 flex items-center justify-center">
+                            <i data-lucide="trophy" class="w-10 h-10 text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-purple-600">Skenario Selesai!</h3>
+                        <p class="text-gray-500 mt-2">Total Skor: ${score} XP</p>
+                        <button onclick="resetGame()" class="mt-4 px-6 py-2 bg-primary-600 text-white rounded-lg">Pilih Skenario Lain</button>
+                    </div>
+                `;
+                document.getElementById('explanationPanel').classList.add('hidden');
+                lucide.createIcons();
+            }
+        }
+
+        function resetGame() {
+            currentScenario = null;
+            document.getElementById('scenarioTitle').textContent = 'Pilih skenario untuk mulai';
+            document.getElementById('gameIntro').classList.remove('hidden');
+            document.getElementById('gameContent').classList.add('hidden');
+            document.getElementById('resultBox').classList.add('hidden');
+            document.getElementById('scoreDisplay').classList.add('hidden');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            renderScenarios();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

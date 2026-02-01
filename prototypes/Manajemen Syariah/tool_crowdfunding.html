@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crowdfunding Wakaf Produktif - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Crowdfunding Wakaf Produktif</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="hand-coins" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Crowdfunding Wakaf Produktif</h1>
+                            <p class="text-cyan-100">Galang dana wakaf untuk proyek produktif bersama umat.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dalil -->
+                <div class="mb-6 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border-l-4 border-amber-500">
+                    <p class="text-sm italic text-gray-700 dark:text-gray-300">"Apabila anak Adam meninggal, terputuslah amalnya kecuali tiga: sedekah jariyah, ilmu yang bermanfaat, atau anak saleh yang mendoakannya."</p>
+                    <p class="text-right text-xs text-gray-500 mt-1">— HR. Muslim</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Total Terkumpul</p>
+                        <p class="text-2xl font-bold text-green-600">Rp 2.8 M</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Proyek Aktif</p>
+                        <p class="text-2xl font-bold text-primary-600">12</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Pewakaf</p>
+                        <p class="text-2xl font-bold text-amber-600">1,456</p>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
+                        <p class="text-xs text-gray-500">Proyek Selesai</p>
+                        <p class="text-2xl font-bold text-gray-600">8</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Projects -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Featured Project -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden">
+                            <div class="relative h-48 bg-gradient-to-br from-green-400 to-cyan-500">
+                                <span class="absolute top-4 left-4 px-3 py-1 bg-amber-500 text-white text-xs font-bold rounded-full">UNGGULAN</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2">Wakaf Rumah Sakit Syariah</h3>
+                                <p class="text-gray-500 text-sm mb-4">Pembangunan rumah sakit syariah dengan layanan kesehatan terjangkau untuk dhuafa.</p>
+                                <div class="mb-4">
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="font-medium">Rp 1.2 M</span>
+                                        <span class="text-gray-500">Target: Rp 2 M</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                                        <div class="bg-green-500 h-3 rounded-full" style="width: 60%"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">60% tercapai • 245 pewakaf</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="donate(1)" class="flex-1 py-3 bg-green-600 text-white rounded-lg font-semibold">Wakaf Sekarang</button>
+                                    <button onclick="viewDetail(1)" class="px-4 py-3 border border-primary-600 text-primary-600 rounded-lg">Detail</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="projectGrid"></div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Quick Donate -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="wallet" class="w-5 h-5 mr-2 text-green-500"></i>Wakaf Cepat</h3>
+                            <div class="grid grid-cols-3 gap-2 mb-4">
+                                <button onclick="setAmount(100000)" class="py-2 border rounded-lg text-sm hover:bg-primary-50">100rb</button>
+                                <button onclick="setAmount(250000)" class="py-2 border rounded-lg text-sm hover:bg-primary-50">250rb</button>
+                                <button onclick="setAmount(500000)" class="py-2 border rounded-lg text-sm hover:bg-primary-50">500rb</button>
+                                <button onclick="setAmount(1000000)" class="py-2 border rounded-lg text-sm hover:bg-primary-50">1 Jt</button>
+                                <button onclick="setAmount(2500000)" class="py-2 border rounded-lg text-sm hover:bg-primary-50">2.5 Jt</button>
+                                <button onclick="setAmount(5000000)" class="py-2 border rounded-lg text-sm hover:bg-primary-50">5 Jt</button>
+                            </div>
+                            <input type="number" id="donateAmount" placeholder="Atau masukkan nominal..." class="w-full px-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-lg mb-3">
+                            <button onclick="quickDonate()" class="w-full py-3 bg-green-600 text-white rounded-lg font-semibold">Lanjutkan Wakaf</button>
+                        </div>
+
+                        <!-- My Wakaf -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="heart" class="w-5 h-5 mr-2 text-red-500"></i>Wakaf Saya</h3>
+                            <div class="space-y-3" id="myWakaf"></div>
+                        </div>
+
+                        <!-- Impact -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="sparkles" class="w-5 h-5 mr-2 text-amber-500"></i>Dampak Wakaf Anda</h3>
+                            <div class="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                                <p class="text-3xl font-bold text-green-600">Rp 2.5 Jt</p>
+                                <p class="text-sm text-gray-500">Total wakaf Anda</p>
+                            </div>
+                            <div class="mt-4 space-y-2 text-sm">
+                                <div class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>3 proyek didukung</div>
+                                <div class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>~50 orang terbantu</div>
+                                <div class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i>Pahala mengalir terus</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const projects = [
+            { id: 2, title: 'Wakaf Sumur untuk Desa', target: 150000000, collected: 125000000, backers: 89, days: 15, category: 'Air Bersih' },
+            { id: 3, title: 'Wakaf Alquran untuk Pesantren', target: 50000000, collected: 48000000, backers: 156, days: 5, category: 'Pendidikan' },
+            { id: 4, title: 'Wakaf Ambulans Gratis', target: 350000000, collected: 180000000, backers: 234, days: 30, category: 'Kesehatan' },
+            { id: 5, title: 'Wakaf Masjid Pelosok', target: 500000000, collected: 320000000, backers: 412, days: 45, category: 'Dakwah' },
+        ];
+
+        const myWakaf = [
+            { project: 'RS Syariah', amount: 1000000, date: '2025-01-20' },
+            { project: 'Sumur Desa', amount: 500000, date: '2025-01-15' },
+            { project: 'Alquran Pesantren', amount: 1000000, date: '2025-01-10' },
+        ];
+
+        function renderProjects() {
+            document.getElementById('projectGrid').innerHTML = projects.map(p => {
+                const progress = (p.collected / p.target * 100).toFixed(0);
+                return `
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+                        <div class="h-32 bg-gradient-to-br from-primary-400 to-secondary-500 flex items-center justify-center">
+                            <i data-lucide="heart" class="w-12 h-12 text-white/50"></i>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-xs px-2 py-0.5 bg-primary-100 text-primary-700 rounded">${p.category}</span>
+                            <h4 class="font-semibold mt-2 mb-1">${p.title}</h4>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: ${progress}%"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-500 mb-3">
+                                <span>${formatCurrency(p.collected)}</span>
+                                <span>${progress}%</span>
+                            </div>
+                            <button onclick="donate(${p.id})" class="w-full py-2 bg-green-600 text-white rounded-lg text-sm">Wakaf</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderMyWakaf() {
+            document.getElementById('myWakaf').innerHTML = myWakaf.map(w => `
+                <div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <div class="flex justify-between">
+                        <p class="font-medium text-sm">${w.project}</p>
+                        <p class="text-sm text-green-600">${formatCurrency(w.amount)}</p>
+                    </div>
+                    <p class="text-xs text-gray-500">${w.date}</p>
+                </div>
+            `).join('');
+        }
+
+        function setAmount(amount) {
+            document.getElementById('donateAmount').value = amount;
+        }
+
+        function quickDonate() {
+            const amount = document.getElementById('donateAmount').value;
+            if (amount) alert('Melanjutkan wakaf sebesar ' + formatCurrency(parseInt(amount)));
+        }
+
+        function donate(id) { alert('Membuka halaman wakaf untuk proyek #' + id); }
+        function viewDetail(id) { alert('Detail proyek #' + id); }
+
+        function formatCurrency(v) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            renderProjects();
+            renderMyWakaf();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

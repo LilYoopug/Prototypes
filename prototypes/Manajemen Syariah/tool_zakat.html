@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zakat Manager Pro - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554' },
+                        secondary: { '50': '#f0f9ff', '100': '#e0f2fe', '200': '#bae6fd', '300': '#7dd3fc', '400': '#38bdf8', '500': '#0ea5e9', '600': '#0284c7', '700': '#0369a1', '800': '#075985', '900': '#0c4a6e', '950': '#082f49' },
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        * { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .card-hover { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Zakat Manager Pro</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 lg:p-8">
+                <!-- Header -->
+                <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-green-600 to-emerald-500 text-white shadow-lg animate-fade-in">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="heart-handshake" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold">Zakat Manager Pro</h1>
+                            <p class="mt-1 text-green-100">Hitung dan distribusikan berbagai jenis zakat dengan akurat dan mudah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="card-hover bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md animate-slide-up">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Total Wajib Zakat</p>
+                                <p class="text-xl font-bold text-green-600 mt-1">Rp 15.625.000</p>
+                            </div>
+                            <div class="p-3 bg-green-100 dark:bg-green-900/50 rounded-full">
+                                <i data-lucide="coins" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md animate-slide-up">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Sudah Dibayar</p>
+                                <p class="text-xl font-bold text-primary-600 mt-1">Rp 12.500.000</p>
+                            </div>
+                            <div class="p-3 bg-primary-100 dark:bg-primary-900/50 rounded-full">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-primary-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md animate-slide-up">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Sisa Zakat</p>
+                                <p class="text-xl font-bold text-amber-600 mt-1">Rp 3.125.000</p>
+                            </div>
+                            <div class="p-3 bg-amber-100 dark:bg-amber-900/50 rounded-full">
+                                <i data-lucide="alert-circle" class="w-5 h-5 text-amber-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-hover bg-white dark:bg-gray-800 p-5 rounded-xl shadow-md animate-slide-up">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Progress Bayar</p>
+                                <p class="text-xl font-bold text-green-600 mt-1">80%</p>
+                            </div>
+                            <div class="p-3 bg-green-100 dark:bg-green-900/50 rounded-full">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nisab Info -->
+                <div class="mb-8 p-5 bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-900/20 dark:to-yellow-900/20 rounded-xl border-l-4 border-amber-500 shadow-md">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-amber-100 dark:bg-amber-900/50 rounded-full">
+                                <i data-lucide="gem" class="w-6 h-6 text-amber-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-amber-800 dark:text-amber-200">Nisab Emas (85 gram)</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Harga emas hari ini: Rp 1.150.000/gram</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-amber-600">Rp 97.750.000</p>
+                            <p class="text-xs text-gray-500">Batas wajib zakat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Calculator -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 animate-slide-up">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-6 flex items-center">
+                            <i data-lucide="calculator" class="w-5 h-5 mr-2 text-primary-500"></i>Kalkulator Zakat
+                        </h3>
+                        
+                        <!-- Zakat Type Tabs -->
+                        <div class="flex flex-wrap gap-2 mb-6 p-1 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                            <button onclick="setZakatType('mal')" class="zakat-type-btn flex-1 px-4 py-2 bg-white dark:bg-gray-600 text-gray-900 dark:text-white rounded-lg text-sm font-medium shadow-sm">Zakat Mal</button>
+                            <button onclick="setZakatType('penghasilan')" class="zakat-type-btn flex-1 px-4 py-2 text-gray-600 dark:text-gray-300 rounded-lg text-sm font-medium">Zakat Penghasilan</button>
+                            <button onclick="setZakatType('emas')" class="zakat-type-btn flex-1 px-4 py-2 text-gray-600 dark:text-gray-300 rounded-lg text-sm font-medium">Zakat Emas</button>
+                            <button onclick="setZakatType('pertanian')" class="zakat-type-btn flex-1 px-4 py-2 text-gray-600 dark:text-gray-300 rounded-lg text-sm font-medium">Zakat Pertanian</button>
+                            <button onclick="setZakatType('perdagangan')" class="zakat-type-btn flex-1 px-4 py-2 text-gray-600 dark:text-gray-300 rounded-lg text-sm font-medium">Zakat Perdagangan</button>
+                        </div>
+
+                        <!-- Zakat Mal Form -->
+                        <div id="formMal" class="space-y-5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="space-y-1">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Uang Tunai & Tabungan</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">Rp</span>
+                                        <input type="number" id="cash" value="50000000" onchange="calculateZakat()" class="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Deposito</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">Rp</span>
+                                        <input type="number" id="deposit" value="100000000" onchange="calculateZakat()" class="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Saham & Investasi</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">Rp</span>
+                                        <input type="number" id="investment" value="75000000" onchange="calculateZakat()" class="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Emas & Perak (nilai)</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">Rp</span>
+                                        <input type="number" id="gold" value="50000000" onchange="calculateZakat()" class="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Piutang (bisa ditagih)</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">Rp</span>
+                                        <input type="number" id="receivable" value="0" onchange="calculateZakat()" class="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Hutang (jatuh tempo)</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm">Rp</span>
+                                        <input type="number" id="debt" value="25000000" onchange="calculateZakat()" class="w-full pl-10 pr-4 py-3 bg-gray-100 dark:bg-gray-700 border-0 rounded-lg focus:ring-2 focus:ring-primary-500">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Result Card -->
+                        <div class="mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-xl border border-green-200 dark:border-green-800">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                                <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Total Harta</p>
+                                    <p id="totalHarta" class="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100 truncate">Rp 0</p>
+                                </div>
+                                <div class="p-4 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">Harta Bersih</p>
+                                    <p id="hartaBersih" class="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100 truncate">Rp 0</p>
+                                </div>
+                                <div class="p-4 bg-green-100 dark:bg-green-900/50 rounded-lg shadow-sm">
+                                    <p class="text-xs text-green-700 dark:text-green-300 mb-1">Zakat (2.5%)</p>
+                                    <p id="zakatAmount" class="text-lg sm:text-xl font-bold text-green-600 truncate">Rp 0</p>
+                                </div>
+                            </div>
+                            <div id="nisabStatus" class="text-center text-sm"></div>
+                        </div>
+
+                        <button onclick="saveCalculation()" class="mt-4 w-full py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition shadow-lg flex items-center justify-center">
+                            <i data-lucide="save" class="w-4 h-4 mr-2"></i>Simpan Perhitungan
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Quick Pay -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md overflow-hidden animate-slide-up">
+                        <button onclick="toggleQuickPay()" class="w-full p-5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/50 transition">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-green-100 dark:bg-green-900/50 rounded-lg mr-3">
+                                    <i data-lucide="send" class="w-5 h-5 text-green-600"></i>
+                                </div>
+                                <div class="text-left">
+                                    <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">Bayar Zakat Sekarang</h3>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Pilih metode pembayaran</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-down" id="quickPayIcon" class="w-5 h-5 text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div id="quickPayContent" class="hidden px-5 pb-5">
+                            <div class="space-y-3 pt-2">
+                                <button onclick="payZakat('baznas')" class="w-full py-3 px-4 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 transition flex items-center justify-center shadow-md">
+                                    <i data-lucide="building" class="w-4 h-4 mr-2"></i>Via BAZNAS
+                                </button>
+                                <button onclick="payZakat('laz')" class="w-full py-3 px-4 bg-primary-600 text-white rounded-lg text-sm font-medium hover:bg-primary-700 transition flex items-center justify-center shadow-md">
+                                    <i data-lucide="heart" class="w-4 h-4 mr-2"></i>Via LAZ Terpercaya
+                                </button>
+                                <button onclick="payZakat('direct')" class="w-full py-3 px-4 border-2 border-primary-600 text-primary-600 rounded-lg text-sm font-medium hover:bg-primary-50 transition flex items-center justify-center">
+                                    <i data-lucide="user" class="w-4 h-4 mr-2"></i>Distribusi Langsung
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8 Asnaf -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 animate-slide-up">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                            <i data-lucide="users" class="w-5 h-5 mr-2 text-primary-500"></i>8 Asnaf Mustahik
+                        </h3>
+                        <div class="space-y-2 text-sm" id="asnaList"></div>
+                    </div>
+
+                    <!-- History -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md animate-slide-up">
+                        <div class="p-6 border-b dark:border-gray-700 flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center">
+                                <i data-lucide="history" class="w-5 h-5 mr-2 text-primary-500"></i>Riwayat Zakat
+                            </h3>
+                            <button class="text-sm text-primary-600 dark:text-primary-400 hover:underline">Lihat Semua</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead><tr class="text-left text-gray-500 border-b dark:border-gray-700">
+                                    <th class="p-4">Tanggal</th><th class="p-4">Jenis</th><th class="p-4">Jumlah</th><th class="p-4">Status</th><th class="p-4">Via</th>
+                                </tr></thead>
+                                <tbody id="riwayatTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- AI Advisor -->
+                    <div class="bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl shadow-md p-6 text-white animate-slide-up">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center">
+                            <i data-lucide="sparkles" class="w-5 h-5 mr-2"></i>AI Zakat Advisor
+                        </h3>
+                        <p class="text-sm opacity-90 mb-4">Dapatkan rekomendasi zakat yang dipersonalisasi berdasarkan kondisi keuangan Anda.</p>
+                        <button onclick="getAIAdvice()" class="w-full py-2 bg-white/20 hover:bg-white/30 rounded-lg text-sm font-medium transition backdrop-blur-sm">
+                            Dapatkan Saran AI
+                        </button>
+                        <div id="aiAdvice" class="mt-4 hidden"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const nisab = 97750000; // 85 gram x Rp 1.150.000
+
+        const riwayat = [
+            { date: '2025-01-15', type: 'Zakat Mal', amount: 6250000, status: 'paid', via: 'BAZNAS' },
+            { date: '2024-12-25', type: 'Zakat Penghasilan', amount: 625000, status: 'paid', via: 'LAZ' },
+            { date: '2024-11-20', type: 'Zakat Emas', amount: 1250000, status: 'paid', via: 'Langsung' },
+        ];
+
+        const asnaf = [
+            { name: 'Fakir', desc: 'Tidak punya harta & usaha' },
+            { name: 'Miskin', desc: 'Punya harta/usaha tapi tidak cukup' },
+            { name: 'Amil', desc: 'Pengelola zakat' },
+            { name: 'Muallaf', desc: 'Baru masuk Islam' },
+            { name: 'Riqab', desc: 'Memerdekakan budak' },
+            { name: 'Gharimin', desc: 'Orang yang berhutang' },
+            { name: 'Fisabilillah', desc: 'Pejuang di jalan Allah' },
+            { name: 'Ibnu Sabil', desc: 'Musafir yang kehabisan bekal' },
+        ];
+
+        function calculateZakat() {
+            const cash = parseFloat(document.getElementById('cash').value) || 0;
+            const deposit = parseFloat(document.getElementById('deposit').value) || 0;
+            const investment = parseFloat(document.getElementById('investment').value) || 0;
+            const gold = parseFloat(document.getElementById('gold').value) || 0;
+            const receivable = parseFloat(document.getElementById('receivable').value) || 0;
+            const debt = parseFloat(document.getElementById('debt').value) || 0;
+
+            const totalHarta = cash + deposit + investment + gold + receivable;
+            const hartaBersih = totalHarta - debt;
+            const zakat = hartaBersih >= nisab ? hartaBersih * 0.025 : 0;
+
+            document.getElementById('totalHarta').textContent = formatCurrency(totalHarta);
+            document.getElementById('hartaBersih').textContent = formatCurrency(hartaBersih);
+            document.getElementById('zakatAmount').textContent = formatCurrency(zakat);
+
+            const statusEl = document.getElementById('nisabStatus');
+            if (hartaBersih >= nisab) {
+                statusEl.innerHTML = '<span class="text-green-600"><i data-lucide="check-circle" class="w-4 h-4 inline mr-1"></i>Wajib zakat - Harta telah mencapai nisab</span>';
+            } else {
+                statusEl.innerHTML = '<span class="text-amber-600"><i data-lucide="info" class="w-4 h-4 inline mr-1"></i>Belum wajib zakat - Harta belum mencapai nisab</span>';
+            }
+            lucide.createIcons();
+        }
+
+        function setZakatType(type) {
+            document.querySelectorAll('.zakat-type-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'dark:bg-gray-600', 'text-gray-900', 'dark:text-white', 'shadow-sm');
+                btn.classList.add('text-gray-600', 'dark:text-gray-300');
+            });
+            event.target.classList.remove('text-gray-600', 'dark:text-gray-300');
+            event.target.classList.add('bg-white', 'dark:bg-gray-600', 'text-gray-900', 'dark:text-white', 'shadow-sm');
+        }
+
+        function renderRiwayat() {
+            document.getElementById('riwayatTable').innerHTML = riwayat.map(r => `
+                <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                    <td class="p-4">${r.date}</td>
+                    <td class="p-4"><span class="font-medium">${r.type}</span></td>
+                    <td class="p-4 font-bold text-green-600">${formatCurrency(r.amount)}</td>
+                    <td class="p-4"><span class="px-3 py-1 text-xs rounded-full ${r.status === 'paid' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${r.status === 'paid' ? 'Lunas' : 'Pending'}</span></td>
+                    <td class="p-4 text-sm text-gray-500">${r.via}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAsnaf() {
+            document.getElementById('asnaList').innerHTML = asnaf.map((a, i) => `
+                <div class="p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                    <div class="flex items-center gap-2">
+                        <div class="flex-shrink-0 w-6 h-6 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center text-xs font-bold text-primary-600">${i+1}</div>
+                        <div>
+                            <p class="font-medium text-gray-900 dark:text-gray-100">${a.name}</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">${a.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getAIAdvice() {
+            const container = document.getElementById('aiAdvice');
+            container.innerHTML = `<div class="text-center py-4"><div class="animate-spin w-6 h-6 border-2 border-white border-t-transparent rounded-full mx-auto"></div></div>`;
+            container.classList.remove('hidden');
+
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 bg-white/20 rounded-lg">
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="lightbulb" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-medium">Rekomendasi Waktu</p>
+                                    <p class="text-xs opacity-90 mt-1">Bayar zakat sebelum Ramadhan untuk mendapatkan pahala yang lebih besar.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white/20 rounded-lg">
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="target" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-medium">Distribusi Optimal</p>
+                                    <p class="text-xs opacity-90 mt-1">Prioritaskan fakir miskin di lingkungan Anda terlebih dahulu.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white/20 rounded-lg">
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="shield-check" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-medium">Tips Keberkahan</p>
+                                    <p class="text-xs opacity-90 mt-1">Niatkan zakat untuk mendekatkan diri kepada Allah SWT.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        function saveCalculation() { alert('Perhitungan zakat disimpan'); }
+        function payZakat(via) { alert('Mengarahkan ke pembayaran via ' + via.toUpperCase()); }
+
+        function toggleQuickPay() {
+            const content = document.getElementById('quickPayContent');
+            const icon = document.getElementById('quickPayIcon');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function formatCurrency(v) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(v);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            calculateZakat();
+            renderRiwayat();
+            renderAsnaf();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

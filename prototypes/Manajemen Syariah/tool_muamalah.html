@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Muamalah Assistant - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">AI Muamalah Assistant</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="clearChat()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                    <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-hidden bg-gray-50 dark:bg-gray-900 flex flex-col">
+                <!-- Header Info -->
+                <div class="p-4 bg-gradient-to-r from-primary-600 to-secondary-500 text-white">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-white/20 p-2 rounded-full"><i data-lucide="sparkles" class="w-6 h-6"></i></div>
+                        <div>
+                            <h2 class="font-semibold">AI Muamalah Assistant</h2>
+                            <p class="text-xs text-primary-100">Tanyakan tentang hukum muamalah, transaksi syariah, dan fiqh kontemporer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Container -->
+                <div class="flex-1 overflow-y-auto p-4 space-y-4" id="chatContainer">
+                    <!-- Welcome Message -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl rounded-tl-none p-4 max-w-lg shadow">
+                            <p class="text-sm">Assalamu'alaikum! Saya AI Muamalah Assistant. Saya siap membantu menjawab pertanyaan Anda seputar:</p>
+                            <ul class="mt-2 text-sm space-y-1">
+                                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i>Hukum jual beli & transaksi</li>
+                                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i>Akad-akad syariah (murabahah, ijarah, dll)</li>
+                                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i>Investasi & keuangan Islam</li>
+                                <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i>Fiqh muamalah kontemporer</li>
+                            </ul>
+                            <p class="mt-3 text-xs text-gray-500">Silakan ajukan pertanyaan Anda atau pilih topik populer di bawah.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Topics -->
+                    <div class="flex flex-wrap gap-2 pl-11">
+                        <button onclick="askQuick('Apakah trading saham halal?')" class="px-3 py-1 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm hover:bg-primary-200">Trading saham halal?</button>
+                        <button onclick="askQuick('Bagaimana hukum dropship dalam Islam?')" class="px-3 py-1 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm hover:bg-primary-200">Hukum dropship?</button>
+                        <button onclick="askQuick('Apa perbedaan KPR syariah dan konvensional?')" class="px-3 py-1 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm hover:bg-primary-200">KPR syariah vs konvensional</button>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="p-4 bg-white dark:bg-gray-800 border-t dark:border-gray-700">
+                    <div class="flex gap-2">
+                        <input type="text" id="userInput" placeholder="Ketik pertanyaan Anda tentang muamalah..." class="flex-1 px-4 py-3 bg-gray-100 dark:bg-gray-700 rounded-xl" onkeypress="if(event.key==='Enter')sendMessage()">
+                        <button onclick="sendMessage()" class="px-6 py-3 bg-primary-600 text-white rounded-xl font-semibold">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 text-center mt-2">AI ini memberikan informasi umum, bukan fatwa resmi. Untuk keputusan penting, konsultasikan dengan ulama.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const responses = {
+            'trading saham': {
+                answer: 'Trading saham dalam Islam hukumnya **mubah (boleh)** dengan beberapa syarat:\n\n1. **Saham yang diperjualbelikan harus syariah** - Terdaftar dalam Daftar Efek Syariah (DES) OJK\n2. **Tidak ada unsur spekulasi (maysir)** - Transaksi berdasarkan analisis, bukan gambling\n3. **Tidak ada unsur gharar** - Informasi harus jelas dan transparan\n4. **Tidak ada short selling** - Menjual saham yang belum dimiliki\n\nDSN-MUI telah mengeluarkan fatwa No. 80/DSN-MUI/III/2011 tentang Penerapan Prinsip Syariah dalam Mekanisme Perdagangan Efek Bersifat Ekuitas.',
+                dalil: 'QS. Al-Baqarah: 275 - "Allah telah menghalalkan jual beli dan mengharamkan riba"',
+                refs: ['Fatwa DSN-MUI No. 80/2011', 'Fatwa DSN-MUI No. 40/2003']
+            },
+            'dropship': {
+                answer: 'Dropship dalam Islam hukumnya **diperbolehkan** dengan beberapa syarat:\n\n1. **Ada izin dari supplier** untuk menjualkan barangnya\n2. **Tidak mengklaim barang sebagai milik sendiri** - Harus jujur bahwa Anda sebagai perantara\n3. **Harga dan spesifikasi barang jelas** - Tidak ada gharar\n4. **Menggunakan akad yang tepat** - Bisa dengan akad samsarah (makelar) atau wakalah bil ujrah\n\nYang tidak diperbolehkan adalah menjual barang yang belum dimiliki tanpa ada perjanjian dengan pemilik barang.',
+                dalil: 'HR. Ahmad - "Janganlah kamu menjual apa yang tidak ada padamu" (dengan pengecualian jika ada akad wakalah)',
+                refs: ['Fatwa DSN-MUI tentang Jual Beli', 'Pendapat Ulama Kontemporer']
+            },
+            'kpr': {
+                answer: 'Perbedaan **KPR Syariah vs Konvensional**:\n\n**KPR Konvensional:**\n- Menggunakan sistem bunga (riba)\n- Bunga bisa berubah (floating)\n- Bank meminjamkan uang\n\n**KPR Syariah:**\n- Menggunakan akad murabahah (jual beli) atau IMBT\n- Margin keuntungan tetap (fixed) dari awal\n- Bank membeli rumah lalu menjual ke nasabah\n- Harga sudah pasti sampai lunas\n\nDengan KPR Syariah, Anda terhindar dari riba dan lebih aman karena cicilan tidak akan naik.',
+                dalil: 'QS. Al-Baqarah: 278-279 - Larangan riba',
+                refs: ['Fatwa DSN-MUI No. 04/2000 tentang Murabahah', 'Fatwa DSN-MUI No. 27/2002 tentang IMBT']
+            }
+        };
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+
+            // Show typing indicator
+            const typingId = addTyping();
+
+            setTimeout(() => {
+                removeTyping(typingId);
+
+                let response = findResponse(message);
+                addMessage(response.answer, 'bot', response.dalil, response.refs);
+            }, 1500);
+        }
+
+        function askQuick(question) {
+            document.getElementById('userInput').value = question;
+            sendMessage();
+        }
+
+        function findResponse(message) {
+            const lower = message.toLowerCase();
+            if (lower.includes('saham') || lower.includes('trading')) {
+                return responses['trading saham'];
+            } else if (lower.includes('dropship')) {
+                return responses['dropship'];
+            } else if (lower.includes('kpr') || lower.includes('rumah')) {
+                return responses['kpr'];
+            } else {
+                return {
+                    answer: 'Terima kasih atas pertanyaannya. Untuk pertanyaan spesifik ini, saya sarankan untuk:\n\n1. Berkonsultasi langsung dengan ulama atau Dewan Syariah\n2. Merujuk pada fatwa DSN-MUI terkait\n3. Membaca kitab-kitab fiqh muamalah\n\nApakah ada pertanyaan lain yang bisa saya bantu?',
+                    dalil: null,
+                    refs: []
+                };
+            }
+        }
+
+        function addMessage(text, type, dalil = null, refs = []) {
+            const container = document.getElementById('chatContainer');
+            const isBot = type === 'bot';
+
+            let html = `
+                <div class="flex items-start space-x-3 ${isBot ? '' : 'flex-row-reverse space-x-reverse'}">
+                    <div class="w-8 h-8 ${isBot ? 'bg-primary-600' : 'bg-gray-600'} rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="${isBot ? 'sparkles' : 'user'}" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div class="${isBot ? 'bg-white dark:bg-gray-800' : 'bg-primary-600 text-white'} rounded-2xl ${isBot ? 'rounded-tl-none' : 'rounded-tr-none'} p-4 max-w-lg shadow">
+                        <div class="text-sm whitespace-pre-line">${text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+            `;
+
+            if (dalil) {
+                html += `
+                    <div class="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-lg border-l-3 border-amber-500">
+                        <p class="text-xs font-medium text-amber-800 dark:text-amber-200">Dalil:</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400 italic">${dalil}</p>
+                    </div>
+                `;
+            }
+
+            if (refs.length > 0) {
+                html += `
+                    <div class="mt-2">
+                        <p class="text-xs text-gray-500">Referensi:</p>
+                        ${refs.map(r => `<span class="text-xs text-primary-600">${r}</span>`).join(' • ')}
+                    </div>
+                `;
+            }
+
+            html += `</div></div>`;
+            container.insertAdjacentHTML('beforeend', html);
+            container.scrollTop = container.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function addTyping() {
+            const id = 'typing-' + Date.now();
+            const container = document.getElementById('chatContainer');
+            container.insertAdjacentHTML('beforeend', `
+                <div id="${id}" class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl rounded-tl-none p-4 shadow">
+                        <div class="flex space-x-1">
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        </div>
+                    </div>
+                </div>
+            `);
+            container.scrollTop = container.scrollHeight;
+            lucide.createIcons();
+            return id;
+        }
+
+        function removeTyping(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function clearChat() {
+            if (confirm('Hapus semua percakapan?')) {
+                location.reload();
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

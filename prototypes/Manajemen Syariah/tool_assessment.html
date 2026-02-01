@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Kompetensi Islami - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { '50': '#eff6ff', '100': '#dbeafe', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8' }, secondary: { '500': '#0ea5e9', '600': '#0284c7' } } } } }</script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-xl font-bold text-primary-600">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white dark:bg-gray-800 shadow-md h-16 flex items-center justify-between px-4">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="lg:hidden mr-4"><i data-lucide="menu" class="w-6 h-6"></i></button>
+                    <h1 class="text-xl font-semibold">Assessment Kompetensi Islami</h1>
+                </div>
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i></button>
+            </header>
+
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6">
+                <!-- Header -->
+                <div class="mb-6 p-6 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full"><i data-lucide="clipboard-check" class="w-8 h-8"></i></div>
+                        <div>
+                            <h1 class="text-2xl font-bold">Assessment Kompetensi Islami</h1>
+                            <p class="text-rose-100">Ukur pemahaman dan penerapan nilai-nilai Islam dalam kehidupan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Assessment Selection -->
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6" id="assessmentSelection">
+                        <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="list" class="w-5 h-5 mr-2 text-primary-500"></i>Pilih Assessment</h3>
+                        <div class="space-y-3" id="assessmentList"></div>
+                    </div>
+
+                    <!-- Main Assessment Area -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Assessment Panel -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md" id="assessmentPanel">
+                            <div class="p-4 border-b dark:border-gray-700 flex justify-between items-center">
+                                <h3 class="font-semibold" id="assessmentTitle">Pilih assessment untuk mulai</h3>
+                                <div id="progressIndicator" class="hidden">
+                                    <span class="text-sm text-gray-500">Pertanyaan <span id="currentQ">1</span>/<span id="totalQ">10</span></span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div id="assessmentIntro" class="text-center py-12">
+                                    <i data-lucide="clipboard-check" class="w-16 h-16 mx-auto text-gray-300 mb-4"></i>
+                                    <p class="text-gray-500">Pilih jenis assessment dari daftar di samping</p>
+                                </div>
+                                <div id="questionContent" class="hidden"></div>
+                                <div id="resultContent" class="hidden"></div>
+                            </div>
+                        </div>
+
+                        <!-- Previous Results -->
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6">
+                            <h3 class="font-semibold mb-4 flex items-center"><i data-lucide="history" class="w-5 h-5 mr-2 text-primary-500"></i>Riwayat Assessment</h3>
+                            <div class="space-y-3" id="historyList"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const assessments = [
+            {
+                id: 1,
+                title: 'Ibadah & Muamalah',
+                description: 'Pemahaman tentang rukun Islam dan transaksi syariah',
+                icon: 'book-open',
+                questions: [
+                    { q: 'Seberapa rutin Anda melaksanakan sholat 5 waktu?', type: 'scale' },
+                    { q: 'Seberapa sering Anda membaca Al-Quran?', type: 'scale' },
+                    { q: 'Apakah Anda memahami perbedaan akad murabahah dan mudharabah?', type: 'scale' },
+                    { q: 'Seberapa yakin Anda bahwa transaksi keuangan Anda bebas riba?', type: 'scale' },
+                    { q: 'Apakah Anda rutin membayar zakat?', type: 'scale' }
+                ]
+            },
+            {
+                id: 2,
+                title: 'Akhlak & Adab',
+                description: 'Penerapan akhlak mulia dalam kehidupan sehari-hari',
+                icon: 'heart',
+                questions: [
+                    { q: 'Seberapa sabar Anda menghadapi cobaan?', type: 'scale' },
+                    { q: 'Seberapa jujur Anda dalam berbicara dan bertransaksi?', type: 'scale' },
+                    { q: 'Seberapa baik hubungan Anda dengan tetangga?', type: 'scale' },
+                    { q: 'Seberapa sering Anda memaafkan kesalahan orang lain?', type: 'scale' },
+                    { q: 'Seberapa rendah hati Anda terhadap sesama?', type: 'scale' }
+                ]
+            },
+            {
+                id: 3,
+                title: 'Aqidah & Keyakinan',
+                description: 'Pemahaman tentang rukun iman dan tauhid',
+                icon: 'sun',
+                questions: [
+                    { q: 'Seberapa yakin Anda dengan keesaan Allah SWT?', type: 'scale' },
+                    { q: 'Seberapa dalam pemahaman Anda tentang sifat-sifat Allah?', type: 'scale' },
+                    { q: 'Seberapa kuat keyakinan Anda terhadap hari akhir?', type: 'scale' },
+                    { q: 'Seberapa sering Anda bertawakal kepada Allah?', type: 'scale' },
+                    { q: 'Seberapa yakin Anda dengan qadha dan qadar?', type: 'scale' }
+                ]
+            },
+            {
+                id: 4,
+                title: 'Kepemimpinan Islami',
+                description: 'Kompetensi kepemimpinan berbasis nilai-nilai Islam',
+                icon: 'crown',
+                questions: [
+                    { q: 'Seberapa sering Anda bermusyawarah dalam mengambil keputusan?', type: 'scale' },
+                    { q: 'Seberapa adil Anda dalam memperlakukan bawahan/tim?', type: 'scale' },
+                    { q: 'Seberapa besar Anda mementingkan kepentingan umat?', type: 'scale' },
+                    { q: 'Seberapa amanah Anda dalam menjalankan tugas?', type: 'scale' },
+                    { q: 'Seberapa mampu Anda menjadi teladan yang baik?', type: 'scale' }
+                ]
+            }
+        ];
+
+        const history = [
+            { title: 'Ibadah & Muamalah', date: '2025-01-20', score: 78 },
+            { title: 'Akhlak & Adab', date: '2025-01-15', score: 85 },
+            { title: 'Aqidah & Keyakinan', date: '2025-01-10', score: 92 },
+        ];
+
+        let currentAssessment = null;
+        let currentQuestionIndex = 0;
+        let answers = [];
+
+        function renderAssessments() {
+            document.getElementById('assessmentList').innerHTML = assessments.map(a => `
+                <button onclick="startAssessment(${a.id})" class="w-full p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl text-left hover:bg-primary-50 dark:hover:bg-primary-900/20 transition">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center">
+                            <i data-lucide="${a.icon}" class="w-5 h-5 text-primary-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">${a.title}</p>
+                            <p class="text-xs text-gray-500">${a.questions.length} pertanyaan</p>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderHistory() {
+            document.getElementById('historyList').innerHTML = history.map(h => `
+                <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <div>
+                        <p class="font-medium text-sm">${h.title}</p>
+                        <p class="text-xs text-gray-500">${h.date}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold ${h.score >= 80 ? 'text-green-600' : h.score >= 60 ? 'text-amber-600' : 'text-red-600'}">${h.score}%</p>
+                        <p class="text-xs text-gray-500">${h.score >= 80 ? 'Baik' : h.score >= 60 ? 'Cukup' : 'Perlu Ditingkatkan'}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startAssessment(id) {
+            currentAssessment = assessments.find(a => a.id === id);
+            currentQuestionIndex = 0;
+            answers = [];
+            document.getElementById('progressIndicator').classList.remove('hidden');
+            document.getElementById('totalQ').textContent = currentAssessment.questions.length;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = currentAssessment.questions[currentQuestionIndex];
+            document.getElementById('assessmentTitle').textContent = currentAssessment.title;
+            document.getElementById('currentQ').textContent = currentQuestionIndex + 1;
+            document.getElementById('assessmentIntro').classList.add('hidden');
+            document.getElementById('questionContent').classList.remove('hidden');
+            document.getElementById('resultContent').classList.add('hidden');
+
+            document.getElementById('questionContent').innerHTML = `
+                <div class="mb-6">
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mb-4">
+                        <div class="bg-primary-500 h-2 rounded-full transition-all" style="width: ${((currentQuestionIndex) / currentAssessment.questions.length) * 100}%"></div>
+                    </div>
+                </div>
+                <div class="text-center mb-8">
+                    <p class="text-lg font-medium">${q.q}</p>
+                </div>
+                <div class="flex justify-center items-center space-x-4 mb-8">
+                    <span class="text-sm text-gray-500">Tidak Pernah</span>
+                    <div class="flex space-x-2">
+                        ${[1,2,3,4,5].map(n => `
+                            <button onclick="selectAnswer(${n})" class="w-12 h-12 rounded-full border-2 border-gray-300 hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-900/20 flex items-center justify-center font-bold text-gray-600 hover:text-primary-600 transition">
+                                ${n}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <span class="text-sm text-gray-500">Selalu</span>
+                </div>
+                <div class="flex justify-center space-x-2">
+                    ${[1,2,3,4,5].map(n => `<span class="text-xs text-gray-400 w-12 text-center">${['Tidak Pernah', 'Jarang', 'Kadang', 'Sering', 'Selalu'][n-1]}</span>`).join('')}
+                </div>
+            `;
+        }
+
+        function selectAnswer(value) {
+            answers.push(value);
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < currentAssessment.questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            const avgScore = (answers.reduce((a, b) => a + b, 0) / answers.length) * 20;
+            document.getElementById('questionContent').classList.add('hidden');
+            document.getElementById('resultContent').classList.remove('hidden');
+            document.getElementById('progressIndicator').classList.add('hidden');
+
+            let level, color, recommendations;
+            if (avgScore >= 80) {
+                level = 'Sangat Baik';
+                color = 'green';
+                recommendations = [
+                    'Pertahankan konsistensi ibadah dan amal',
+                    'Bagikan ilmu kepada sesama',
+                    'Tingkatkan kualitas, bukan hanya kuantitas'
+                ];
+            } else if (avgScore >= 60) {
+                level = 'Baik';
+                color = 'amber';
+                recommendations = [
+                    'Tingkatkan konsistensi dalam beribadah',
+                    'Perbanyak membaca dan tadabbur Al-Quran',
+                    'Ikuti kajian untuk menambah pemahaman'
+                ];
+            } else {
+                level = 'Perlu Ditingkatkan';
+                color = 'red';
+                recommendations = [
+                    'Mulai dengan istiqomah dalam sholat wajib',
+                    'Cari mentor atau ustadz untuk bimbingan',
+                    'Buat target harian yang realistis'
+                ];
+            }
+
+            document.getElementById('resultContent').innerHTML = `
+                <div class="text-center py-8">
+                    <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-${color}-100 flex items-center justify-center">
+                        <span class="text-4xl font-bold text-${color}-600">${Math.round(avgScore)}%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-${color}-600 mb-2">${level}</h3>
+                    <p class="text-gray-500 mb-6">${currentAssessment.title}</p>
+
+                    <div class="text-left bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mb-6">
+                        <h4 class="font-semibold mb-3 flex items-center"><i data-lucide="lightbulb" class="w-5 h-5 mr-2 text-amber-500"></i>Rekomendasi Pengembangan</h4>
+                        <ul class="space-y-2">
+                            ${recommendations.map(r => `<li class="flex items-start"><i data-lucide="check-circle" class="w-4 h-4 mr-2 mt-0.5 text-green-500"></i><span class="text-sm">${r}</span></li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="grid grid-cols-5 gap-2 mb-6">
+                        ${answers.map((a, i) => `
+                            <div class="p-2 bg-gray-100 dark:bg-gray-700 rounded text-center">
+                                <p class="text-xs text-gray-500">Q${i+1}</p>
+                                <p class="font-bold ${a >= 4 ? 'text-green-600' : a >= 3 ? 'text-amber-600' : 'text-red-600'}">${a}/5</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="resetAssessment()" class="flex-1 py-3 border border-primary-600 text-primary-600 rounded-lg font-semibold">Assessment Lain</button>
+                        <button onclick="retakeAssessment()" class="flex-1 py-3 bg-primary-600 text-white rounded-lg font-semibold">Ulangi</button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function resetAssessment() {
+            currentAssessment = null;
+            document.getElementById('assessmentTitle').textContent = 'Pilih assessment untuk mulai';
+            document.getElementById('assessmentIntro').classList.remove('hidden');
+            document.getElementById('questionContent').classList.add('hidden');
+            document.getElementById('resultContent').classList.add('hidden');
+            document.getElementById('progressIndicator').classList.add('hidden');
+        }
+
+        function retakeAssessment() {
+            startAssessment(currentAssessment.id);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('opacity-0');
+            document.getElementById('sidebarOverlay').classList.toggle('pointer-events-none');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            document.getElementById('themeIcon').setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+            renderAssessments();
+            renderHistory();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

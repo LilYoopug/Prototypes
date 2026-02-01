@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Generator - Manajemen Syariah OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554' },
+                        secondary: { '50': '#f0f9ff', '100': '#e0f2fe', '200': '#bae6fd', '300': '#7dd3fc', '400': '#38bdf8', '500': '#0ea5e9', '600': '#0284c7', '700': '#0369a1', '800': '#075985', '900': '#0c4a6e', '950': '#082f49' },
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                        'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="dashboard_theme.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        * {
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .btn-primary {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        .input-field {
+            transition: all 0.2s ease-out;
+        }
+        
+        .input-field:focus {
+            transform: scale(1.01);
+        }
+        
+        .checkbox-custom {
+            transition: all 0.15s ease-out;
+        }
+        
+        .checkbox-custom:checked {
+            transform: scale(0.9);
+        }
+        
+        .copy-btn {
+            transition: all 0.2s ease-out;
+        }
+        
+        .copy-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Overlay for Mobile -->
+        <div id="sidebarOverlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity lg:hidden opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col">
+            <!-- Sidebar Header -->
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <div class="flex-1 overflow-y-auto">
+                <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                    <a href="dashboard_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>Dashboard</a>
+                    <a href="tools_catalog_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="grid-3x3" class="w-5 h-5 mr-3"></i>Katalog Tools</a>
+                    <a href="ai_generator_1.html" class="flex items-center px-4 py-2 text-sm rounded-lg bg-primary-600 text-white shadow"><i data-lucide="wand-sparkles" class="w-5 h-5 mr-3"></i>AI Generator</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Individu/Keluarga</p></div>
+                    <a href="tool_financial_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="wallet" class="w-5 h-5 mr-3"></i>Financial Planner</a>
+                    <a href="tool_life_planner.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="target" class="w-5 h-5 mr-3"></i>Life Planner</a>
+                    <a href="tool_parenting.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="baby" class="w-5 h-5 mr-3"></i>Parenting Islami</a>
+                    <a href="tool_waris.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scale" class="w-5 h-5 mr-3"></i>Kalkulator Waris</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Bisnis Islami</p></div>
+                    <a href="tool_pos.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>POS Syariah</a>
+                    <a href="tool_payroll.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="users" class="w-5 h-5 mr-3"></i>HR Payroll</a>
+                    <a href="tool_crm.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="heart-handshake" class="w-5 h-5 mr-3"></i>CRM Islami</a>
+                    <a href="tool_halal_tracker.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="scan-line" class="w-5 h-5 mr-3"></i>Halal Tracker</a>
+                    <a href="tool_bisnis_analisis.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>Analisis Bisnis</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Lembaga/Komunitas</p></div>
+                    <a href="tool_masjid.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="building" class="w-5 h-5 mr-3"></i>Manajemen Masjid</a>
+                    <a href="tool_wakaf.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="landmark" class="w-5 h-5 mr-3"></i>Wakaf Manager</a>
+                    <a href="tool_governance.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="shield-check" class="w-5 h-5 mr-3"></i>Governance Toolkit</a>
+                    <a href="tool_kurban.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="beef" class="w-5 h-5 mr-3"></i>Manajemen Kurban</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Keuangan/Investasi</p></div>
+                    <a href="tool_zakat.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Zakat Manager</a>
+                    <a href="tool_screener.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="trending-up" class="w-5 h-5 mr-3"></i>Stock Screener</a>
+                    <a href="tool_contract.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="file-signature" class="w-5 h-5 mr-3"></i>Contract Generator</a>
+                    <a href="tool_cicilan.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="calculator" class="w-5 h-5 mr-3"></i>Kalkulator Cicilan</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Edukasi</p></div>
+                    <a href="tool_lms.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="graduation-cap" class="w-5 h-5 mr-3"></i>LMS Syariah</a>
+                    <a href="tool_simulator.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="gamepad-2" class="w-5 h-5 mr-3"></i>Simulator Keputusan</a>
+                    <a href="tool_assessment.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="clipboard-check" class="w-5 h-5 mr-3"></i>Assessment</a>
+                    <a href="tool_dalil.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="book-open" class="w-5 h-5 mr-3"></i>Generator Dalil</a>
+                    <div class="pt-4 pb-2"><p class="px-4 text-xs font-semibold text-gray-400 uppercase">Sosial/Umat</p></div>
+                    <a href="tool_crowdfunding.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="hand-coins" class="w-5 h-5 mr-3"></i>Crowdfunding Wakaf</a>
+                    <a href="tool_kolaborasi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="network" class="w-5 h-5 mr-3"></i>Kolaborasi Halal</a>
+                    <a href="tool_muamalah.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>AI Muamalah</a>
+                    <a href="tool_distribusi.html" class="flex items-center px-4 py-2 text-sm rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"><i data-lucide="share-2" class="w-5 h-5 mr-3"></i>Distribusi Infaq</a>
+                </nav>
+
+                <div class="px-4">
+                    <hr class="border-gray-200 dark:border-gray-700" />
+                </div>
+
+                <!-- Directory Section -->
+                <div class="p-4 text-gray-600 dark:text-gray-300">
+                    <button onclick="toggleDirectory()" class="flex items-center w-full p-2 text-sm font-medium transition-colors duration-200 rounded-lg hover:bg-primary-100 dark:hover:bg-gray-700">
+                        <i data-lucide="folder" class="w-6 h-6 mr-3"></i>
+                        <span class="truncate font-semibold">Directory Wawasan</span>
+                        <i data-lucide="chevron-down" id="directoryChevron" class="w-4 h-4 ml-auto transition-transform"></i>
+                    </button>
+
+                    <div id="directoryContent" class="mt-2 space-y-1">
+                        <div class="px-2 pb-2">
+                            <input type="text" placeholder="Cari wawasan..." class="w-full px-3 py-1.5 text-sm text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-md focus:outline-none focus:ring-1 focus:ring-primary-500">
+                        </div>
+
+                        <!-- Al-Qur'an -->
+                        <div class="directory-node">
+                            <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 1rem;">
+                                <i data-lucide="chevron-down" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span class="truncate font-semibold">Al-Qur'an</span>
+                            </div>
+                            <div class="border-l border-gray-200 dark:border-gray-600" style="margin-left: 1.5rem;">
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Amanah (QS. An-Nisa: 58)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Syura (QS. Asy-Syura: 38)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Adil (QS. An-Nahl: 90)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- As-Sunnah -->
+                        <div class="directory-node">
+                            <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 1rem;">
+                                <i data-lucide="chevron-down" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span class="truncate font-semibold">As-Sunnah</span>
+                            </div>
+                            <div class="border-l border-gray-200 dark:border-gray-600" style="margin-left: 1.5rem;">
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Upah Tepat Waktu</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Profesionalisme (Itqan)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Maqasid Syariah -->
+                        <div class="directory-node">
+                            <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 1rem;">
+                                <i data-lucide="chevron-down" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span class="truncate font-semibold">Maqasid Syariah</span>
+                            </div>
+                            <div class="border-l border-gray-200 dark:border-gray-600" style="margin-left: 1.5rem;">
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz ad-Din</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz an-Nafs</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz al-Aql</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz an-Nasl</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Hifdz al-Mal</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prinsip POAC Islami -->
+                        <div class="directory-node">
+                            <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 1rem;">
+                                <i data-lucide="chevron-down" class="w-4 h-4 mr-2 flex-shrink-0"></i>
+                                <span class="truncate font-semibold">Prinsip POAC Islami</span>
+                            </div>
+                            <div class="border-l border-gray-200 dark:border-gray-600" style="margin-left: 1.5rem;">
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Planning (Takhthith)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Organizing (Tanzhim)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Actuating (Tawjih)</span>
+                                </div>
+                                <div class="flex items-center w-full py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200 hover:bg-primary-100 dark:hover:bg-gray-700" style="padding-left: 2.25rem;">
+                                    <span class="w-4 h-4 mr-2 flex-shrink-0"></span>
+                                    <span class="truncate">Controlling (Riqabah)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none">
+                            <i data-lucide="menu" class="h-6 w-6"></i>
+                        </button>
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100 ml-4 lg:ml-0 hidden sm:block">
+                            Manajemen Syariah OS
+                        </h1>
+                    </div>
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <button class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800" aria-label="Open AI Assistant">
+                            <i data-lucide="message-square" class="h-6 w-6"></i>
+                        </button>
+                        <button onclick="toggleTheme()" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800" aria-label="Toggle theme">
+                            <i data-lucide="moon" id="themeIcon" class="h-6 w-6"></i>
+                        </button>
+                        <div class="relative">
+                            <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
+                                <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 lg:p-8">
+                <!-- Welcome Banner -->
+                <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-primary-600 to-secondary-500 text-white shadow-lg animate-fade-in">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-3 rounded-full">
+                            <i data-lucide="home" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl md:text-3xl font-bold">Selamat Datang di Manajemen Syariah OS</h1>
+                            <p class="mt-1 text-primary-100">Platform terpadu untuk wawasan, alat, dan monitoring manajemen berbasis Syariah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Generator Section -->
+                <div class="space-y-8 animate-fade-in">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 flex items-center">
+                            <i data-lucide="wand-sparkles" class="w-8 h-8 mr-3 text-primary-500"></i>
+                            AI Strategic Planner
+                        </h2>
+                        <p class="mt-1 text-gray-600 dark:text-gray-400">Hasilkan rencana strategis berbasis Syariah dengan kerangka POAC Islami.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Left Column - Form -->
+                        <div class="lg:col-span-1 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md space-y-6">
+                            <div>
+                                <label for="goal" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tujuan Utama</label>
+                                <textarea
+                                    id="goal"
+                                    rows="3"
+                                    placeholder="Contoh: Meningkatkan literasi keuangan syariah di komunitas sebesar 30% dalam 1 tahun."
+                                    class="input-field w-full px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+                                ></textarea>
+                            </div>
+                            <div>
+                                <label for="entityType" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jenis Entitas</label>
+                                <select
+                                    id="entityType"
+                                    class="input-field w-full px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                >
+                                    <option>Bisnis</option>
+                                    <option>Lembaga</option>
+                                    <option>Pribadi</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Prinsip Syariah yang Ditekankan</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input
+                                            type="checkbox"
+                                            value="Amanah (Kepercayaan & Tanggung Jawab)"
+                                            class="checkbox-custom h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                        />
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Amanah (Kepercayaan & Tanggung Jawab)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input
+                                            type="checkbox"
+                                            value="Syura (Musyawarah)"
+                                            class="checkbox-custom h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                        />
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Syura (Musyawarah)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input
+                                            type="checkbox"
+                                            value="Adil (Keadilan)"
+                                            class="checkbox-custom h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                        />
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Adil (Keadilan)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input
+                                            type="checkbox"
+                                            value="Profesionalisme (Itqan)"
+                                            class="checkbox-custom h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                        />
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Profesionalisme (Itqan)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input
+                                            type="checkbox"
+                                            value="Maslahah (Kemaslahatan Umum)"
+                                            class="checkbox-custom h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                        />
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Maslahah (Kemaslahatan Umum)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input
+                                            type="checkbox"
+                                            value="Ridha (Kerelaan)"
+                                            class="checkbox-custom h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                                        />
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Ridha (Kerelaan)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <button
+                                    onclick="handleGenerate()"
+                                    id="generateBtn"
+                                    class="btn-primary w-full flex items-center justify-center px-4 py-3 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:bg-primary-400 disabled:cursor-not-allowed transition"
+                                >
+                                    <span id="generateBtnText">Generate Rencana</span>
+                                </button>
+                                <p id="errorMessage" class="text-sm text-red-500 mt-2 text-center hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Result -->
+                        <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Hasil Rencana Strategis</h3>
+                            <div class="relative min-h-[400px] max-h-[70vh] overflow-y-auto p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                <button id="copyBtn" onclick="handleCopy()" class="copy-btn absolute top-2 right-2 p-1.5 bg-gray-200 dark:bg-gray-600 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-500 hidden">
+                                    <i data-lucide="check" id="copyIcon" class="w-5 h-5 text-green-500 hidden"></i>
+                                    <i data-lucide="clipboard" id="clipboardIcon" class="w-5 h-5"></i>
+                                </button>
+                                
+                                <div id="loadingState" class="hidden flex justify-center items-center h-full">
+                                    <div class="text-center">
+                                        <i data-lucide="wand-sparkles" class="w-12 h-12 text-primary-400 mx-auto animate-pulse"></i>
+                                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">AI sedang merancang rencana terbaik untuk Anda...</p>
+                                    </div>
+                                </div>
+                                
+                                <div id="emptyState" class="flex justify-center items-center h-full">
+                                    <div class="text-center text-gray-500 dark:text-gray-400">
+                                        <p>Hasil rencana Anda akan muncul di sini.</p>
+                                        <p class="text-sm">Isi formulir di sebelah kiri dan klik "Generate".</p>
+                                    </div>
+                                </div>
+                                
+                                <div id="resultState" class="hidden">
+                                    <div id="resultContent" class="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        let isLoading = false;
+        let result = '';
+        let isCopied = false;
+
+        // Handle Generate
+        function handleGenerate() {
+            const goal = document.getElementById('goal').value.trim();
+            const entityType = document.getElementById('entityType').value;
+            const principles = [];
+            
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                principles.push(checkbox.value);
+            });
+
+            if (!goal) {
+                const errorEl = document.getElementById('errorMessage');
+                errorEl.textContent = 'Tujuan utama tidak boleh kosong.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('errorMessage').classList.add('hidden');
+            isLoading = true;
+            updateUIState();
+
+            // Simulate AI generation
+            setTimeout(() => {
+                const mockResult = generateMockResult(goal, entityType, principles);
+                result = mockResult;
+                isLoading = false;
+                updateUIState();
+            }, 3000);
+        }
+
+        // Generate Mock Result
+        function generateMockResult(goal, entityType, principles) {
+            const principlesText = principles.length > 0 ? principles.join(', ') : 'Tidak ada yang spesifik';
+            
+            return `**Rencana Strategis: ${goal}**
+
+**1. Perencanaan (Takhthith)**
+
+1.1. Analisis Situasi Awal
+- Lakukan audit menyeluruh terhadap kondisi ${entityType.toLowerCase()} saat ini
+- Identifikasi gap antara kondisi saat ini dengan target yang diinginkan
+- Kumpulkan data dan informasi yang relevan untuk pengambilan keputusan
+
+1.2. Penetapan Tujuan dan Sasaran
+- Rumuskan tujuan spesifik, terukur, achievable, relevant, dan time-bound (SMART)
+- Breakdown tujuan utama menjadi sasaran-sasaran operasional yang lebih kecil
+- Pastikan tujuan selaras dengan prinsip ${principlesText}
+
+1.3. Pengembangan Strategi
+- Identifikasi strategi utama yang akan digunakan untuk mencapai tujuan
+- Evaluasi alternatif strategi berdasarkan kriteria syariah dan efektivitas
+- Pilih strategi yang paling sesuai dengan konteks dan kapasitas ${entityType.toLowerCase()}
+
+**2. Pengorganisasian (Tanzhim)**
+
+2.1. Struktur Organisasi
+- Susun struktur organisasi yang mendukung implementasi strategi
+- Tetapkan peran dan tanggung jawab yang jelas untuk setiap fungsi
+- Pastikan adanya koordinasi yang efektif antar unit kerja
+
+2.2. Pengembangan SDM
+- Identifikasi kompetensi yang dibutuhkan untuk implementasi strategi
+- Lakukan pelatihan dan pengembangan untuk meningkatkan kapasitas tim
+- Bangun budaya organisasi yang mendukung prinsip ${principlesText}
+
+2.3. Pengaturan Sumber Daya
+- Alokasikan sumber daya (finansial, fisik, dan manusia) secara efisien
+- Pastikan penggunaan sumber daya sesuai dengan prinsip syariah
+- Monitor penggunaan sumber daya untuk optimalisasi
+
+**3. Pelaksanaan (Tawjih)**
+
+3.1. Implementasi Program
+- Eksekusi rencana aksi yang telah disusun secara sistematis
+- Pastikan setiap aktivitas sesuai dengan timeline yang ditetapkan
+- Lakukan monitoring berkala untuk memastikan implementasi berjalan sesuai rencana
+
+3.2. Komunikasi dan Koordinasi
+- Bangun sistem komunikasi yang efektif antar stakeholder
+- Lakukan musyawarah secara berkala untuk evaluasi dan penyesuaian
+- Pastikan informasi mengalir dengan baik di seluruh level organisasi
+
+3.3. Motivasi dan Pembinaan
+- Berikan motivasi dan dukungan kepada tim untuk mencapai target
+- Lakukan pembinaan berkelanjutan untuk meningkatkan kinerja
+- Berikan penghargaan yang adil berdasarkan kontribusi
+
+**4. Pengawasan (Riqabah)**
+
+4.1. Monitoring dan Evaluasi
+- Lakukan monitoring berkala terhadap progres implementasi
+- Evaluasi kinerja berdasarkan indikator yang telah ditetapkan
+- Identifikasi deviasi dan rencanakan tindakan korektif
+
+4.2. Pelaporan dan Akuntabilitas
+- Siapkan laporan berkala yang transparan dan akuntabel
+- Pastikan adanya mekanisme pertanggungjawaban yang jelas
+- Dokumentasikan seluruh proses dan hasil untuk pembelajaran
+
+4.3. Perbaikan Berkelanjutan
+- Lakukan review berkala untuk identifikasi area perbaikan
+- Implementasikan perbaikan secara berkelanjutan
+- Bangun budaya pembelajaran organisasi
+
+**Keterkaitan dengan Maqasid Syariah**
+
+Pencapaian tujuan ini mendukung:
+- **Hifdz ad-Din**: Memastikan seluruh aktivitas sesuai dengan nilai-nilai Islam
+- **Hifdz an-Nafs**: Melindungi kesejahteraan dan kualitas hidup stakeholder
+- **Hifdz al-Aql**: Mengembangkan pemahaman dan kapasitas melalui pembelajaran
+- **Hifdz an-Nasl**: Membangun generasi yang berkualitas dan berakhlak mulia
+- **Hifdz al-Mal**: Mengelola sumber daya secara efisien dan sesuai syariah
+
+Dengan implementasi rencana ini secara konsisten dan berkesinambungan, ${entityType.toLowerCase()} akan dapat mencapai tujuan yang ditetapkan sambil mempertahankan komitmen terhadap nilai-nilai syariah.`;
+        }
+
+        // Update UI State
+        function updateUIState() {
+            const loadingState = document.getElementById('loadingState');
+            const emptyState = document.getElementById('emptyState');
+            const resultState = document.getElementById('resultState');
+            const copyBtn = document.getElementById('copyBtn');
+            const generateBtn = document.getElementById('generateBtn');
+            const generateBtnText = document.getElementById('generateBtnText');
+
+            if (isLoading) {
+                loadingState.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                resultState.classList.add('hidden');
+                copyBtn.classList.add('hidden');
+                generateBtn.disabled = true;
+                generateBtnText.textContent = 'Menyusun Rencana...';
+            } else if (result) {
+                loadingState.classList.add('hidden');
+                emptyState.classList.add('hidden');
+                resultState.classList.remove('hidden');
+                copyBtn.classList.remove('hidden');
+                generateBtn.disabled = false;
+                generateBtnText.textContent = 'Generate Rencana';
+                
+                // Render result with markdown formatting
+                const resultContent = document.getElementById('resultContent');
+                resultContent.innerHTML = renderMarkdown(result);
+            } else {
+                loadingState.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                resultState.classList.add('hidden');
+                copyBtn.classList.add('hidden');
+                generateBtn.disabled = false;
+                generateBtnText.textContent = 'Generate Rencana';
+            }
+        }
+
+        // Render Markdown
+        function renderMarkdown(text) {
+            // Convert **bold** to <strong>
+            let html = text.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-gray-800 dark:text-gray-200">$1</strong>');
+            
+            // Convert numbered lists
+            html = html.replace(/^(\d+\.\s+.*$)/gm, '<div class="ml-4 my-1">$1</div>');
+            
+            // Convert bullet points
+            html = html.replace(/^-\s+(.*$)/gm, '<div class="ml-4 my-1">• $1</div>');
+            
+            // Convert headers
+            html = html.replace(/^#{3}\s+(.*$)/gm, '<h4 class="font-bold text-gray-800 dark:text-gray-200 mt-4 mb-2">$1</h4>');
+            html = html.replace(/^#{2}\s+(.*$)/gm, '<h3 class="font-bold text-gray-800 dark:text-gray-200 mt-6 mb-3 text-lg">$1</h3>');
+            
+            // Convert paragraphs
+            html = html.replace(/^(?!<)(.+)$/gm, '<p class="my-2">$1</p>');
+            
+            // Clean up empty paragraphs
+            html = html.replace(/<p class="my-2"><\/p>/g, '');
+            
+            return html;
+        }
+
+        // Handle Copy
+        function handleCopy() {
+            navigator.clipboard.writeText(result);
+            isCopied = true;
+            
+            const copyIcon = document.getElementById('copyIcon');
+            const clipboardIcon = document.getElementById('clipboardIcon');
+            
+            copyIcon.classList.remove('hidden');
+            clipboardIcon.classList.add('hidden');
+            
+            setTimeout(() => {
+                isCopied = false;
+                copyIcon.classList.add('hidden');
+                clipboardIcon.classList.remove('hidden');
+            }, 2000);
+        }
+
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            sidebar.classList.toggle('translate-x-0');
+            
+            if (sidebar.classList.contains('translate-x-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                overlay.classList.remove('opacity-100');
+            }
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.setAttribute('data-lucide', 'moon');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.setAttribute('data-lucide', 'sun');
+            }
+            
+            lucide.createIcons();
+        }
+
+        // Directory Toggle
+        function toggleDirectory() {
+            const content = document.getElementById('directoryContent');
+            const chevron = document.getElementById('directoryChevron');
+            
+            content.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize theme from localStorage
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+            }
+            
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
