@@ -363,11 +363,11 @@
         function detectPagesUrl() {
             const hostname = window.location.hostname;
             if (hostname.endsWith('.github.io')) {
-                CONFIG.pagesBase = window.location.origin;
                 const pathParts = window.location.pathname.split('/').filter(Boolean);
                 if (pathParts.length > 0 && pathParts[0] !== 'index.html') {
                     CONFIG.repo = pathParts[0];
                 }
+                CONFIG.pagesBase = `${window.location.origin}/${CONFIG.repo}`;
             } else {
                 CONFIG.pagesBase = `https://${CONFIG.owner}.github.io/${CONFIG.repo}`;
             }
