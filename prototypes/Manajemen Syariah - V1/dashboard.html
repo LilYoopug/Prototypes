@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Manajemen Syariah OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa',
+                            500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a',
+                        },
+                        secondary: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                            500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for Directory */
+        .directory-scroll::-webkit-scrollbar { width: 6px; }
+        .directory-scroll::-webkit-scrollbar-track { background: transparent; }
+        .directory-scroll::-webkit-scrollbar-thumb { background-color: rgba(156, 163, 175, 0.5); border-radius: 20px; }
+
+        .animate-fadeIn { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- SIDEBAR OVERLAY (Mobile) -->
+        <div id="sidebar-overlay" class="fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity opacity-0 pointer-events-none lg:hidden" onclick="toggleSidebar(false)"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col">
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar(false)" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto flex flex-col directory-scroll">
+                <nav class="p-4 space-y-2 flex-1">
+                    <div class="space-y-1">
+                        <!-- Navigation Links -->
+                        <a href="dashboard.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg bg-primary-600 text-white shadow-lg">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                            <span class="truncate">Dashboard</span>
+                        </a>
+                        <a href="tools.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924-1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                            <span class="truncate">Katalog Tools</span>
+                        </a>
+                        <a href="generator.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.573L16.5 21.75l-.398-1.177a3.375 3.375 0 00-2.455-2.455l-1.177-.398 1.177-.398a3.375 3.375 0 002.455 2.455l1.177.398-1.177.398a3.375 3.375 0 00-2.455 2.455z" /></svg>
+                            <span class="truncate">AI Generator</span>
+                        </a>
+
+                        <div class="pt-4 pb-2">
+                            <hr class="border-gray-200 dark:border-gray-700" />
+                        </div>
+
+                        <!-- Directory Section -->
+                        <button type="button" onclick="toggleDirectory()" class="flex items-center w-full p-2 text-sm font-medium transition-colors duration-200 rounded-lg hover:bg-primary-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" /></svg>
+                            <span class="truncate font-semibold">Directory Wawasan</span>
+                            <svg id="dir-chevron" class="w-4 h-4 ml-auto transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                        </button>
+
+                        <div id="directory-content" class="hidden mt-2 space-y-1">
+                            <div class="px-2 pb-2">
+                                <input type="text" placeholder="Cari wawasan..." class="w-full px-3 py-1.5 text-sm text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-md focus:outline-none focus:ring-1 focus:ring-primary-500" />
+                            </div>
+                            <!-- Static Directory Items -->
+                             <div class="pl-4">
+                                <div class="py-2 text-sm hover:bg-primary-100 dark:hover:bg-gray-700 rounded cursor-pointer flex items-center">
+                                     <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                                    Al-Qur'an
+                                </div>
+                                <div class="py-2 text-sm hover:bg-primary-100 dark:hover:bg-gray-700 rounded cursor-pointer flex items-center">
+                                     <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                                    As-Sunnah
+                                </div>
+                                <div class="py-2 text-sm hover:bg-primary-100 dark:hover:bg-gray-700 rounded cursor-pointer flex items-center">
+                                     <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                                    Maqasid Syariah
+                                </div>
+                                <div class="py-2 text-sm hover:bg-primary-100 dark:hover:bg-gray-700 rounded cursor-pointer flex items-center">
+                                     <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                                    Prinsip POAC Islami
+                                </div>
+                             </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <div class="p-4 border-t dark:border-gray-700 space-y-1">
+                    <a href="settings.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.592c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        <span class="truncate">Pengaturan</span>
+                    </a>
+                    <button onclick="confirmLogout()" class="flex items-center w-full px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors duration-200">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex flex-col flex-1 overflow-hidden w-full">
+            <!-- HEADER -->
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md z-20">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 -ml-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                        </button>
+
+                        <!-- Mobile Brand -->
+                        <div class="flex items-center ml-2 lg:hidden">
+                            <div class="p-1 bg-primary-600 rounded mr-2">
+                                <svg class="w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                            </div>
+                            <span class="text-lg font-bold text-gray-900 dark:text-white truncate">SyariahOS</span>
+                        </div>
+
+                        <!-- Desktop Title -->
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100 ml-4 lg:ml-0 hidden lg:block">
+                            Manajemen Syariah OS
+                        </h1>
+                    </div>
+
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <button class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none" aria-label="Open AI Assistant">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193l-3.722.534a1.125 1.125 0 01-1.097-1.097V11.25a1.125 1.125 0 01.621-.976l3.08-1.732zM9.75 16.875c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193l-3.722.534a1.125 1.125 0 01-1.097-1.097V11.25a1.125 1.125 0 01.621-.976l3.08-1.732z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 7.5l-3.75-2.25L9 7.5m7.5 0l-3.75 2.25L9 7.5m7.5-2.25L12 3m4.5 2.25l-3.75 2.25M9 7.5l3.75-2.25M12 3l-3.75 2.25" /></svg>
+                        </button>
+                        <button onclick="toggleTheme()" id="theme-toggle" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none">
+                            <!-- Moon Icon (Default) -->
+                            <svg id="moon-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+                            <!-- Sun Icon -->
+                            <svg id="sun-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+                        </button>
+                        <div class="relative pl-2 sm:pl-0">
+                            <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
+                                <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD CONTENT -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-6">
+                <div class="space-y-8 max-w-7xl mx-auto">
+                    <!-- Controls -->
+                    <div class="flex flex-wrap justify-between items-center gap-4">
+                        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Monitoring Dashboard</h2>
+                        <div class="flex items-center space-x-2">
+                            <div class="relative">
+                                <select id="dateRange" onchange="updateDashboard()" class="appearance-none cursor-pointer pl-10 pr-8 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 shadow-sm">
+                                    <option value="all">Semua Waktu</option>
+                                    <option value="30">30 Hari Terakhir</option>
+                                    <option value="7">7 Hari Terakhir</option>
+                                </select>
+                                <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0h18" /></svg>
+                            </div>
+                            <button onclick="alert('Export PDF Coming Soon')" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition shadow-sm">
+                                <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+                                PDF
+                            </button>
+                            <button onclick="alert('Export Excel Coming Soon')" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition shadow-sm">
+                                <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+                                Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Insight Card -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-primary-200 dark:border-primary-700/50">
+                        <div class="flex flex-wrap items-start justify-between gap-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center">
+                                    <svg class="w-6 h-6 mr-3 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.573L16.5 21.75l-.398-1.177a3.375 3.375 0 00-2.455-2.455l-1.177-.398 1.177-.398a3.375 3.375 0 002.455 2.455l.398-1.177.398 1.177a3.375 3.375 0 002.455 2.455l1.177.398-1.177.398a3.375 3.375 0 00-2.455 2.455z" /></svg>
+                                    Insight Mingguan dari AI
+                                </h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Dapatkan ringkasan dan rekomendasi berbasis data Anda.</p>
+                            </div>
+                            <button onclick="generateInsight()" class="flex-shrink-0 items-center px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition">
+                                Hasilkan Insight
+                            </button>
+                        </div>
+                        <div id="ai-content" class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
+                             Klik "Hasilkan Insight" untuk mendapatkan analisis AI tentang kinerja Anda.
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards Container -->
+                    <div id="kpi-container" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        <!-- Content populated by JS -->
+                    </div>
+
+                    <!-- Charts & Goals -->
+                    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                        <!-- Chart -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Grafik Capaian Target (%)</h3>
+                            <div class="h-64 w-full">
+                                <canvas id="goalsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Goal List -->
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Detail Goals & Targets</h3>
+                            <div id="goals-container" class="space-y-6">
+                                <!-- Content populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Manager -->
+                    <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Daftar Tugas Harian</h3>
+
+                        <form onsubmit="addTask(event)" class="flex gap-2 mb-4">
+                            <input type="text" id="newTaskInput" placeholder="Tambah tugas baru..." class="flex-1 w-full px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition">Add</button>
+                        </form>
+
+                        <ul id="taskList" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                            <!-- Tasks populated by JS -->
+                        </ul>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- MAIN SCRIPT -->
+    <script>
+        // --- CONSTANTS & DATA MOCKING ---
+        const generateMockData = (days, factory) => {
+            const data = [];
+            for (let i = 0; i < days; i++) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dailyItems = factory(date, i);
+                dailyItems.forEach(item => {
+                    data.push({ ...item, date: date.toISOString() });
+                });
+            }
+            return data;
+        };
+
+        const kpiFactory = (date, index) => [
+            { title: 'Wage Timeliness Ratio', value: `${(98.5 - index * 0.1).toFixed(1)}%`, change: `${index % 2 === 0 ? '+' : '-'}${ (Math.random() * 1.5).toFixed(1)}%`, changeType: index % 2 === 0 ? 'increase' : 'decrease', iconPath: 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+            { title: 'Contract Fulfillment Rate', value: `${(99.2 - index * 0.05).toFixed(1)}%`, change: `+${(Math.random() * 0.5).toFixed(1)}%`, changeType: 'increase', iconPath: 'M9 12.75l2.25 2.25 4.5-4.5M12 21a9 9 0 100-18 9 9 0 000 18z' },
+            { title: 'Zakat Distributed (YTD)', value: `Rp ${(85 - index * 2.5).toFixed(0)} Juta`, change: `+${(Math.random() * 20).toFixed(0)}%`, changeType: 'increase', iconPath: 'M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-3.976 5.197m-4.26-4.26l-6.174 6.174' },
+            { title: 'Audit Findings Closure', value: `${(95 - index * 0.2).toFixed(0)}%`, change: `-${(Math.random() * 1).toFixed(1)}%`, changeType: 'decrease', iconPath: 'M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6zM13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z' },
+        ];
+
+        const goalFactory = (date, index) => [
+            { id: 'g1', title: 'Target Sedekah Bulanan', target: 5000000, progress: Math.max(0, 3750000 - index * 100000), unit: 'Rp' },
+            { id: 'g2', title: 'Jumlah Transaksi Halal', target: 1000, progress: Math.max(0, 820 - index * 20), unit: 'transaksi' },
+            { id: 'g3', title: 'Kepatuhan Akad', target: 100, progress: 99, unit: '%' },
+            { id: 'g4', title: 'Penerima Manfaat Wakaf', target: 50, progress: Math.max(0, 45 - index), unit: 'orang' },
+        ];
+
+        const ALL_KPI_DATA = generateMockData(90, kpiFactory);
+        const ALL_GOALS_DATA = generateMockData(90, goalFactory);
+
+        const getKpiDataForPeriod = (days) => {
+            const latestDate = ALL_KPI_DATA.reduce((max, p) => p.date > max ? p.date : max, ALL_KPI_DATA[0].date);
+            const uniqueKpis = [...new Set(ALL_KPI_DATA.map(item => item.title))];
+
+            return uniqueKpis.map(title => {
+                const relevantKpis = ALL_KPI_DATA.filter(k => k.title === title);
+                if (days === null) return relevantKpis.find(k => k.date === latestDate) || relevantKpis[0];
+
+                const startDate = new Date();
+                startDate.setDate(startDate.getDate() - days);
+                const kpiInPeriod = relevantKpis.filter(k => new Date(k.date) >= startDate).sort((a,b) => new Date(b.date) - new Date(a.date));
+                return kpiInPeriod[0] || { title, value: 'N/A', change: '0%', changeType: 'increase', iconPath: '', date: new Date().toISOString()};
+            });
+        };
+
+        const getGoalsDataForPeriod = (days) => {
+            const latestDate = ALL_GOALS_DATA.reduce((max, p) => p.date > max ? p.date : max, ALL_GOALS_DATA[0].date);
+            const uniqueGoals = [...new Set(ALL_GOALS_DATA.map(item => item.id))];
+
+            return uniqueGoals.map(id => {
+                const relevantGoals = ALL_GOALS_DATA.filter(g => g.id === id);
+                if (days === null) return relevantGoals.find(g => g.date === latestDate) || relevantGoals[0];
+
+                const startDate = new Date();
+                startDate.setDate(startDate.getDate() - days);
+                const goalsInPeriod = relevantGoals.filter(g => new Date(g.date) >= startDate).sort((a,b) => new Date(b.date) - new Date(a.date));
+                const latestGoal = goalsInPeriod[0];
+                if (latestGoal) {
+                    const progressSum = goalsInPeriod.reduce((sum, g) => sum + g.progress, 0) / goalsInPeriod.length;
+                    return { ...latestGoal, progress: Math.round(progressSum) };
+                }
+                return { id, title: 'No Data', target: 100, progress: 0, unit: '', date: new Date().toISOString()};
+            });
+        };
+
+
+        // --- UI LOGIC ---
+
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcons();
+        }
+
+        function updateThemeIcons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const sun = document.getElementById('sun-icon');
+            const moon = document.getElementById('moon-icon');
+            if (isDark) {
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            }
+        }
+
+        // Sidebar Toggle
+        function toggleSidebar(show) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (show) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function toggleDirectory() {
+            const content = document.getElementById('directory-content');
+            const chevron = document.getElementById('dir-chevron');
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // Logout
+        function confirmLogout() {
+            if(confirm("Apakah Anda yakin ingin keluar?")) {
+                alert("Simulasi: Anda telah keluar.");
+                window.location.href = 'index.html';
+            }
+        }
+
+        // --- DASHBOARD DATA POPULATION ---
+
+        let goalsChartInstance = null;
+
+        function updateDashboard() {
+            const rangeVal = document.getElementById('dateRange').value;
+            const days = rangeVal === 'all' ? null : parseInt(rangeVal);
+
+            const kpis = getKpiDataForPeriod(days);
+            const goals = getGoalsDataForPeriod(days);
+
+            renderKPIs(kpis);
+            renderGoals(goals);
+            renderChart(goals);
+        }
+
+        function renderKPIs(kpis) {
+            const container = document.getElementById('kpi-container');
+            container.innerHTML = kpis.map(kpi => {
+                const isInc = kpi.changeType === 'increase';
+                const colorClass = isInc ? 'text-green-500' : 'text-red-500';
+                const bgClass = isInc ? 'bg-green-100 dark:bg-green-900/50' : 'bg-red-100 dark:bg-red-900/50';
+                const iconColor = isInc ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400';
+
+                return `
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-md flex items-center space-x-3 transition hover:shadow-lg hover:scale-105 min-w-0 overflow-hidden">
+                    <div class="p-2.5 rounded-full flex-shrink-0 ${bgClass}">
+                        <svg class="w-6 h-6 ${iconColor}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="${kpi.iconPath}" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider truncate">${kpi.title}</p>
+                        <div class="flex items-baseline space-x-1 mt-0.5 flex-wrap">
+                            <p class="text-xl font-bold text-gray-900 dark:text-gray-100 truncate">${kpi.value}</p>
+                            <span class="text-xs font-bold flex-shrink-0 ${colorClass}">${kpi.change}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderGoals(goals) {
+            const container = document.getElementById('goals-container');
+            container.innerHTML = goals.map(g => {
+                const percent = Math.min(Math.round((g.progress / g.target) * 100), 100);
+                return `
+                <div>
+                    <div class="flex justify-between items-baseline mb-1">
+                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">${g.title}</span>
+                        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                            ${g.progress.toLocaleString()} / ${g.target.toLocaleString()} ${g.unit !== '%' ? g.unit : ''}
+                        </span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                        <div class="bg-primary-600 h-2.5 rounded-full" style="width: ${percent}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderChart(goals) {
+            const ctx = document.getElementById('goalsChart').getContext('2d');
+            const data = goals.map(g => Math.round((g.progress / g.target) * 100));
+            const labels = goals.map(g => g.title.length > 15 ? g.title.substring(0, 12) + '...' : g.title);
+
+            if (goalsChartInstance) {
+                goalsChartInstance.destroy();
+            }
+
+            goalsChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Progres Capaian (%)',
+                        data: data,
+                        backgroundColor: '#2563eb',
+                        borderRadius: 6,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(31, 41, 55, 0.9)',
+                            titleColor: '#f3f4f6',
+                            bodyColor: '#f3f4f6',
+                            padding: 10,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { color: '#9ca3af' },
+                            grid: { color: 'rgba(156, 163, 175, 0.1)' }
+                        },
+                        x: {
+                            ticks: { color: '#9ca3af', font: { size: 10 } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- TASK MANAGER ---
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem('syariah_os_tasks')) || [];
+            const list = document.getElementById('taskList');
+            list.innerHTML = tasks.length ? tasks.map(t => `
+                <li class="bg-gray-50 dark:bg-gray-700/50 p-3 rounded-lg flex items-center justify-between group">
+                    <div class="flex items-center overflow-hidden mr-2">
+                        <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="h-4 w-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-primary-600 focus:ring-primary-500 cursor-pointer">
+                        <span class="ml-3 text-sm text-gray-800 dark:text-gray-200 truncate ${t.completed ? 'line-through text-gray-500 dark:text-gray-400' : ''}">${t.text}</span>
+                    </div>
+                    <button onclick="deleteTask('${t.id}')" class="text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition">
+                        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.124-2.033-2.124H8.033c-1.124 0-2.033.944-2.033 2.124v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
+                    </button>
+                </li>
+            `).join('') : '<p class="text-center text-sm text-gray-500 dark:text-gray-400 py-4">Belum ada tugas hari ini.</p>';
+        }
+
+        function addTask(e) {
+            e.preventDefault();
+            const input = document.getElementById('newTaskInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const tasks = JSON.parse(localStorage.getItem('syariah_os_tasks')) || [];
+            tasks.unshift({ id: Date.now().toString(), text, completed: false });
+            localStorage.setItem('syariah_os_tasks', JSON.stringify(tasks));
+            input.value = '';
+            loadTasks();
+        }
+
+        function toggleTask(id) {
+            const tasks = JSON.parse(localStorage.getItem('syariah_os_tasks')) || [];
+            const updated = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+            localStorage.setItem('syariah_os_tasks', JSON.stringify(updated));
+            loadTasks();
+        }
+
+        function deleteTask(id) {
+            const tasks = JSON.parse(localStorage.getItem('syariah_os_tasks')) || [];
+            const filtered = tasks.filter(t => t.id !== id);
+            localStorage.setItem('syariah_os_tasks', JSON.stringify(filtered));
+            loadTasks();
+        }
+
+        function generateInsight() {
+            const btn = document.querySelector('button[onclick="generateInsight()"]');
+            const content = document.getElementById('ai-content');
+
+            btn.textContent = 'Menganalisis...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                content.innerHTML = `
+                    <p class="leading-relaxed"><strong>Ringkasan Mingguan:</strong> Kinerja Anda minggu ini menunjukkan tren positif, terutama dalam distribusi zakat yang meningkat tajam. Namun, target sedekah bulanan masih perlu perhatian.</p>
+                    <br>
+                    <p class="leading-relaxed"><strong>Rekomendasi:</strong> Disarankan untuk meningkatkan alokasi sedekah harian agar target tercapai, sambil mempertahankan konsistensi dalam audit kepatuhan syariah.</p>
+                `;
+                btn.textContent = 'Hasilkan Insight';
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check initial theme
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            updateThemeIcons();
+
+            // Initial Load
+            updateDashboard();
+            loadTasks();
+        });
+
+    </script>
+</body>
+</html>

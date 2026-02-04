@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Generator - Manajemen Syariah OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div id="sidebar-backdrop" class="fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity opacity-0 pointer-events-none lg:hidden" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:translate-x-0 lg:relative flex flex-col sidebar-transition">
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto flex flex-col">
+                <nav class="p-4 space-y-2 flex-1">
+                    <div class="space-y-1">
+                        <a href="#" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            <span class="truncate">Dashboard</span>
+                        </a>
+                        <a href="tools.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924-1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span class="truncate">Katalog Tools</span>
+                        </a>
+                        <a href="generator.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg bg-primary-600 text-white shadow-lg">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.573L16.5 21.75l-.398-1.177a3.375 3.375 0 00-2.455-2.455l-1.177-.398 1.177-.398a3.375 3.375 0 002.455-2.455l.398-1.177.398 1.177a3.375 3.375 0 002.455 2.455l1.177.398-1.177.398a3.375 3.375 0 00-2.455 2.455z" />
+                            </svg>
+                            <span class="truncate">AI Generator</span>
+                        </a>
+
+                        <div class="pt-4 pb-2">
+                            <hr class="border-gray-200 dark:border-gray-700" />
+                        </div>
+
+                        <button type="button" class="flex items-center w-full p-2 text-sm font-medium transition-colors duration-200 rounded-lg hover:bg-primary-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                            </svg>
+                            <span class="truncate font-semibold">Directory Wawasan</span>
+                            <svg class="w-4 h-4 ml-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                            </svg>
+                        </button>
+                    </div>
+                </nav>
+
+                <div class="p-4 border-t dark:border-gray-700 space-y-1">
+                    <button class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.592c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span class="truncate">Pengaturan</span>
+                    </button>
+                    <button type="button" onclick="confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center w-full px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors duration-200">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+                        </svg>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Header -->
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md z-20">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar()" class="lg:hidden p-2 -ml-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                            </svg>
+                        </button>
+
+                        <!-- Logo & Brand - Mobile -->
+                        <div class="flex items-center ml-2 lg:hidden">
+                            <div class="p-1 bg-primary-600 rounded mr-2">
+                                <svg class="w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                </svg>
+                            </div>
+                            <span class="text-lg font-bold text-gray-900 dark:text-white truncate">SyariahOS</span>
+                        </div>
+
+                        <!-- Title - Desktop -->
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100 ml-4 lg:ml-0 hidden lg:block">
+                            Manajemen Syariah OS
+                        </h1>
+                    </div>
+
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <button class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800" aria-label="Toggle theme" onclick="toggleTheme()">
+                            <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                            </svg>
+                        </button>
+                        <div class="relative pl-2 sm:pl-0">
+                            <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
+                                <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-6">
+                <div class="space-y-8 max-w-7xl mx-auto">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100 flex items-center">
+                            <svg class="w-8 h-8 mr-3 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.573L16.5 21.75l-.398-1.177a3.375 3.375 0 00-2.455-2.455l-1.177-.398 1.177-.398a3.375 3.375 0 002.455-2.455l.398-1.177.398 1.177a3.375 3.375 0 002.455 2.455l1.177.398-1.177.398a3.375 3.375 0 00-2.455 2.455z" />
+                            </svg>
+                            AI Strategic Planner
+                        </h2>
+                        <p class="mt-1 text-gray-600 dark:text-gray-400">Hasilkan rencana strategis berbasis Syariah dengan kerangka POAC Islami.</p>
+                    </div>
+
+                    <div class="flex flex-col gap-8">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md space-y-6">
+                            <div>
+                                <label for="goal" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tujuan Utama</label>
+                                <textarea id="goal" rows="3" placeholder="Contoh: Meningkatkan literasi keuangan syariah di komunitas sebesar 30% dalam 1 tahun." class="w-full px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
+                            </div>
+                            <div>
+                                <label for="entityType" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jenis Entitas</label>
+                                <select id="entityType" class="w-full px-4 py-2 text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 border border-transparent rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                    <option>Bisnis</option>
+                                    <option>Lembaga</option>
+                                    <option>Pribadi</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Prinsip Syariah yang Ditekankan</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="Amanah (Kepercayaan & Tanggung Jawab)" class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Amanah (Kepercayaan & Tanggung Jawab)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="Syura (Musyawarah)" class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Syura (Musyawarah)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="Adil (Keadilan)" class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Adil (Keadilan)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="Profesionalisme (Itqan)" class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Profesionalisme (Itqan)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="Maslahah (Kemaslahatan Umum)" class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Maslahah (Kemaslahatan Umum)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="Ridha (Kerelaan)" class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Ridha (Kerelaan)</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <button id="generate-btn" onclick="handleGenerate()" class="w-full flex items-center justify-center px-4 py-3 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:bg-primary-400 disabled:cursor-not-allowed transition">
+                                    Generate Rencana
+                                </button>
+                                <p id="error-msg" class="text-sm text-red-500 mt-2 text-center hidden"></p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Hasil Rencana Strategis</h3>
+                            <div class="relative flex flex-col min-h-[400px] max-h-[70vh] overflow-y-auto p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                                <!-- Copy Button -->
+                                <button id="copy-btn" onclick="handleCopy()" class="absolute top-2 right-2 p-1.5 bg-gray-200 dark:bg-gray-600 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-500 z-10 hidden">
+                                    <svg id="clipboard-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a2.25 2.25 0 01-2.25 2.25h-1.5a2.25 2.25 0 01-2.25-2.25v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                    </svg>
+                                    <svg id="check-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-green-500 hidden">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                    </svg>
+                                </button>
+
+                                <!-- Loading State -->
+                                <div id="loading-state" class="flex-1 flex justify-center items-center hidden">
+                                    <div class="text-center">
+                                        <svg class="w-12 h-12 text-primary-400 mx-auto animate-pulse" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.573L16.5 21.75l-.398-1.177a3.375 3.375 0 00-2.455-2.455l-1.177-.398 1.177-.398a3.375 3.375 0 002.455-2.455l.398-1.177.398 1.177a3.375 3.375 0 002.455 2.455l1.177.398-1.177.398a3.375 3.375 0 00-2.455 2.455z" />
+                                        </svg>
+                                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">AI sedang merancang rencana terbaik untuk Anda...</p>
+                                    </div>
+                                </div>
+
+                                <!-- Empty State -->
+                                <div id="empty-state" class="flex-1 flex justify-center items-center">
+                                    <div class="text-center text-gray-500 dark:text-gray-400">
+                                        <p>Hasil rencana Anda akan muncul di sini.</p>
+                                        <p class="text-sm">Isi formulir di atas dan klik "Generate".</p>
+                                    </div>
+                                </div>
+
+                                <!-- Result Area -->
+                                <div id="result-content" class="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // --- Sidebar & Theme ---
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                backdrop.classList.add('opacity-100');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+                backdrop.classList.remove('opacity-100');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('theme-icon');
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                // Sun icon
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />';
+            } else {
+                // Moon icon
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />';
+            }
+        }
+
+        // Initialize Theme
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        updateThemeIcon();
+
+
+        // --- Generator Logic ---
+
+        function handleGenerate() {
+            const goal = document.getElementById('goal').value;
+            const errorMsg = document.getElementById('error-msg');
+            const generateBtn = document.getElementById('generate-btn');
+            const loadingState = document.getElementById('loading-state');
+            const emptyState = document.getElementById('empty-state');
+            const resultContent = document.getElementById('result-content');
+            const copyBtn = document.getElementById('copy-btn');
+
+            if (!goal.trim()) {
+                errorMsg.innerText = 'Tujuan utama tidak boleh kosong.';
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            // Start Loading
+            errorMsg.classList.add('hidden');
+            generateBtn.disabled = true;
+            generateBtn.innerText = 'Menyusun Rencana...';
+            loadingState.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            resultContent.classList.add('hidden');
+            copyBtn.classList.add('hidden');
+
+            // Mock Delay
+            setTimeout(() => {
+                const mockResponse = `Berikut adalah rencana strategis berdasarkan kerangka POAC Islami untuk mencapai tujuan Anda:
+
+**1. Planning (Takhthith - Perencanaan)**
+*   **Visi & Niat:** Tetapkan niat bahwa pencapaian ini adalah untuk kemaslahatan umat dan mencari ridha Allah.
+*   **Analisis Situasi:** Lakukan audit kondisi saat ini untuk mengetahui kekuatan dan kelemahan.
+*   **Penetapan Target:** Tentukan KPI yang spesifik dan terukur (misalnya: angka pertumbuhan, jumlah penerima manfaat).
+
+**2. Organizing (Tanzhim - Pengorganisasian)**
+*   **Pembagian Peran:** Tunjuk penanggung jawab untuk setiap inisiatif agar amanah tertunaikan dengan baik.
+*   **Sistem & Prosedur:** Buat SOP yang jelas dan transparan untuk menjaga keadilan dan profesionalisme.
+*   **Alokasi Sumber Daya:** Pastikan dana dan SDM dialokasikan secara efisien dan tidak boros (mubazir).
+
+**3. Actuating (Tawjih - Pelaksanaan)**
+*   **Sosialisasi:** Komunikasikan rencana kepada seluruh tim dengan cara yang ahsan (baik) dan memotivasi.
+*   **Eksekusi:** Jalankan program sesuai jadwal dengan kedisiplinan tinggi.
+*   **Doa & Ikhtiar:** Iringi setiap langkah dengan doa dan tawakkal.
+
+**4. Controlling (Riqabah - Pengawasan)**
+*   **Monitoring Berkala:** Lakukan evaluasi mingguan/bulanan untuk memastikan progress on-track.
+*   **Muhasabah:** Evaluasi tidak hanya hasil angka, tapi juga keberkahan prosesnya.
+*   **Tindak Lanjut:** Lakukan perbaikan segera jika ditemukan penyimpangan atau kendala.
+
+**Keterkaitan dengan Maqasid Syariah**
+Rencana ini mendukung Hifdz al-Mal (Menjaga Harta) dengan mengelola sumber daya secara efisien dan Hifdz an-Nafs (Menjaga Jiwa) dengan memberikan manfaat bagi kesejahteraan umat.`;
+
+                // Render Result
+                resultContent.innerHTML = renderMarkdown(mockResponse);
+                resultContent.classList.remove('hidden');
+                loadingState.classList.add('hidden');
+                copyBtn.classList.remove('hidden');
+                generateBtn.disabled = false;
+                generateBtn.innerText = 'Generate Rencana';
+
+                // Save raw text for copy
+                resultContent.dataset.rawText = mockResponse;
+
+            }, 1500);
+        }
+
+        function renderMarkdown(text) {
+            // Simple replacement for bold text
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                       .replace(/\n/g, '<br>');
+        }
+
+        function handleCopy() {
+            const text = document.getElementById('result-content').dataset.rawText;
+            navigator.clipboard.writeText(text);
+
+            const clipboardIcon = document.getElementById('clipboard-icon');
+            const checkIcon = document.getElementById('check-icon');
+
+            clipboardIcon.classList.add('hidden');
+            checkIcon.classList.remove('hidden');
+
+            setTimeout(() => {
+                clipboardIcon.classList.remove('hidden');
+                checkIcon.classList.add('hidden');
+            }, 2000);
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen User - SyariahOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col -translate-x-full">
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button id="closeSidebar" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto flex flex-col">
+                <nav class="p-4 space-y-2 flex-1">
+                    <div class="space-y-1">
+                        <p class="px-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-2">Admin Control</p>
+
+                        <!-- Dashboard Link -->
+                        <a href="admin_dashboard.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                            <svg class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                            <span class="truncate">Admin Dashboard</span>
+                        </a>
+
+                        <!-- Users Link (Active) -->
+                        <a href="admin_users.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg bg-indigo-600 text-white shadow-lg">
+                           <svg class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.962c.57-1.023 1.524-1.848 2.7-2.368a4.5 4.5 0 014.6 0c1.176.52 2.13 1.345 2.7 2.368m-9.3-2.368a4.5 4.5 0 00-4.6 0c-1.176.52-2.13 1.345-2.7 2.368m9.3-2.368c-.57-1.023-1.524-1.848-2.7-2.368a4.5 4.5 0 00-4.6 0c-1.176.52-2.13 1.345-2.7 2.368m16.5-13.5a3.75 3.75 0 10-7.5 0 3.75 3.75 0 007.5 0zM12 12.75a3.75 3.75 0 10-7.5 0 3.75 3.75 0 007.5 0z" /></svg>
+                           <span class="truncate">Manajemen User</span>
+                        </a>
+
+                        <!-- Tools Link -->
+                        <a href="admin_tools.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                            <svg class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.075c0 1.313-.964 2.446-2.25 2.651-1.37.218-2.652-.16-3.593-1.058l-4.407-4.407a5.25 5.25 0 010-7.424l4.407-4.407a2.625 2.625 0 013.593-1.058 2.625 2.625 0 012.25 2.651v4.075m-2.25 0a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v.008c0 .252.016.501.046.744.168 1.33.96 2.478 2.006 3.006 1.048.528 2.26.528 3.308 0 1.048-.528 1.838-1.676 2.006-3.006.03-.243.046-.492.046-.744v-.008z" /></svg>
+                            <span class="truncate">Manajemen Tools</span>
+                        </a>
+                    </div>
+                </nav>
+                <div class="p-4 border-t dark:border-gray-700 space-y-1">
+                    <button class="flex items-center w-full px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700 rounded-lg transition-colors duration-200">
+                         <svg class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.592c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        <span class="truncate">Pengaturan</span>
+                    </button>
+                    <button onclick="confirm('Apakah Anda yakin ingin keluar?') ? window.location.href='index.html' : ''" class="flex items-center w-full px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors duration-200">
+                        <svg class="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" /></svg>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Header -->
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md z-20">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button id="openSidebar" class="lg:hidden p-2 -ml-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                        </button>
+                        <div class="flex items-center ml-2 lg:hidden">
+                            <div class="p-1 bg-primary-600 rounded mr-2">
+                                <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                            </div>
+                            <span class="text-lg font-bold text-gray-900 dark:text-white truncate">SyariahOS</span>
+                        </div>
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100 ml-4 lg:ml-0 hidden lg:block">
+                            Manajemen Syariah OS
+                        </h1>
+                    </div>
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <button class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none">
+                             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193l-3.722.534a1.125 1.125 0 01-1.097-1.097V11.25a1.125 1.125 0 01.621-.976l3.08-1.732zM9.75 16.875c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193l-3.722.534a1.125 1.125 0 01-1.097-1.097V11.25a1.125 1.125 0 01.621-.976l3.08-1.732z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 7.5l-3.75-2.25L9 7.5m7.5 0l-3.75 2.25L9 7.5m7.5-2.25L12 3m4.5 2.25l-3.75 2.25M9 7.5l3.75-2.25M12 3l-3.75 2.25" /></svg>
+                        </button>
+                        <button id="themeToggle" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none">
+                             <svg id="moonIcon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+                             <svg id="sunIcon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+                        </button>
+                        <div class="relative pl-2 sm:pl-0">
+                            <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
+                                <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content: Admin User Manager -->
+            <main class="flex-1 overflow-auto p-4 md:p-6 bg-gray-50 dark:bg-gray-900">
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Manajemen Ummat</h2>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Kelola akses dan hak prerogatif pengguna platform.</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button type="button" onclick="alert('Export PDF triggered')" class="flex items-center px-4 py-2.5 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-gray-200 transition text-sm font-bold">
+                                <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+                                Export PDF
+                            </button>
+                            <button type="button" onclick="alert('Export Excel triggered')" class="flex items-center px-4 py-2.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 rounded-xl hover:bg-emerald-200 transition text-sm font-bold">
+                                <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+                                Export Excel
+                            </button>
+                            <button type="button" onclick="openModal()" class="px-5 py-2.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition shadow-lg text-sm">
+                                Tambah User
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+                        <div class="p-4 border-b dark:border-gray-700">
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Cari nama atau email..."
+                                class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white border border-transparent rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition text-sm"
+                            />
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="bg-gray-50 dark:bg-gray-900/50 border-b dark:border-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-4 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">User</th>
+                                        <th class="px-6 py-4 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Role</th>
+                                        <th class="px-6 py-4 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-4 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="userTableBody" class="divide-y divide-gray-100 dark:divide-gray-700">
+                                    <!-- Rows rendered by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Modal Edit User -->
+                    <div id="userModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                        <div class="bg-white dark:bg-gray-800 w-full max-w-md rounded-3xl p-8 shadow-2xl animate-fadeIn">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 id="modalTitle" class="text-xl font-bold dark:text-white">Edit Profil Ummat</h3>
+                                <button type="button" onclick="closeModal()"><svg class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+                            </div>
+                            <form id="userForm" class="space-y-4">
+                                <input type="hidden" id="editUserId">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Nama</label>
+                                    <input type="text" id="editName" class="w-full p-3 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white border border-transparent rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" required />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Email</label>
+                                    <input type="email" id="editEmail" class="w-full p-3 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white border border-transparent rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" required />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Role</label>
+                                    <select id="editRole" class="w-full p-3 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white border border-transparent rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+                                        <option value="user">User</option>
+                                        <option value="admin">Admin</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:bg-indigo-700 transition">Simpan Data</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Data
+        let users = [
+          { id: '1', name: 'Admin Syariah', email: 'admin@syariahos.com', role: 'admin', status: 'active', lastLogin: '2023-10-27 08:30' },
+          { id: '2', name: 'Budi Setiawan', email: 'budi@example.com', role: 'user', status: 'active', lastLogin: '2023-10-26 14:20' },
+          { id: '3', name: 'Siti Aminah', email: 'siti@example.com', role: 'user', status: 'active', lastLogin: '2023-10-25 10:15' },
+          { id: '4', name: 'Ahmad Junaidi', email: 'ahmad@example.com', role: 'user', status: 'suspended', lastLogin: '2023-10-20 16:45' },
+        ];
+
+        // Init
+        const userTableBody = document.getElementById('userTableBody');
+        const searchInput = document.getElementById('searchInput');
+        const userModal = document.getElementById('userModal');
+        const userForm = document.getElementById('userForm');
+
+        function renderTable(data) {
+            userTableBody.innerHTML = '';
+            data.forEach(user => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-gray-50 dark:hover:bg-gray-900/20 transition-colors";
+
+                // Status Badge
+                const statusBadge = user.status === 'active'
+                    ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300">Aktif</span>'
+                    : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300">Suspend</span>';
+
+                // Role Badge
+                const roleBadge = user.role === 'admin'
+                    ? '<span class="px-2 py-1 rounded-md text-[10px] uppercase font-bold bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300">admin</span>'
+                    : '<span class="px-2 py-1 rounded-md text-[10px] uppercase font-bold bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">user</span>';
+
+                // Action Buttons (Admin cannot be deleted/suspended)
+                let actions = '';
+                actions += `<button type="button" onclick="editUser('${user.id}')" class="p-2 text-gray-400 hover:text-indigo-600 transition"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.592c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg></button>`;
+
+                if (user.role !== 'admin') {
+                    const toggleIcon = user.status === 'active'
+                        ? `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`
+                        : `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+
+                    actions += `<button type="button" onclick="toggleStatus('${user.id}')" class="p-2 text-gray-400 hover:text-amber-600 transition">${toggleIcon}</button>`;
+                    actions += `<button type="button" onclick="deleteUser('${user.id}')" class="p-2 text-gray-400 hover:text-red-500 transition"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.124-2.033-2.124H8.033c-1.124 0-2.033.944-2.033 2.124v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg></button>`;
+                }
+
+                tr.innerHTML = `
+                  <td class="px-6 py-4">
+                    <div class="flex items-center space-x-3">
+                      <div class="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+                      </div>
+                      <div>
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">${user.name}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">${user.email}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 text-sm font-medium">
+                    ${roleBadge}
+                  </td>
+                  <td class="px-6 py-4">
+                    ${statusBadge}
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <div class="flex items-center justify-end space-x-2">
+                        ${actions}
+                    </div>
+                  </td>
+                `;
+                userTableBody.appendChild(tr);
+            });
+        }
+
+        renderTable(users);
+
+        // Filter
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const filtered = users.filter(u =>
+                u.name.toLowerCase().includes(val) ||
+                u.email.toLowerCase().includes(val)
+            );
+            renderTable(filtered);
+        });
+
+        // Actions
+        window.toggleStatus = (id) => {
+            users = users.map(u => {
+                if (u.id === id && u.role !== 'admin') {
+                    return { ...u, status: u.status === 'active' ? 'suspended' : 'active' };
+                }
+                return u;
+            });
+            renderTable(users);
+        };
+
+        window.deleteUser = (id) => {
+            const user = users.find(u => u.id === id);
+            if (user && user.role !== 'admin') {
+                if(confirm(`Apakah Anda yakin ingin menghapus user ${user.name}?`)) {
+                    users = users.filter(u => u.id !== id);
+                    renderTable(users);
+                }
+            }
+        };
+
+        // Modal
+        window.openModal = () => {
+            document.getElementById('editUserId').value = '';
+            document.getElementById('editName').value = '';
+            document.getElementById('editEmail').value = '';
+            document.getElementById('editRole').value = 'user';
+            document.getElementById('modalTitle').innerText = 'Tambah User';
+            userModal.classList.remove('hidden');
+        };
+
+        window.editUser = (id) => {
+            const user = users.find(u => u.id === id);
+            if (user) {
+                document.getElementById('editUserId').value = user.id;
+                document.getElementById('editName').value = user.name;
+                document.getElementById('editEmail').value = user.email;
+                document.getElementById('editRole').value = user.role;
+                document.getElementById('modalTitle').innerText = 'Edit Profil Ummat';
+                userModal.classList.remove('hidden');
+            }
+        };
+
+        window.closeModal = () => {
+            userModal.classList.add('hidden');
+        };
+
+        userForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editUserId').value;
+            const name = document.getElementById('editName').value;
+            const email = document.getElementById('editEmail').value;
+            const role = document.getElementById('editRole').value;
+
+            if (id) {
+                // Update
+                users = users.map(u => u.id === id ? { ...u, name, email, role } : u);
+            } else {
+                // Add
+                users.push({
+                    id: Date.now().toString(),
+                    name, email, role,
+                    status: 'active',
+                    lastLogin: '-'
+                });
+            }
+            closeModal();
+            renderTable(users);
+        });
+
+        // Shared Layout Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const html = document.documentElement;
+
+        // ... (Theme and sidebar logic same as dashboard)
+        function updateThemeIcon() {
+            if (html.classList.contains('dark')) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+        updateThemeIcon();
+
+        themeToggleBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+            updateThemeIcon();
+        });
+
+        // Sidebar
+        const openSidebarBtn = document.getElementById('openSidebar');
+        const closeSidebarBtn = document.getElementById('closeSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const backdropDiv = document.createElement('div');
+        backdropDiv.className = "fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity lg:hidden opacity-0 pointer-events-none";
+        document.body.appendChild(backdropDiv);
+
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            sidebar.classList.add('translate-x-0');
+            backdropDiv.classList.remove('opacity-0', 'pointer-events-none');
+            backdropDiv.classList.add('opacity-100');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            sidebar.classList.remove('translate-x-0');
+            backdropDiv.classList.add('opacity-0', 'pointer-events-none');
+            backdropDiv.classList.remove('opacity-100');
+        }
+
+        openSidebarBtn.addEventListener('click', openSidebar);
+        closeSidebarBtn.addEventListener('click', closeSidebar);
+        backdropDiv.addEventListener('click', closeSidebar);
+    </script>
+</body>
+</html>

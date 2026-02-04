@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Tools - Manajemen Syariah OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div id="sidebar-backdrop" class="fixed inset-0 z-20 bg-black bg-opacity-50 transition-opacity opacity-0 pointer-events-none lg:hidden" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-72 bg-white dark:bg-gray-800 shadow-xl transform -translate-x-full lg:translate-x-0 lg:relative flex flex-col sidebar-transition">
+            <div class="flex-shrink-0 flex items-center justify-between p-4 border-b dark:border-gray-700 h-16">
+                <h1 class="text-2xl font-bold text-primary-600 dark:text-primary-400">SyariahOS</h1>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-500 dark:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto flex flex-col">
+                <nav class="p-4 space-y-2 flex-1">
+                    <div class="space-y-1">
+                        <a href="#" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            <span class="truncate">Dashboard</span>
+                        </a>
+                        <a href="tools.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg bg-primary-600 text-white shadow-lg">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924-1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span class="truncate">Katalog Tools</span>
+                        </a>
+                        <a href="generator.html" class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.573L16.5 21.75l-.398-1.177a3.375 3.375 0 00-2.455-2.455l-1.177-.398 1.177-.398a3.375 3.375 0 002.455-2.455l.398-1.177.398 1.177a3.375 3.375 0 002.455 2.455l1.177.398-1.177.398a3.375 3.375 0 00-2.455 2.455z" />
+                            </svg>
+                            <span class="truncate">AI Generator</span>
+                        </a>
+
+                        <div class="pt-4 pb-2">
+                            <hr class="border-gray-200 dark:border-gray-700" />
+                        </div>
+
+                        <button type="button" class="flex items-center w-full p-2 text-sm font-medium transition-colors duration-200 rounded-lg hover:bg-primary-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300">
+                            <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                            </svg>
+                            <span class="truncate font-semibold">Directory Wawasan</span>
+                            <svg class="w-4 h-4 ml-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                            </svg>
+                        </button>
+                    </div>
+                </nav>
+
+                <div class="p-4 border-t dark:border-gray-700 space-y-1">
+                    <button class="flex items-center w-full px-4 py-3 text-sm font-medium transition-colors duration-200 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-primary-100 dark:hover:bg-gray-700">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.592c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span class="truncate">Pengaturan</span>
+                    </button>
+                    <button type="button" onclick="confirm('Apakah Anda yakin ingin keluar?')" class="flex items-center w-full px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors duration-200">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+                        </svg>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Header -->
+            <header class="flex-shrink-0 bg-white dark:bg-gray-800 shadow-md z-20">
+                <div class="flex items-center justify-between p-4 h-16">
+                    <div class="flex items-center">
+                        <button onclick="toggleSidebar()" class="lg:hidden p-2 -ml-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                            </svg>
+                        </button>
+
+                        <!-- Logo & Brand - Mobile -->
+                        <div class="flex items-center ml-2 lg:hidden">
+                            <div class="p-1 bg-primary-600 rounded mr-2">
+                                <svg class="w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                </svg>
+                            </div>
+                            <span class="text-lg font-bold text-gray-900 dark:text-white truncate">SyariahOS</span>
+                        </div>
+
+                        <!-- Title - Desktop -->
+                        <h1 class="text-xl font-semibold text-gray-800 dark:text-gray-100 ml-4 lg:ml-0 hidden lg:block">
+                            Manajemen Syariah OS
+                        </h1>
+                    </div>
+
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <button class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-gray-800" aria-label="Toggle theme" onclick="toggleTheme()">
+                            <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                            </svg>
+                        </button>
+                        <div class="relative pl-2 sm:pl-0">
+                            <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition">
+                                <img class="h-8 w-8 rounded-full object-cover" src="https://picsum.photos/100" alt="User">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-gray-900 p-6">
+                <div class="space-y-8 max-w-7xl mx-auto">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Katalog 25+ Tools Praktis</h2>
+                        <p class="mt-1 text-gray-600 dark:text-gray-400">Alat bantu praktis untuk individu, bisnis, lembaga, dan komunitas.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" id="category-filters">
+                        <button class="filter-btn active px-4 py-2 text-sm font-medium rounded-full transition-colors bg-primary-600 text-white" data-category="All">All</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition-colors bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700" data-category="Individu">Individu</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition-colors bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700" data-category="Bisnis">Bisnis</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition-colors bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700" data-category="Lembaga">Lembaga</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition-colors bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700" data-category="Keuangan">Keuangan</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition-colors bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700" data-category="Edukasi">Edukasi</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition-colors bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700" data-category="Sosial">Sosial</button>
+                    </div>
+
+                    <div id="tools-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <!-- Tools will be populated by JS -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="tool-modal" class="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4 hidden" onclick="closeModal()">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-8 relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="flex items-start space-x-6">
+                <div class="p-3 bg-primary-100 dark:bg-primary-900/50 rounded-full" id="modal-icon-container">
+                    <!-- Icon injected here -->
+                </div>
+                <div>
+                    <span id="modal-category" class="text-sm font-semibold text-secondary-700 dark:text-secondary-400">Category</span>
+                    <h2 id="modal-title" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mt-1">Tool Name</h2>
+                </div>
+            </div>
+
+            <div class="mt-6 space-y-4 text-gray-700 dark:text-gray-300">
+                <p id="modal-description" class="text-lg leading-relaxed">Description goes here.</p>
+
+                <div id="calculator-container" class="hidden mt-6 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-4">Coba Kalkulator</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Harga Barang (Rp)</label>
+                            <input type="number" id="calc-price" value="10000000" class="mt-1 w-full px-3 py-2 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 rounded-md focus:outline-none focus:ring-1 focus:ring-primary-500" oninput="calculateInstallment()">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Margin Keuntungan (%)</label>
+                            <input type="number" id="calc-margin" value="10" class="mt-1 w-full px-3 py-2 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 rounded-md focus:outline-none focus:ring-1 focus:ring-primary-500" oninput="calculateInstallment()">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Jangka Waktu (Bulan)</label>
+                            <input type="number" id="calc-tenor" value="12" class="mt-1 w-full px-3 py-2 text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 rounded-md focus:outline-none focus:ring-1 focus:ring-primary-500" oninput="calculateInstallment()">
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-primary-100 dark:bg-primary-900/50 rounded-md text-center">
+                        <p class="text-sm text-primary-800 dark:text-primary-200">Estimasi Angsuran Bulanan</p>
+                        <p id="calc-result" class="text-2xl font-bold text-primary-600 dark:text-primary-400">Rp 0</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+                        <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-1">Inputs:</h4>
+                        <p id="modal-inputs" class="text-sm">Inputs...</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+                        <h4 class="font-bold text-gray-800 dark:text-gray-100 mb-1">Outputs:</h4>
+                        <p id="modal-outputs" class="text-sm">Outputs...</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-gray-800 dark:text-gray-200">Manfaat Utama:</h4>
+                    <p id="modal-benefits" class="text-sm">Benefits...</p>
+                </div>
+
+                <div id="modal-dalil" class="hidden p-5 bg-primary-50 dark:bg-primary-900/20 border-l-4 border-primary-500 rounded-r-xl">
+                    <h4 class="font-bold text-primary-900 dark:text-primary-100 mb-2">Dalil Pendukung:</h4>
+                    <blockquote class="mt-2">
+                        <p id="modal-dalil-text" class="text-md italic text-gray-800 dark:text-gray-200">"..."</p>
+                        <footer id="modal-dalil-source" class="text-right text-sm text-gray-500 dark:text-gray-400 mt-2">— Source</footer>
+                    </blockquote>
+                </div>
+
+                <div id="modal-link-container" class="pt-4 hidden">
+                    <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full py-4 px-6 bg-primary-600 text-white font-bold rounded-xl hover:bg-primary-700 transition shadow-lg transform hover:-translate-y-0.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                        </svg>
+                        Akses Tool Sekarang
+                    </a>
+                    <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-3">
+                        Link akan terbuka di tab baru. Pastikan Anda telah masuk (login) jika diperlukan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Icons SVG strings
+        const ICONS = {
+            UserIcon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>',
+            BriefcaseIcon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.075c0 1.313-.964 2.446-2.25 2.651-1.37.218-2.652-.16-3.593-1.058l-4.407-4.407a5.25 5.25 0 010-7.424l4.407-4.407a2.625 2.625 0 013.593-1.058 2.625 2.625 0 012.25 2.651v4.075m-2.25 0a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v.008c0 .252.016.501.046.744.168 1.33.96 2.478 2.006 3.006 1.048.528 2.26.528 3.308 0 1.048-.528 1.838-1.676 2.006-3.006.03-.243.046-.492.046-.744v-.008z" /></svg>',
+            UsersIcon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.962c.57-1.023 1.524-1.848 2.7-2.368a4.5 4.5 0 014.6 0c1.176.52 2.13 1.345 2.7 2.368m-9.3-2.368a4.5 4.5 0 00-4.6 0c-1.176.52-2.13 1.345-2.7 2.368m9.3-2.368c-.57-1.023-1.524-1.848-2.7-2.368a4.5 4.5 0 00-4.6 0c-1.176.52-2.13 1.345-2.7 2.368m16.5-13.5a3.75 3.75 0 10-7.5 0 3.75 3.75 0 007.5 0zM12 12.75a3.75 3.75 0 10-7.5 0 3.75 3.75 0 007.5 0z" /></svg>',
+            BanknotesIcon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414-.336.75-.75.75h-.75m0-1.5h.375c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125h-.375m1.5-3.75v.75c0 .414-.336.75-.75.75h-.75m0-1.5h.375c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125h-.375m0 3.75V15m-15-9.75v.75c0 .414.336.75.75.75h.75m0-1.5H2.625c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125h.375m0-3.75v.75c0 .414.336.75.75.75h.75m0-1.5H2.625c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125-1.125 1.125h.375m0 3.75V15m15-9.75v.75c0 .414-.336.75-.75.75h-.75m0-1.5h.375c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125h-.375m0 3.75V15m0-9.75v.75c0 .414-.336.75-.75.75h-.75m0-1.5h.375c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125h-.375M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>',
+            AcademicCapIcon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path d="M12 14l9-5-9-5-9 5 9 5z" /><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-5.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222 4 2.222V20M1 12v5a1 1 0 001 1h20a1 1 0 001-1v-5" /></svg>',
+            GlobeAltIcon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A11.953 11.953 0 0112 16.5c-2.998 0-5.74-1.1-7.843-2.918m15.686-7.832A8.959 8.959 0 0021 12c0 .778-.099 1.533-.284 2.253m0 0a11.953 11.953 0 01-2.918 7.843m-12.863 0a11.953 11.953 0 01-2.918-7.843" /></svg>'
+        };
+
+        const TOOLS_DATA = [
+            { id: 't1', name: 'Financial Planner Syariah', category: 'Individu', description: 'Alokasikan penghasilan sesuai kaidah syariah.', inputs: 'Penghasilan, Kebutuhan Pokok, Utang', outputs: 'Alokasi Zakat, Sedekah, Tabungan Haji, Investasi Halal', benefits: 'Mencapai keberkahan finansial.', icon: 'UserIcon', relatedDalil: { text: "Dan orang-orang yang apabila membelanjakan (harta), mereka tidak berlebihan, dan tidak (pula) kikir, dan adalah (pembelanjaan itu) di tengah-tengah antara yang demikian.", source: "QS. Al-Furqan: 67" }, relatedDirectoryIds: ['m5'], link: 'https://example.com/planner' },
+            { id: 't2', name: 'Life Planner Islami', category: 'Individu', description: 'Rencanakan tujuan hidup dunia & akhirat.', inputs: 'Visi, Misi, Target Ibadah, Target Karir', outputs: 'Roadmap hidup seimbang', benefits: 'Hidup lebih terarah dan bermakna.', icon: 'UserIcon', relatedDirectoryIds: ['p1'], link: 'https://example.com/life-planner' },
+            { id: 't3', name: 'Parenting Islami Assistant', category: 'Individu', description: 'Panduan mendidik anak sesuai sunnah.', inputs: 'Usia Anak, Isu Perkembangan', outputs: 'Saran Praktis, Doa, Kisah Teladan', benefits: 'Membentuk generasi Rabbani.', icon: 'UserIcon', relatedDirectoryIds: ['m4'], link: 'https://example.com/parenting' },
+            { id: 't4', name: 'Kalkulator Waris Islami', category: 'Individu', description: 'Hitung pembagian waris sesuai faraid.', inputs: 'Harta warisan, daftar ahli waris', outputs: 'Porsi waris setiap ahli waris', benefits: 'Menghindari sengketa dan menegakkan keadilan.', icon: 'UserIcon', relatedDirectoryIds: ['m5', 'q3'], link: 'https://example.com/waris' },
+            { id: 't5', name: 'POS Syariah', category: 'Bisnis', description: 'Sistem kasir dengan validasi akad & produk halal.', inputs: 'Produk, Transaksi', outputs: 'Laporan Penjualan Halal', benefits: 'Memastikan transaksi bisnis sesuai syariah.', icon: 'BriefcaseIcon', relatedDirectoryIds: ['q1'], link: 'https://example.com/pos' },
+            { id: 't6', name: 'HR Payroll Syariah', category: 'Bisnis', description: 'Manajemen penggajian dengan komponen syari.', inputs: 'Data Karyawan, Kehadiran', outputs: 'Slip Gaji (termasuk potongan zakat profesi)', benefits: 'Keadilan dan ketepatan waktu dalam upah.', icon: 'BriefcaseIcon', relatedDalil: { text: "Berikan kepada seorang pekerja upahnya sebelum keringatnya kering.", source: "HR. Ibnu Majah" }, relatedDirectoryIds: ['s1', 'q3'], link: 'https://example.com/payroll' },
+            { id: 't7', name: 'CRM Islami', category: 'Bisnis', description: 'Manajemen hubungan pelanggan dengan adab.', inputs: 'Data Pelanggan, Interaksi', outputs: 'Segmentasi Pelanggan, Riwayat Komunikasi', benefits: 'Membangun loyalitas pelanggan dengan akhlak mulia.', icon: 'BriefcaseIcon', relatedDirectoryIds: ['s2'], link: 'https://example.com/crm' },
+            { id: 't8', name: 'Supply Chain Halal Tracker', category: 'Bisnis', description: 'Lacak kehalalan produk dari hulu ke hilir.', inputs: 'Data Supplier, Sertifikat Halal, Proses Produksi', outputs: 'Dashboard Ketertelusuran Halal', benefits: 'Menjamin kehalalan produk bagi konsumen.', icon: 'BriefcaseIcon', relatedDirectoryIds: ['q1', 'm5'], link: 'https://example.com/halal-tracker' },
+            { id: 't9', name: 'Analisis Kelayakan Bisnis Syariah', category: 'Bisnis', description: 'Evaluasi ide bisnis dari perspektif syariah dan pasar.', inputs: 'Model bisnis, proyeksi keuangan', outputs: 'Skor kelayakan, rekomendasi perbaikan', benefits: 'Mengurangi risiko dan meningkatkan potensi sukses.', icon: 'BriefcaseIcon', relatedDirectoryIds: ['p1', 'q2'], link: 'https://example.com/bisnis-analisis' },
+            { id: 't10', name: 'Manajemen Masjid Digital', category: 'Lembaga', description: 'Kelola jadwal, keuangan, and kegiatan masjid.', inputs: 'Jadwal Kajian, Laporan Infaq', outputs: 'Kalender Kegiatan, Laporan Keuangan Transparan', benefits: 'Meningkatkan efisiensi dan transparansi DKM.', icon: 'UsersIcon', relatedDirectoryIds: ['q1', 'p2'], link: 'https://example.com/masjid' },
+            { id: 't11', name: 'Wakaf Manager', category: 'Lembaga', description: 'Platform manajemen aset dan program wakaf.', inputs: 'Data Aset Wakaf, Program Pemberdayaan', outputs: 'Laporan Produktivitas Wakaf', benefits: 'Optimalisasi manfaat wakaf untuk umat.', icon: 'UsersIcon', relatedDirectoryIds: ['m5'], link: 'https://example.com/wakaf' },
+            { id: 't12', name: 'Shariah Governance Toolkit', category: 'Lembaga', description: 'Alat bantu untuk Dewan Pengawas Syariah (DPS).', inputs: 'Produk Baru, Isu Kepatuhan', outputs: 'Checklist Kepatuhan, Draft Opini Syariah', benefits: 'Mempermudah proses audit dan pengawasan syariah.', icon: 'UsersIcon', relatedDirectoryIds: ['q1', 'q2', 'p4'], link: 'https://example.com/governance' },
+            { id: 't13', name: 'Manajemen Kurban Terpadu', category: 'Lembaga', description: 'Organisir proses kurban dari pendaftaran hingga distribusi.', inputs: 'Data pekurban, data mustahik', outputs: 'Laporan distribusi daging kurban', benefits: 'Transparansi dan pemerataan dalam ibadah kurban.', icon: 'UsersIcon', relatedDirectoryIds: ['q1', 'q3'], link: 'https://example.com/kurban' },
+            { id: 't14', name: 'Zakat Manager Pro', category: 'Keuangan', description: 'Hitung dan distribusikan berbagai jenis zakat.', inputs: 'Data Harta, Data Mustahik', outputs: 'Laporan Perhitungan & Distribusi Zakat', benefits: 'Memastikan akurasi dan kepatuhan dalam berzakat.', icon: 'BanknotesIcon', relatedDirectoryIds: ['m5'], link: 'https://example.com/zakat' },
+            { id: 't15', name: 'Shariah Stock Screener', category: 'Keuangan', description: 'Filter saham yang sesuai dengan kriteria syariah.', inputs: 'Indeks Saham', outputs: 'Daftar Saham Halal', benefits: 'Membantu investor membuat keputusan investasi yang berkah.', icon: 'BanknotesIcon', relatedDirectoryIds: ['m5', 'p4'], link: 'https://example.com/screener' },
+            { id: 't16', name: 'Shariah Contract Generator', category: 'Keuangan', description: 'Buat draf akad-akad muamalah (Murabahah, Ijarah, dll).', inputs: 'Para Pihak, Objek Akad, Ketentuan', outputs: 'Dokumen Draf Akad', benefits: 'Mempercepat dan menstandarisasi pembuatan akad.', icon: 'BanknotesIcon', relatedDirectoryIds: ['q1'], link: 'https://example.com/contract' },
+            { id: 't17', name: 'Kalkulator Cicilan Syariah', category: 'Keuangan', description: 'Simulasikan pembiayaan murabahah atau IMBT.', inputs: 'Harga barang, margin, tenor', outputs: 'Tabel angsuran bulanan', benefits: 'Transparansi pembiayaan tanpa riba.', icon: 'BanknotesIcon', relatedDirectoryIds: ['q3'], link: 'https://example.com/cicilan' },
+            { id: 't18', name: 'LMS (Learning Management System) Syariah', category: 'Edukasi', description: 'Platform e-learning untuk konten-konten Islami.', inputs: 'Materi Kursus, Kuis', outputs: 'Portal Belajar Interaktif', benefits: 'Menyebarkan ilmu syariah secara efektif dan terstruktur.', icon: 'AcademicCapIcon', relatedDirectoryIds: ['m3'], link: 'https://example.com/lms' },
+            { id: 't19', name: 'Simulator Keputusan Syariah', category: 'Edukasi', description: 'Game simulasi untuk melatih pengambilan keputusan.', inputs: 'Studi Kasus Bisnis/Personal', outputs: 'Skor Keputusan & Pembahasan Syariah', benefits: 'Belajar fiqh muamalah dengan cara yang menarik.', icon: 'AcademicCapIcon', relatedDirectoryIds: ['m3', 'q2'], link: 'https://example.com/simulator' },
+            { id: 't20', name: 'Assessment Kompetensi Islami', category: 'Edukasi', description: 'Ukur pemahaman dan penerapan nilai-nilai Islam.', inputs: 'Jawaban Kuesioner', outputs: 'Profil Kompetensi & Rekomendasi Pengembangan', benefits: 'Alat untuk introspeksi dan perbaikan diri.', icon: 'AcademicCapIcon', relatedDirectoryIds: ['s2', 'p4'], link: 'https://example.com/assessment' },
+            { id: 't21', name: 'Generator Dalil Kontekstual', category: 'Edukasi', description: 'Temukan dalil Qur\'an & Hadits terkait topik tertentu.', inputs: 'Kata kunci (misal: "jual beli")', outputs: 'Daftar dalil relevan beserta terjemahan', benefits: 'Mempermudah riset dan pencarian landasan syariah.', icon: 'AcademicCapIcon', link: 'https://example.com/dalil' },
+            { id: 't22', name: 'Crowdfunding Wakaf Produktif', category: 'Sosial', description: 'Galang dana wakaf tunai untuk proyek umat.', inputs: 'Proposal Proyek', outputs: 'Halaman Kampanye & Laporan Progres', benefits: 'Mobilisasi dana umat untuk proyek berkelanjutan.', icon: 'GlobeAltIcon', relatedDirectoryIds: ['m5'], link: 'https://example.com/crowdfunding' },
+            { id: 't23', name: 'Platform Kolaborasi Halal', category: 'Sosial', description: 'Hubungkan produsen, supplier, dan konsumen halal.', inputs: 'Profil Bisnis, Kebutuhan Kemitraan', outputs: 'Marketplace & Direktori Bisnis Halal', benefits: 'Membangun ekosistem ekonomi halal yang kuat.', icon: 'GlobeAltIcon', relatedDirectoryIds: ['p2'], link: 'https://example.com/kolaborasi' },
+            { id: 't24', name: 'AI Muamalah Assistant', category: 'Sosial', description: 'Chatbot untuk menjawab pertanyaan dasar fiqh muamalah.', inputs: 'Pertanyaan Pengguna', outputs: 'Jawaban berdasarkan referensi terpercaya', benefits: 'Akses cepat terhadap informasi syariah.', icon: 'GlobeAltIcon', relatedDirectoryIds: ['m3'], link: 'https://example.com/ai-assistant' },
+            { id: 't25', name: 'Sistem Distribusi Infaq & Sedekah', category: 'Sosial', description: 'Manajemen penyaluran dana sosial secara terarah dan tercatat.', inputs: 'Data donatur, data penerima manfaat', outputs: 'Peta distribusi, laporan dampak sosial', benefits: 'Meningkatkan akuntabilitas dan efektivitas penyaluran.', icon: 'GlobeAltIcon', relatedDirectoryIds: ['q1', 'q3'], link: 'https://example.com/distribusi' },
+        ];
+
+        // --- Logic ---
+
+        function renderTools(category = 'All') {
+            const grid = document.getElementById('tools-grid');
+            grid.innerHTML = '';
+
+            const filtered = category === 'All' ? TOOLS_DATA : TOOLS_DATA.filter(t => t.category === category);
+
+            filtered.forEach(tool => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md flex flex-col items-start cursor-pointer hover:shadow-xl hover:scale-105 transition-all duration-300 group";
+                card.onclick = () => openModal(tool);
+
+                card.innerHTML = `
+                    <div class="p-3 bg-primary-100 dark:bg-primary-900/50 rounded-full mb-4 group-hover:bg-primary-200 dark:group-hover:bg-primary-900 transition-colors">
+                        <div class="w-8 h-8 text-primary-600 dark:text-primary-400">
+                            ${ICONS[tool.icon]}
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">${tool.name}</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 flex-grow mb-4">${tool.description}</p>
+                    <div class="w-full flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-700">
+                        <div class="text-xs font-semibold text-secondary-700 dark:text-secondary-400 bg-secondary-100 dark:bg-secondary-900/50 px-2 py-1 rounded-full">
+                            ${tool.category}
+                        </div>
+                        ${tool.link ? `
+                        <button class="p-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500" title="Buka Link Tool" onclick="event.stopPropagation(); window.open('${tool.link}', '_blank')">
+                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                            </svg>
+                        </button>
+                        ` : ''}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- Modal Logic ---
+
+        function openModal(tool) {
+            const modal = document.getElementById('tool-modal');
+            const iconContainer = document.getElementById('modal-icon-container');
+
+            iconContainer.innerHTML = `<div class="w-10 h-10 text-primary-600 dark:text-primary-400">${ICONS[tool.icon]}</div>`;
+            document.getElementById('modal-category').innerText = tool.category;
+            document.getElementById('modal-title').innerText = tool.name;
+            document.getElementById('modal-description').innerText = tool.description;
+            document.getElementById('modal-inputs').innerText = tool.inputs;
+            document.getElementById('modal-outputs').innerText = tool.outputs;
+            document.getElementById('modal-benefits').innerText = tool.benefits;
+
+            // Calculator special case
+            const calcContainer = document.getElementById('calculator-container');
+            if (tool.id === 't17') {
+                calcContainer.classList.remove('hidden');
+                calculateInstallment();
+            } else {
+                calcContainer.classList.add('hidden');
+            }
+
+            // Dalil
+            const dalilContainer = document.getElementById('modal-dalil');
+            if (tool.relatedDalil) {
+                dalilContainer.classList.remove('hidden');
+                document.getElementById('modal-dalil-text').innerText = `"${tool.relatedDalil.text}"`;
+                document.getElementById('modal-dalil-source').innerText = `— ${tool.relatedDalil.source}`;
+            } else {
+                dalilContainer.classList.add('hidden');
+            }
+
+            // Link
+            const linkContainer = document.getElementById('modal-link-container');
+            const linkBtn = document.getElementById('modal-link');
+            if (tool.link) {
+                linkContainer.classList.remove('hidden');
+                linkBtn.href = tool.link;
+            } else {
+                linkContainer.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('tool-modal').classList.add('hidden');
+        }
+
+        function calculateInstallment() {
+            const price = parseFloat(document.getElementById('calc-price').value) || 0;
+            const margin = parseFloat(document.getElementById('calc-margin').value) || 0;
+            const tenor = parseFloat(document.getElementById('calc-tenor').value) || 0;
+
+            if (tenor <= 0) {
+                document.getElementById('calc-result').innerText = "Rp 0";
+                return;
+            }
+
+            const totalCost = price * (1 + margin / 100);
+            const monthly = totalCost / tenor;
+
+            document.getElementById('calc-result').innerText = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(monthly);
+        }
+
+
+        // --- Interaction ---
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Update UI
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-primary-600', 'text-white');
+                    b.classList.add('bg-white', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-100', 'dark:hover:bg-gray-700');
+                });
+                e.target.classList.remove('bg-white', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-100', 'dark:hover:bg-gray-700');
+                e.target.classList.add('bg-primary-600', 'text-white');
+
+                // Filter
+                renderTools(e.target.dataset.category);
+            });
+        });
+
+        // --- Sidebar & Theme ---
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                backdrop.classList.add('opacity-100');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+                backdrop.classList.remove('opacity-100');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('theme-icon');
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                // Sun icon
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />';
+            } else {
+                // Moon icon
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />';
+            }
+        }
+
+        // Initialize
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        updateThemeIcon();
+        renderTools();
+
+    </script>
+</body>
+</html>

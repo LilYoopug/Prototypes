@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manajemen Syariah OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: { '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554' },
+              secondary: { '50': '#f0f9ff', '100': '#e0f2fe', '200': '#bae6fd', '300': '#7dd3fc', '400': '#38bdf8', '500': '#0ea5e9', '600': '#0284c7', '700': '#0369a1', '800': '#075985', '900': '#0c4a6e', '950': '#082f49' },
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom scrollbar to match app feel */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #999;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #1f2937;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #4b5563;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 dark:bg-gray-900 overflow-x-hidden">
+
+      <!-- Navbar -->
+      <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="p-1.5 bg-primary-600 rounded-lg shadow-lg">
+                <!-- DashboardIcon -->
+                <svg class="w-6 h-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+            </div>
+            <span class="text-xl font-bold text-gray-900 dark:text-white">
+                SyariahOS
+            </span>
+          </div>
+
+          <!-- Desktop Nav -->
+          <div class="hidden md:flex items-center space-x-8">
+            <button onclick="scrollToId('features')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 transition">Fitur</button>
+            <button onclick="scrollToId('ai-showcase')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 transition">AI Muamalah</button>
+            <button onclick="scrollToId('segments')" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 transition">Solusi</button>
+            <a href="login.html" class="px-5 py-2 bg-primary-600 text-white text-sm font-bold rounded-xl hover:bg-primary-700 transition shadow-lg active:scale-95 inline-block">
+              Masuk
+            </a>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600 dark:text-gray-300">
+            <!-- MenuIcon -->
+            <svg id="menu-icon" class="w-6 h-6 block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <!-- XMarkIcon -->
+            <svg id="close-icon" class="w-6 h-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white dark:bg-gray-800 shadow-xl border-t dark:border-gray-700 p-4 space-y-4">
+            <button onclick="scrollToId('features')" class="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-200">Fitur Utama</button>
+            <button onclick="scrollToId('ai-showcase')" class="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-200">AI Planner</button>
+            <button onclick="scrollToId('segments')" class="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-200">Solusi Sektoral</button>
+            <a href="login.html" class="block w-full px-4 py-3 bg-primary-600 text-white text-center font-bold rounded-xl">Masuk Platform</a>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="relative pt-32 pb-16 lg:pt-48 lg:pb-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+          <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm font-medium mb-8 animate-bounce">
+            <!-- WandSparklesIcon -->
+            <svg class="w-4 h-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.573L16.5 21.75l-.398-1.177a3.375 3.375 0 00-2.455-2.455l-1.177-.398 1.177-.398a3.375 3.375 0 002.455-2.455l.398-1.177.398 1.177a3.375 3.375 0 002.455 2.455l1.177.398-1.177.398a3.375 3.375 0 00-2.455 2.455z" />
+            </svg>
+            Visi Masa Depan Manajemen Syariah
+          </div>
+          <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-6">
+            Kelola Amanah, Tingkatkan <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-500">
+              Keberkahan & Profesionalisme
+            </span>
+          </h1>
+          <p class="max-w-2xl mx-auto text-lg sm:text-xl text-gray-600 dark:text-gray-400 mb-10">
+            Platform "Operating System" terpadu untuk manajemen berbasis Syariah.
+            Dilengkapi wawasan dalil, 25+ tools praktis, dan monitoring berbasis AI.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="login.html" class="px-8 py-4 bg-primary-600 text-white font-bold rounded-2xl hover:bg-primary-700 transition shadow-xl hover:shadow-primary-500/20 active:scale-95 text-lg inline-block">
+              Mulai Gunakan SyariahOS
+            </a>
+            <button
+              onclick="scrollToId('features')"
+              class="px-8 py-4 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-bold rounded-2xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition text-lg"
+            >
+              Pelajari Fitur
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats/Proof -->
+      <section class="py-12 bg-white dark:bg-gray-800 border-y border-gray-100 dark:border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+              <p class="text-3xl font-bold text-primary-600">25+</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">Tools Praktis</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-primary-600">100%</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">Berbasis Syariah</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-primary-600">AI</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">Muamalah Assistant</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-primary-600">Free</p>
+              <p class="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">Untuk Umat</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pillars Section -->
+      <section id="features" class="py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">Tiga Pilar Utama SyariahOS</h2>
+            <p class="text-gray-600 dark:text-gray-400">Arsitektur manajemen yang dirancang untuk kesuksesan dunia dan akhirat.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-md hover:shadow-xl transition-shadow border border-transparent hover:border-primary-100 dark:hover:border-primary-900">
+              <div class="p-4 bg-blue-100 dark:bg-blue-900/50 rounded-2xl w-fit mb-6">
+                <!-- BookOpenIcon -->
+                <svg class="w-8 h-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Knowledge Hub</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6">Direktori wawasan komprehensif dari Al-Qur'an, Sunnah, dan Maqasid Syariah yang terintegrasi di setiap fitur.</p>
+              <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
+                <li class="flex items-center">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-4 h-4 mr-2 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Pencarian Dalil Kontekstual
+                </li>
+                <li class="flex items-center">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-4 h-4 mr-2 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Penjelasan Maqasid Praktis
+                </li>
+              </ul>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-md hover:shadow-xl transition-shadow border border-transparent hover:border-primary-100 dark:hover:border-primary-900">
+              <div class="p-4 bg-emerald-100 dark:bg-emerald-900/50 rounded-2xl w-fit mb-6">
+                <!-- ToolsIcon -->
+                <svg class="w-8 h-8 text-emerald-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924-1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Productivity Tools</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6">Katalog lengkap alat bantu mulai dari Financial Planner, POS Syariah, hingga Kalkulator Waris & Zakat.</p>
+              <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
+                <li class="flex items-center">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-4 h-4 mr-2 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    25+ Tools Siap Pakai
+                </li>
+                <li class="flex items-center">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-4 h-4 mr-2 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Kategori Beragam & Terpadu
+                </li>
+              </ul>
+            </div>
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-md hover:shadow-xl transition-shadow border border-transparent hover:border-primary-100 dark:hover:border-primary-900">
+              <div class="p-4 bg-purple-100 dark:bg-purple-900/50 rounded-2xl w-fit mb-6">
+                <!-- DashboardIcon -->
+                <svg class="w-8 h-8 text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Monitoring Center</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6">Dashboard interaktif untuk memantau KPI dan Goals Anda dengan metrik yang sesuai prinsip Syariah.</p>
+              <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
+                <li class="flex items-center">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-4 h-4 mr-2 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    KPI Khusus (Amanah, Itqan)
+                </li>
+                <li class="flex items-center">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-4 h-4 mr-2 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Goal Tracking Real-time
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Planner Showcase -->
+      <section id="ai-showcase" class="py-24 bg-primary-600 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 class="text-3xl sm:text-4xl font-bold mb-6">Rencanakan Strategi Anda dalam Hitungan Detik dengan AI</h2>
+              <p class="text-primary-100 text-lg mb-8 leading-relaxed">
+                Gunakan kecerdasan buatan Gemini untuk membuat rencana strategis berbasis kerangka kerja **POAC Islami**.
+                Cukup masukkan tujuan Anda, dan AI akan merumuskan langkah konkret yang selaras dengan nilai Syariah.
+              </p>
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div class="bg-white/20 p-1 rounded-md mr-3 mt-1">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <p class="font-medium">Planning (Takhthith) yang Visioner</p>
+                </div>
+                <div class="flex items-start">
+                  <div class="bg-white/20 p-1 rounded-md mr-3 mt-1">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <p class="font-medium">Organizing (Tanzhim) yang Rapi</p>
+                </div>
+                <div class="flex items-start">
+                  <div class="bg-white/20 p-1 rounded-md mr-3 mt-1">
+                    <!-- CheckCircleIcon -->
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <p class="font-medium">Actuating (Tawjih) yang Bijaksana</p>
+                </div>
+              </div>
+            </div>
+            <div class="relative">
+              <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20 shadow-2xl">
+                 <div class="flex items-center mb-6">
+                    <!-- WandSparklesIcon -->
+                    <svg class="w-8 h-8 text-primary-200 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.573L16.5 21.75l-.398-1.177a3.375 3.375 0 00-2.455-2.455l-1.177-.398 1.177-.398a3.375 3.375 0 002.455-2.455l.398-1.177.398 1.177a3.375 3.375 0 002.455 2.455l1.177.398-1.177.398a3.375 3.375 0 00-2.455 2.455z" />
+                    </svg>
+                    <span class="text-lg font-bold">AI Strategic Planner Preview</span>
+                 </div>
+                 <div class="space-y-4">
+                    <div class="h-4 bg-white/20 rounded w-3/4"></div>
+                    <div class="h-4 bg-white/20 rounded w-1/2"></div>
+                    <div class="h-20 bg-white/10 rounded w-full flex items-center justify-center italic text-sm text-primary-200">
+                        "Menyusun strategi bisnis murabahah yang amanah..."
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="h-10 bg-white/20 rounded"></div>
+                        <div class="h-10 bg-primary-400/50 rounded animate-pulse"></div>
+                    </div>
+                 </div>
+              </div>
+              <div class="absolute -top-4 -right-4 w-24 h-24 bg-secondary-400 rounded-full mix-blend-multiply filter blur-2xl opacity-50"></div>
+              <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-primary-300 rounded-full mix-blend-multiply filter blur-2xl opacity-50"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Segments Section -->
+      <section id="segments" class="py-24 px-4 sm:px-6 lg:px-8 bg-gray-100 dark:bg-gray-800/50">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">Didesain Untuk Siapa Saja</h2>
+            <p class="text-gray-600 dark:text-gray-400">Platform fleksibel yang beradaptasi dengan kebutuhan spesifik Anda.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center group">
+              <div class="inline-flex p-6 bg-white dark:bg-gray-800 rounded-full shadow-md group-hover:scale-110 transition-transform mb-6">
+                <!-- UserIcon -->
+                <svg class="w-10 h-10 text-primary-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+              </div>
+              <h4 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">Individu & Keluarga</h4>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Life planning, manajemen zakat pribadi, dan edukasi muamalah harian.</p>
+            </div>
+            <div class="text-center group">
+              <div class="inline-flex p-6 bg-white dark:bg-gray-800 rounded-full shadow-md group-hover:scale-110 transition-transform mb-6">
+                <!-- BriefcaseIcon -->
+                <svg class="w-10 h-10 text-primary-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.075c0 1.313-.964 2.446-2.25 2.651-1.37.218-2.652-.16-3.593-1.058l-4.407-4.407a5.25 5.25 0 010-7.424l4.407-4.407a2.625 2.625 0 013.593-1.058 2.625 2.625 0 012.25 2.651v4.075m-2.25 0a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v.008c0 .252.016.501.046.744.168 1.33.96 2.478 2.006 3.006 1.048.528 2.26.528 3.308 0 1.048-.528 1.838-1.676 2.006-3.006.03-.243.046-.492.046-.744v-.008z" /></svg>
+              </div>
+              <h4 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">Bisnis & UMKM</h4>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">POS Syariah, HR Payroll, dan standarisasi akad bisnis profesional.</p>
+            </div>
+            <div class="text-center group">
+              <div class="inline-flex p-6 bg-white dark:bg-gray-800 rounded-full shadow-md group-hover:scale-110 transition-transform mb-6">
+                <!-- UsersIcon -->
+                <svg class="w-10 h-10 text-primary-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.962c.57-1.023 1.524-1.848 2.7-2.368a4.5 4.5 0 014.6 0c1.176.52 2.13 1.345 2.7 2.368m-9.3-2.368a4.5 4.5 0 00-4.6 0c-1.176.52-2.13 1.345-2.7 2.368m9.3-2.368c-.57-1.023-1.524-1.848-2.7-2.368a4.5 4.5 0 00-4.6 0c-1.176.52-2.13 1.345-2.7 2.368m16.5-13.5a3.75 3.75 0 10-7.5 0 3.75 3.75 0 007.5 0zM12 12.75a3.75 3.75 0 10-7.5 0 3.75 3.75 0 007.5 0z" /></svg>
+              </div>
+              <h4 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">Lembaga & Komunitas</h4>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Manajemen Masjid, pengelolaan wakaf, dan transparansi donasi.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Footer -->
+      <footer class="py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900">
+        <div class="max-w-5xl mx-auto bg-gradient-to-r from-primary-600 to-secondary-500 rounded-3xl p-12 text-center text-white shadow-2xl relative overflow-hidden">
+          <div class="relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-6">Siap Menjalankan Amanah Lebih Baik?</h2>
+            <p class="text-lg text-primary-100 mb-10 max-w-xl mx-auto">
+              Bergabunglah dengan ribuan mukmin yang telah mentransformasi manajemen mereka menjadi lebih profesional dan sesuai Syariat.
+            </p>
+            <a href="login.html" class="px-10 py-5 bg-white text-primary-600 font-bold rounded-2xl hover:bg-gray-50 transition shadow-lg active:scale-95 text-lg inline-block">
+              Akses SyariahOS Sekarang
+            </a>
+          </div>
+          <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-white rounded-full"></div>
+            <div class="absolute -bottom-10 -right-10 w-60 h-60 bg-white rounded-full"></div>
+          </div>
+        </div>
+        <div class="mt-16 text-center text-gray-500 dark:text-gray-400 text-sm">
+          &copy; <span id="year"></span> Manajemen Syariah OS. Dikembangkan untuk kemaslahatan umat.
+        </div>
+      </footer>
+
+    <script>
+        // Set year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-white/80', 'dark:bg-gray-900/80', 'backdrop-blur-md', 'shadow-md', 'py-3');
+                navbar.classList.remove('bg-transparent', 'py-5');
+            } else {
+                navbar.classList.remove('bg-white/80', 'dark:bg-gray-900/80', 'backdrop-blur-md', 'shadow-md', 'py-3');
+                navbar.classList.add('bg-transparent', 'py-5');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // Smooth Scroll
+        function scrollToId(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                // Close mobile menu
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+    </script>
+  </body>
+</html>
